@@ -1,0 +1,1117 @@
+/* Le Temps App et Web - Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --color-red-50: #ffd6d8; /* Primitive red ramp, step 50 (Figma color/red/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-100: #f8888c; /* Primitive red ramp, step 100 (Figma color/red/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-200: #f06368; /* Primitive red ramp, step 200 (Figma color/red/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-300: #ca3e42; /* Primitive red ramp, step 300 (Figma color/red/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-400: #aa3f47; /* Primitive red ramp, step 400 (Figma color/red/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-500: #930025; /* Primitive red ramp, step 500 (Figma color/red/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-600: #72001b; /* Primitive red ramp, step 600 (Figma color/red/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-700: #530011; /* Primitive red ramp, step 700 (Figma color/red/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-800: #360008; /* Primitive red ramp, step 800 (Figma color/red/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-900: #1b0002; /* Primitive red ramp, step 900 (Figma color/red/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-red-950: #040000; /* Primitive red ramp, step 950 (Figma color/red/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-50: #ffe1ec; /* Primitive rose ramp, step 50 (Figma color/rose/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-100: #ffa2c5; /* Primitive rose ramp, step 100 (Figma color/rose/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-200: #fc87ab; /* Primitive rose ramp, step 200 (Figma color/rose/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-300: #ee7196; /* Primitive rose ramp, step 300 (Figma color/rose/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-400: #da5f85; /* Primitive rose ramp, step 400 (Figma color/rose/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-500: #b33b64; /* Primitive rose ramp, step 500 (Figma color/rose/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-600: #a02854; /* Primitive rose ramp, step 600 (Figma color/rose/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-700: #8d0f45; /* Primitive rose ramp, step 700 (Figma color/rose/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-800: #5c0020; /* Primitive rose ramp, step 800 (Figma color/rose/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-900: #430009; /* Primitive rose ramp, step 900 (Figma color/rose/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-rose-950: #1d0004; /* Primitive rose ramp, step 950 (Figma color/rose/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-50: #f2dbe0; /* Primitive pink ramp, step 50 (Figma color/pink/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-100: #e3b7c1; /* Primitive pink ramp, step 100 (Figma color/pink/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-200: #d394a3; /* Primitive pink ramp, step 200 (Figma color/pink/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-300: #c27186; /* Primitive pink ramp, step 300 (Figma color/pink/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-400: #af4d6b; /* Primitive pink ramp, step 400 (Figma color/pink/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-500: #9b2350; /* Primitive pink ramp, step 500 (Figma color/pink/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-600: #79193d; /* Primitive pink ramp, step 600 (Figma color/pink/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-700: #58102b; /* Primitive pink ramp, step 700 (Figma color/pink/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-800: #39071a; /* Primitive pink ramp, step 800 (Figma color/pink/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-900: #1d020a; /* Primitive pink ramp, step 900 (Figma color/pink/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-pink-950: #050001; /* Primitive pink ramp, step 950 (Figma color/pink/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-50: #faf8f5; /* Primitive gold ramp, step 50 (Figma color/gold/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-100: #e4dec6; /* Primitive gold ramp, step 100 (Figma color/gold/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-200: #d7cea9; /* Primitive gold ramp, step 200 (Figma color/gold/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-300: #cabe8d; /* Primitive gold ramp, step 300 (Figma color/gold/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-400: #bdae70; /* Primitive gold ramp, step 400 (Figma color/gold/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-500: #b09e51; /* Primitive gold ramp, step 500 (Figma color/gold/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-600: #897b3e; /* Primitive gold ramp, step 600 (Figma color/gold/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-700: #645a2b; /* Primitive gold ramp, step 700 (Figma color/gold/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-800: #423a1a; /* Primitive gold ramp, step 800 (Figma color/gold/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-900: #221e0a; /* Primitive gold ramp, step 900 (Figma color/gold/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-gold-950: #070501; /* Primitive gold ramp, step 950 (Figma color/gold/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-50: #fafafa; /* Primitive neutral ramp, step 50 (Figma color/neutral/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-100: #faf7e7; /* Primitive neutral ramp, step 100 (Figma color/neutral/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-200: #e3e0ce; /* Primitive neutral ramp, step 200 (Figma color/neutral/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-300: #bdb99e; /* Primitive neutral ramp, step 300 (Figma color/neutral/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-400: #93907a; /* Primitive neutral ramp, step 400 (Figma color/neutral/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-500: #7e7b69; /* Primitive neutral ramp, step 500 (Figma color/neutral/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-600: #615f51; /* Primitive neutral ramp, step 600 (Figma color/neutral/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-700: #46453a; /* Primitive neutral ramp, step 700 (Figma color/neutral/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-800: #2d2c24; /* Primitive neutral ramp, step 800 (Figma color/neutral/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-900: #151510; /* Primitive neutral ramp, step 900 (Figma color/neutral/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-neutral-950: #030302; /* Primitive neutral ramp, step 950 (Figma color/neutral/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-0: #ffffff; /* Primitive gray ramp, step 0 (Figma color/gray/0). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-100: #e6e6e6; /* Primitive gray ramp, step 100 (Figma color/gray/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-200: #cececd; /* Primitive gray ramp, step 200 (Figma color/gray/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-300: #b6b6b5; /* Primitive gray ramp, step 300 (Figma color/gray/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-400: #898986; /* Primitive gray ramp, step 400 (Figma color/gray/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-500: #737370; /* Primitive gray ramp, step 500 (Figma color/gray/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-600: #595956; /* Primitive gray ramp, step 600 (Figma color/gray/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-700: #40403e; /* Primitive gray ramp, step 700 (Figma color/gray/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-800: #282827; /* Primitive gray ramp, step 800 (Figma color/gray/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-900: #131312; /* Primitive gray ramp, step 900 (Figma color/gray/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-gray-950: #030302; /* Primitive gray ramp, step 950 (Figma color/gray/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-50: #f0f3f5; /* Primitive blue ramp, step 50 (Figma color/blue/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-100: #d6e1e8; /* Primitive blue ramp, step 100 (Figma color/blue/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-200: #afc4d1; /* Primitive blue ramp, step 200 (Figma color/blue/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-300: #88a7bb; /* Primitive blue ramp, step 300 (Figma color/blue/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-400: #618ba4; /* Primitive blue ramp, step 400 (Figma color/blue/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-500: #005578; /* Primitive blue ramp, step 500 (Figma color/blue/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-600: #00415d; /* Primitive blue ramp, step 600 (Figma color/blue/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-700: #002e43; /* Primitive blue ramp, step 700 (Figma color/blue/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-800: #001c2a; /* Primitive blue ramp, step 800 (Figma color/blue/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-900: #000b14; /* Primitive blue ramp, step 900 (Figma color/blue/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-blue-950: #000103; /* Primitive blue ramp, step 950 (Figma color/blue/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-50: #e3f2f0; /* Primitive turquoise ramp, step 50 (Figma color/turquoise/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-100: #c7e4e0; /* Primitive turquoise ramp, step 100 (Figma color/turquoise/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-200: #abd7d1; /* Primitive turquoise ramp, step 200 (Figma color/turquoise/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-300: #8dcac2; /* Primitive turquoise ramp, step 300 (Figma color/turquoise/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-400: #6ebcb3; /* Primitive turquoise ramp, step 400 (Figma color/turquoise/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-500: #4bafa5; /* Primitive turquoise ramp, step 500 (Figma color/turquoise/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-600: #398881; /* Primitive turquoise ramp, step 600 (Figma color/turquoise/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-700: #28645e; /* Primitive turquoise ramp, step 700 (Figma color/turquoise/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-800: #17413d; /* Primitive turquoise ramp, step 800 (Figma color/turquoise/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-900: #09221f; /* Primitive turquoise ramp, step 900 (Figma color/turquoise/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-turquoise-950: #010706; /* Primitive turquoise ramp, step 950 (Figma color/turquoise/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-50: #f4f6f5; /* Primitive foret ramp, step 50 (Figma color/foret/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-100: #b8cbc7; /* Primitive foret ramp, step 100 (Figma color/foret/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-200: #95b2ab; /* Primitive foret ramp, step 200 (Figma color/foret/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-300: #739991; /* Primitive foret ramp, step 300 (Figma color/foret/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-400: #518178; /* Primitive foret ramp, step 400 (Figma color/foret/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-500: #2d695f; /* Primitive foret ramp, step 500 (Figma color/foret/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-600: #215149; /* Primitive foret ramp, step 600 (Figma color/foret/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-700: #163a34; /* Primitive foret ramp, step 700 (Figma color/foret/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-800: #0b2420; /* Primitive foret ramp, step 800 (Figma color/foret/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-900: #03100e; /* Primitive foret ramp, step 900 (Figma color/foret/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-foret-950: #000202; /* Primitive foret ramp, step 950 (Figma color/foret/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-50: #dfe7ea; /* Primitive teal ramp, step 50 (Figma color/teal/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-100: #c0d0d6; /* Primitive teal ramp, step 100 (Figma color/teal/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-200: #a1bac2; /* Primitive teal ramp, step 200 (Figma color/teal/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-300: #83a3ae; /* Primitive teal ramp, step 300 (Figma color/teal/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-400: #658d9a; /* Primitive teal ramp, step 400 (Figma color/teal/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-500: #467887; /* Primitive teal ramp, step 500 (Figma color/teal/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-600: #355d69; /* Primitive teal ramp, step 600 (Figma color/teal/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-700: #25434c; /* Primitive teal ramp, step 700 (Figma color/teal/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-800: #152a31; /* Primitive teal ramp, step 800 (Figma color/teal/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-900: #071418; /* Primitive teal ramp, step 900 (Figma color/teal/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-teal-950: #010304; /* Primitive teal ramp, step 950 (Figma color/teal/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-50: #f0f8e4; /* Primitive guacamole ramp, step 50 (Figma color/guacamole/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-100: #e2f1ca; /* Primitive guacamole ramp, step 100 (Figma color/guacamole/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-200: #d4eaae; /* Primitive guacamole ramp, step 200 (Figma color/guacamole/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-300: #c6e292; /* Primitive guacamole ramp, step 300 (Figma color/guacamole/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-400: #b8da73; /* Primitive guacamole ramp, step 400 (Figma color/guacamole/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-500: #aad250; /* Primitive guacamole ramp, step 500 (Figma color/guacamole/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-600: #8eb042; /* Primitive guacamole ramp, step 600 (Figma color/guacamole/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-700: #61792b; /* Primitive guacamole ramp, step 700 (Figma color/guacamole/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-800: #3f501a; /* Primitive guacamole ramp, step 800 (Figma color/guacamole/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-900: #212b0a; /* Primitive guacamole ramp, step 900 (Figma color/guacamole/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-guacamole-950: #060a01; /* Primitive guacamole ramp, step 950 (Figma color/guacamole/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-50: #f0f6ef; /* Primitive green ramp, step 50 (Figma color/green/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-100: #eaf2d9; /* Primitive green ramp, step 100 (Figma color/green/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-200: #d2e6a5; /* Primitive green ramp, step 200 (Figma color/green/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-300: #98c837; /* Primitive green ramp, step 300 (Figma color/green/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-400: #79a02c; /* Primitive green ramp, step 400 (Figma color/green/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-500: #1d7c00; /* Primitive green ramp, step 500 (Figma color/green/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-600: #166700; /* Primitive green ramp, step 600 (Figma color/green/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-700: #1d6208; /* Primitive green ramp, step 700 (Figma color/green/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-800: #105200; /* Primitive green ramp, step 800 (Figma color/green/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-900: #0b2d00; /* Primitive green ramp, step 900 (Figma color/green/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-green-950: #021a00; /* Primitive green ramp, step 950 (Figma color/green/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-50: #fdf7f1; /* Primitive orange ramp, step 50 (Figma color/orange/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-100: #fcefe5; /* Primitive orange ramp, step 100 (Figma color/orange/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-200: #f8e0cb; /* Primitive orange ramp, step 200 (Figma color/orange/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-300: #f4d0b1; /* Primitive orange ramp, step 300 (Figma color/orange/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-400: #ebb07b; /* Primitive orange ramp, step 400 (Figma color/orange/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-500: #e6a05f; /* Primitive orange ramp, step 500 (Figma color/orange/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-600: #b47d49; /* Primitive orange ramp, step 600 (Figma color/orange/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-700: #855b34; /* Primitive orange ramp, step 700 (Figma color/orange/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-800: #593b20; /* Primitive orange ramp, step 800 (Figma color/orange/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-900: #301e0e; /* Primitive orange ramp, step 900 (Figma color/orange/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-orange-950: #0c0502; /* Primitive orange ramp, step 950 (Figma color/orange/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-50: #fdf9ec; /* Primitive yellow ramp, step 50 (Figma color/yellow/50). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-100: #fcf7e5; /* Primitive yellow ramp, step 100 (Figma color/yellow/100). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-200: #faefcb; /* Primitive yellow ramp, step 200 (Figma color/yellow/200). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-300: #f5df94; /* Primitive yellow ramp, step 300 (Figma color/yellow/300). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-400: #f2d46c; /* Primitive yellow ramp, step 400 (Figma color/yellow/400). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-500: #f0cd50; /* Primitive yellow ramp, step 500 (Figma color/yellow/500). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-600: #bca03d; /* Primitive yellow ramp, step 600 (Figma color/yellow/600). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-700: #8b762b; /* Primitive yellow ramp, step 700 (Figma color/yellow/700). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-800: #5d4e1a; /* Primitive yellow ramp, step 800 (Figma color/yellow/800). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-900: #32290a; /* Primitive yellow ramp, step 900 (Figma color/yellow/900). Use only to define semantic/theme roles, not directly in components. */
+  --color-yellow-950: #0d0901; /* Primitive yellow ramp, step 950 (Figma color/yellow/950). Use only to define semantic/theme roles, not directly in components. */
+  --color-accent-podcast-sous-coupole: #294c55; /* Editorial accent (podcast sous coupole). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-echos: #743223; /* Editorial accent (podcast echos). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-etiquette: #487d6d; /* Editorial accent (podcast etiquette). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-comment-va-france: #052842; /* Editorial accent (podcast comment va france). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-vivement-lundi: #825282; /* Editorial accent (podcast vivement lundi). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-message-viral: #a30f3d; /* Editorial accent (podcast message viral). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-femme-leman: #9f4239; /* Editorial accent (podcast femme leman). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-reportage-temps: #600110; /* Editorial accent (podcast reportage temps). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-feu-sacre: #8d3456; /* Editorial accent (podcast feu sacre). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-secrets-comedie: #8d3157; /* Editorial accent (podcast secrets comedie). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-sans-detour: #3c255c; /* Editorial accent (podcast sans detour). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-ia-expliquer: #3c255c; /* Editorial accent (podcast ia expliquer). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-raffut: #30625b; /* Editorial accent (podcast raffut). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-brise-glace: #00395f; /* Editorial accent (podcast brise glace). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-podcast-monde-sonore: #315f63; /* Editorial accent (podcast monde sonore). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-politics-parti-socialiste: #e10014; /* Editorial accent (politics parti socialiste). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-politics-les-verts: #aad250; /* Editorial accent (politics les verts). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-politics-verts-liberaux: #5f9b64; /* Editorial accent (politics verts liberaux). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-politics-le-centre: #e6a05f; /* Editorial accent (politics le centre). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-politics-plr: #005578; /* Editorial accent (politics plr). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-politics-udc: #2d695f; /* Editorial accent (politics udc). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-accent-politics-autres: #6b517a; /* Editorial accent (politics autres). Brand colour for that podcast or political party only — tags, covers, charts; never UI chrome. */
+  --color-primary-200: #f06368; /* Semantic primary role, step 200 (Figma brands color/primary/200). Reference when a theme role doesn't cover the need. */
+  --color-primary-300: #ca3e42; /* Semantic primary role, step 300 (Figma brands color/primary/300). Reference when a theme role doesn't cover the need. */
+  --color-primary-500: #930025; /* Semantic primary role, step 500 (Figma brands color/primary/500). Reference when a theme role doesn't cover the need. */
+  --color-primary-600: #72001b; /* Semantic primary role, step 600 (Figma brands color/primary/600). Reference when a theme role doesn't cover the need. */
+  --color-secondary-50: #fafafa; /* Semantic secondary role, step 50 (Figma brands color/secondary/50). Reference when a theme role doesn't cover the need. */
+  --color-secondary-200: #e3e0ce; /* Semantic secondary role, step 200 (Figma brands color/secondary/200). Reference when a theme role doesn't cover the need. */
+  --color-secondary-300: #bdb99e; /* Semantic secondary role, step 300 (Figma brands color/secondary/300). Reference when a theme role doesn't cover the need. */
+  --color-secondary-600: #615f51; /* Semantic secondary role, step 600 (Figma brands color/secondary/600). Reference when a theme role doesn't cover the need. */
+  --color-secondary-900: #151510; /* Semantic secondary role, step 900 (Figma brands color/secondary/900). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-50: #ffffff; /* Semantic tertiary role, step 50 (Figma brands color/tertiary/50). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-100: #e6e6e6; /* Semantic tertiary role, step 100 (Figma brands color/tertiary/100). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-200: #cececd; /* Semantic tertiary role, step 200 (Figma brands color/tertiary/200). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-300: #b6b6b5; /* Semantic tertiary role, step 300 (Figma brands color/tertiary/300). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-400: #898986; /* Semantic tertiary role, step 400 (Figma brands color/tertiary/400). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-500: #737370; /* Semantic tertiary role, step 500 (Figma brands color/tertiary/500). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-600: #595956; /* Semantic tertiary role, step 600 (Figma brands color/tertiary/600). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-700: #40403e; /* Semantic tertiary role, step 700 (Figma brands color/tertiary/700). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-800: #282827; /* Semantic tertiary role, step 800 (Figma brands color/tertiary/800). Reference when a theme role doesn't cover the need. */
+  --color-tertiary-900: #131312; /* Semantic tertiary role, step 900 (Figma brands color/tertiary/900). Reference when a theme role doesn't cover the need. */
+  --color-offer-100: #fcf7e5; /* Semantic offer role, step 100 (Figma brands color/offer/100). Reference when a theme role doesn't cover the need. */
+  --color-offer-200: #faefcb; /* Semantic offer role, step 200 (Figma brands color/offer/200). Reference when a theme role doesn't cover the need. */
+  --color-offer-500: #f0cd50; /* Semantic offer role, step 500 (Figma brands color/offer/500). Reference when a theme role doesn't cover the need. */
+  --color-offer-600: #bca03d; /* Semantic offer role, step 600 (Figma brands color/offer/600). Reference when a theme role doesn't cover the need. */
+  --color-offer-700: #8b762b; /* Semantic offer role, step 700 (Figma brands color/offer/700). Reference when a theme role doesn't cover the need. */
+  --color-offer-800: #5d4e1a; /* Semantic offer role, step 800 (Figma brands color/offer/800). Reference when a theme role doesn't cover the need. */
+  --color-premium-100: #e4dec6; /* Semantic premium role, step 100 (Figma brands color/premium/100). Reference when a theme role doesn't cover the need. */
+  --color-premium-300: #cabe8d; /* Semantic premium role, step 300 (Figma brands color/premium/300). Reference when a theme role doesn't cover the need. */
+  --color-premium-500: #b09e51; /* Semantic premium role, step 500 (Figma brands color/premium/500). Reference when a theme role doesn't cover the need. */
+  --color-premium-600: #897b3e; /* Semantic premium role, step 600 (Figma brands color/premium/600). Reference when a theme role doesn't cover the need. */
+  --color-premium-700: #645a2b; /* Semantic premium role, step 700 (Figma brands color/premium/700). Reference when a theme role doesn't cover the need. */
+  --color-premium-800: #423a1a; /* Semantic premium role, step 800 (Figma brands color/premium/800). Reference when a theme role doesn't cover the need. */
+  --color-partnership-300: #83a3ae; /* Semantic partnership role, step 300 (Figma brands color/partnership/300). Reference when a theme role doesn't cover the need. */
+  --color-partnership-600: #355d69; /* Semantic partnership role, step 600 (Figma brands color/partnership/600). Reference when a theme role doesn't cover the need. */
+  --color-success-50: #f0f6ef; /* Semantic success role, step 50 (Figma brands color/success/50). Reference when a theme role doesn't cover the need. */
+  --color-success-100: #eaf2d9; /* Semantic success role, step 100 (Figma brands color/success/100). Reference when a theme role doesn't cover the need. */
+  --color-success-300: #98c837; /* Semantic success role, step 300 (Figma brands color/success/300). Reference when a theme role doesn't cover the need. */
+  --color-success-600: #166700; /* Semantic success role, step 600 (Figma brands color/success/600). Reference when a theme role doesn't cover the need. */
+  --color-success-900: #0b2d00; /* Semantic success role, step 900 (Figma brands color/success/900). Reference when a theme role doesn't cover the need. */
+  --color-error-50: #ffd6d8; /* Semantic error role, step 50 (Figma brands color/error/50). Reference when a theme role doesn't cover the need. */
+  --color-error-200: #f06368; /* Semantic error role, step 200 (Figma brands color/error/200). Reference when a theme role doesn't cover the need. */
+  --color-error-300: #ca3e42; /* Semantic error role, step 300 (Figma brands color/error/300). Reference when a theme role doesn't cover the need. */
+  --color-error-600: #72001b; /* Semantic error role, step 600 (Figma brands color/error/600). Reference when a theme role doesn't cover the need. */
+  --color-error-900: #1b0002; /* Semantic error role, step 900 (Figma brands color/error/900). Reference when a theme role doesn't cover the need. */
+  --color-warning-50: #fdf7f1; /* Semantic warning role, step 50 (Figma brands color/warning/50). Reference when a theme role doesn't cover the need. */
+  --color-warning-300: #f4d0b1; /* Semantic warning role, step 300 (Figma brands color/warning/300). Reference when a theme role doesn't cover the need. */
+  --color-warning-600: #b47d49; /* Semantic warning role, step 600 (Figma brands color/warning/600). Reference when a theme role doesn't cover the need. */
+  --color-warning-700: #855b34; /* Semantic warning role, step 700 (Figma brands color/warning/700). Reference when a theme role doesn't cover the need. */
+  --color-warning-900: #301e0e; /* Semantic warning role, step 900 (Figma brands color/warning/900). Reference when a theme role doesn't cover the need. */
+  --color-info-50: #f0f3f5; /* Semantic info role, step 50 (Figma brands color/info/50). Reference when a theme role doesn't cover the need. */
+  --color-info-200: #88a7bb; /* Semantic info role, step 200 (Figma brands color/info/200). Reference when a theme role doesn't cover the need. */
+  --color-info-600: #00415d; /* Semantic info role, step 600 (Figma brands color/info/600). Reference when a theme role doesn't cover the need. */
+  --color-info-900: #000b14; /* Semantic info role, step 900 (Figma brands color/info/900). Reference when a theme role doesn't cover the need. */
+  --logo: #930025; /* Wordmark colour: Bordeaux in light, white in dark. */
+  --background-disable: #cececd; /* Fill for surfaces — disable. Flips with the theme (Figma light/dark background/disable). */
+  --background-error: #ffd6d8; /* Fill for surfaces — error. Flips with the theme (Figma light/dark background/error). */
+  --background-success: #eaf2d9; /* Fill for surfaces — success. Flips with the theme (Figma light/dark background/success). */
+  --background-warning: #fdf7f1; /* Fill for surfaces — warning. Flips with the theme (Figma light/dark background/warning). */
+  --background-info: #f0f3f5; /* Fill for surfaces — info. Flips with the theme (Figma light/dark background/info). */
+  --background-overlay-white: rgba(255, 255, 255, 0.85); /* Fill for surfaces — overlay white. Flips with the theme (Figma light/dark background/overlay/white). */
+  --background-scrim: rgba(21, 20, 17, 0.5); /* Fill for surfaces — scrim. Flips with the theme (Figma light/dark background/scrim). */
+  --background-page-base: #fafafa; /* Fill for surfaces — page base. Flips with the theme (Figma light/dark background/page/base). */
+  --background-base-enable: #ffffff; /* Fill for surfaces — base enable. Flips with the theme (Figma light/dark background/base/enable). */
+  --background-base-hover: #bdb99e; /* Fill for surfaces — base hover. Flips with the theme (Figma light/dark background/base/hover). */
+  --background-invert-enable: #131312; /* Fill for surfaces — invert enable. Flips with the theme (Figma light/dark background/invert/enable). */
+  --background-invert-hover: #40403e; /* Fill for surfaces — invert hover. Flips with the theme (Figma light/dark background/invert/hover). */
+  --background-primary-enable: #930025; /* Fill for surfaces — primary enable. Flips with the theme (Figma light/dark background/primary/enable). */
+  --background-primary-hover: #72001b; /* Fill for surfaces — primary hover. Flips with the theme (Figma light/dark background/primary/hover). */
+  --background-secondary-enable: #e3e0ce; /* Fill for surfaces — secondary enable. Flips with the theme (Figma light/dark background/secondary/enable). */
+  --background-secondary-hover: #bdb99e; /* Fill for surfaces — secondary hover. Flips with the theme (Figma light/dark background/secondary/hover). */
+  --background-tertiary-enable: #282827; /* Fill for surfaces — tertiary enable. Flips with the theme (Figma light/dark background/tertiary/enable). */
+  --background-tertiary-hover: #40403e; /* Fill for surfaces — tertiary hover. Flips with the theme (Figma light/dark background/tertiary/hover). */
+  --background-static-dark: #282827; /* Fill for surfaces — static dark. Flips with the theme (Figma light/dark background/static/dark). */
+  --background-static-dark-raised: #131312; /* Fill for surfaces — static dark raised. Flips with the theme (Figma light/dark background/static/dark/raised). */
+  --background-offer-enable: #f0cd50; /* Fill for surfaces — offer enable. Flips with the theme (Figma light/dark background/offer/enable). */
+  --background-offer-enable-100: #fcf7e5; /* Fill for surfaces — offer enable 100. Flips with the theme (Figma light/dark background/offer/enable/100). */
+  --background-offer-hover: #bca03d; /* Fill for surfaces — offer hover. Flips with the theme (Figma light/dark background/offer/hover). */
+  --background-premium-enable: #b09e51; /* Fill for surfaces — premium enable. Flips with the theme (Figma light/dark background/premium/enable). */
+  --background-premium-enable-100: #e4dec6; /* Fill for surfaces — premium enable 100. Flips with the theme (Figma light/dark background/premium/enable/100). */
+  --background-chart-yes: #166700; /* Fill for surfaces — chart yes. Flips with the theme (Figma light/dark background/chart/yes). */
+  --background-chart-no: #930025; /* Fill for surfaces — chart no. Flips with the theme (Figma light/dark background/chart/no). */
+  --background-chart-neutral: #e6e6e6; /* Fill for surfaces — chart neutral. Flips with the theme (Figma light/dark background/chart/neutral). */
+  --border-error: #72001b; /* Stroke for borders and dividers — error. Flips with the theme (Figma light/dark border/error). */
+  --border-success: #166700; /* Stroke for borders and dividers — success. Flips with the theme (Figma light/dark border/success). */
+  --border-warning: #b47d49; /* Stroke for borders and dividers — warning. Flips with the theme (Figma light/dark border/warning). */
+  --border-info: #00415d; /* Stroke for borders and dividers — info. Flips with the theme (Figma light/dark border/info). */
+  --border-disable: #898986; /* Stroke for borders and dividers — disable. Flips with the theme (Figma light/dark border/disable). */
+  --border-base-enable: #131312; /* Stroke for borders and dividers — base enable. Flips with the theme (Figma light/dark border/base/enable). */
+  --border-base-hover: #72001b; /* Stroke for borders and dividers — base hover. Flips with the theme (Figma light/dark border/base/hover). */
+  --border-invert-enable: #fafafa; /* Stroke for borders and dividers — invert enable. Flips with the theme (Figma light/dark border/invert/enable). */
+  --border-primary-enable: #930025; /* Stroke for borders and dividers — primary enable. Flips with the theme (Figma light/dark border/primary/enable). */
+  --border-primary-hover: #72001b; /* Stroke for borders and dividers — primary hover. Flips with the theme (Figma light/dark border/primary/hover). */
+  --border-secondary-enable: #e3e0ce; /* Stroke for borders and dividers — secondary enable. Flips with the theme (Figma light/dark border/secondary/enable). */
+  --border-secondary-hover: #72001b; /* Stroke for borders and dividers — secondary hover. Flips with the theme (Figma light/dark border/secondary/hover). */
+  --border-tertiary-enable: #595956; /* Stroke for borders and dividers — tertiary enable. Flips with the theme (Figma light/dark border/tertiary/enable). */
+  --border-tertiary-hover: #72001b; /* Stroke for borders and dividers — tertiary hover. Flips with the theme (Figma light/dark border/tertiary/hover). */
+  --border-offer-enable: #8b762b; /* Stroke for borders and dividers — offer enable. Flips with the theme (Figma light/dark border/offer/enable). */
+  --border-offer-hover: #5d4e1a; /* Stroke for borders and dividers — offer hover. Flips with the theme (Figma light/dark border/offer/hover). */
+  --border-partnership-enable: #355d69; /* Stroke for borders and dividers — partnership enable. Flips with the theme (Figma light/dark border/partnership/enable). */
+  --border-premium-enable: #645a2b; /* Stroke for borders and dividers — premium enable. Flips with the theme (Figma light/dark border/premium/enable). */
+  --border-premium-hover: #423a1a; /* Stroke for borders and dividers — premium hover. Flips with the theme (Figma light/dark border/premium/hover). */
+  --content-error: #72001b; /* Text and icon colour — error. Flips with the theme (Figma light/dark content/error). Reads on `background-page-base` and `background-base-enable`: light 11.6:1, dark 3.0:1 — below 4.5:1 there, so keep it for large text, icons or disabled states (source value kept). */
+  --content-success: #166700; /* Text and icon colour — success. Flips with the theme (Figma light/dark content/success). Reads on `background-page-base` and `background-base-enable`: light 6.8:1, dark 7.5:1. */
+  --content-warning: #855b34; /* Text and icon colour — warning. Flips with the theme (Figma light/dark content/warning). Reads on `background-page-base` and `background-base-enable`: light 5.7:1, dark 10.2:1. */
+  --content-info: #00415d; /* Text and icon colour — info. Flips with the theme (Figma light/dark content/info). Reads on `background-page-base` and `background-base-enable`: light 10.5:1, dark 5.8:1. */
+  --content-disable: #737370; /* Text and icon colour — disable. Flips with the theme (Figma light/dark content/disable). Reads on `background-page-base` and `background-base-enable`: light 4.6:1, dark 4.2:1 — below 4.5:1 there, so keep it for large text, icons or disabled states (source value kept). */
+  --content-base-enable: #131312; /* Text and icon colour — base enable. Flips with the theme (Figma light/dark content/base/enable). Reads on `background-page-base` and `background-base-enable`: light 17.8:1, dark 14.8:1. */
+  --content-base-hover: #72001b; /* Text and icon colour — base hover. Flips with the theme (Figma light/dark content/base/hover). Reads on `background-page-base` and `background-base-enable`: light 11.6:1, dark 3.0:1 — below 4.5:1 there, so keep it for large text, icons or disabled states (source value kept). */
+  --content-active: #72001b; /* Text and icon colour — active. Flips with the theme (Figma light/dark content/active). Reads on `background-page-base` and `background-base-enable`: light 11.6:1, dark 2.5:1 — below 4.5:1 there, so keep it for large text, icons or disabled states (source value kept). */
+  --hd-secondary-premium-500: #94831a; /* Theme role hd secondary premium 500; flips with the theme. */
+  --content-invert-enable: #ffffff; /* Text and icon colour — invert enable. Flips with the theme (Figma light/dark content/invert/enable). */
+  --content-invert-hover: #ca3e42; /* Text and icon colour — invert hover. Flips with the theme (Figma light/dark content/invert/hover). */
+  --content-static-light: #ffffff; /* Text and icon colour — static light. Flips with the theme (Figma light/dark content/static/light). */
+  --content-primary-enable: #930025; /* Text and icon colour — primary enable. Flips with the theme (Figma light/dark content/primary/enable). Reads on `background-page-base` and `background-base-enable`: light 8.9:1, dark 4.7:1. */
+  --content-primary-hover: #72001b; /* Text and icon colour — primary hover. Flips with the theme (Figma light/dark content/primary/hover). Reads on `background-page-base` and `background-base-enable`: light 11.6:1, dark 3.0:1 — below 4.5:1 there, so keep it for large text, icons or disabled states (source value kept). */
+  --content-secondary-enable: #615f51; /* Text and icon colour — secondary enable. Flips with the theme (Figma light/dark content/secondary/enable). Reads on `background-page-base` and `background-base-enable`: light 6.2:1, dark 7.4:1. */
+  --content-secondary-hover: #72001b; /* Text and icon colour — secondary hover. Flips with the theme (Figma light/dark content/secondary/hover). Reads on `background-page-base` and `background-base-enable`: light 11.6:1, dark 3.0:1 — below 4.5:1 there, so keep it for large text, icons or disabled states (source value kept). */
+  --content-tertiary-enable: #595956; /* Text and icon colour — tertiary enable. Flips with the theme (Figma light/dark content/tertiary/enable). Reads on `background-page-base` and `background-base-enable`: light 6.7:1, dark 9.4:1. */
+  --content-tertiary-hover: #72001b; /* Text and icon colour — tertiary hover. Flips with the theme (Figma light/dark content/tertiary/hover). Reads on `background-page-base` and `background-base-enable`: light 11.6:1, dark 3.0:1 — below 4.5:1 there, so keep it for large text, icons or disabled states (source value kept). */
+  --content-offer-enable: #8b762b; /* Text and icon colour — offer enable. Flips with the theme (Figma light/dark content/offer/enable). Reads on `background-page-base` and `background-base-enable`: light 4.3:1, dark 9.5:1 — below 4.5:1 there, so keep it for large text, icons or disabled states (source value kept). */
+  --content-offer-hover: #5d4e1a; /* Text and icon colour — offer hover. Flips with the theme (Figma light/dark content/offer/hover). Reads on `background-page-base` and `background-base-enable`: light 7.8:1, dark 5.8:1. */
+  --content-partnership-enable: #355d69; /* Text and icon colour — partnership enable. Flips with the theme (Figma light/dark content/partnership/enable). Reads on `background-page-base` and `background-base-enable`: light 6.9:1, dark 5.5:1. */
+  --content-premium-enable: #645a2b; /* Text and icon colour — premium enable. Flips with the theme (Figma light/dark content/premium/enable). Reads on `background-page-base` and `background-base-enable`: light 6.6:1, dark 5.5:1. */
+  --content-premium-hover: #423a1a; /* Text and icon colour — premium hover. Flips with the theme (Figma light/dark content/premium/hover). Reads on `background-page-base` and `background-base-enable`: light 10.9:1, dark 3.5:1 — below 4.5:1 there, so keep it for large text, icons or disabled states (source value kept). */
+  --switch-background-success: #166700; /* Theme role switch background success; flips with the theme. */
+  --lt-background-app: #f8f8f7; /* App page background (legacy app layer). */
+  --lt-divider: #d2cdaf; /* Hairline dividers between list rows. */
+  --lt-overlay: #ffffff; /* Overlay sheet surface. */
+  --lt-overlay-inverse: #211e16b2; /* Inverse translucent overlay. */
+  --lt-scrim: #211e1652; /* Scrim behind modals. */
+  --lt-primary-container: #820b1c; /* Legacy app token primary container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-primary-action-container: #be0a0a; /* Legacy app token primary action container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-primary-txt-on-secondary-container: #820b1c; /* Legacy app token primary txt on secondary container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-primary-txt-on-white-container: #820b1c; /* Legacy app token primary txt on white container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-on-primary-container: #faf9f6; /* Legacy app token txt on primary container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-premium-container: #b09e51; /* Legacy app token premium container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-premium-active-container: #dacba3; /* Legacy app token premium active container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-on-premium-container: #171716; /* Legacy app token txt on premium container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-secondary-container: #e2e0cf; /* Legacy app token secondary container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-secondary-enable: #e3e0ce; /* Legacy app token secondary enable (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-secondary-action-selected-container: #3f3d34; /* Legacy app token secondary action selected container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-secondary-action-selected-txt: #fbfaf7; /* Legacy app token secondary action selected txt (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-secondary-action-pressed-container: #bdb99e; /* Legacy app token secondary action pressed container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-secondary-disabled-container: #e2e0cf; /* Legacy app token secondary disabled container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-secondary-disabled-txt: #696758; /* Legacy app token secondary disabled txt (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-secondary-txt-on-white-container: #454543; /* Legacy app token secondary txt on white container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-on-secondary-container: #151411; /* Legacy app token txt on secondary container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-white-container: #ffffff; /* Legacy app token white container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-on-white-container: #171716; /* Legacy app token txt on white container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-sponsor-txt-on-white-container: #595956; /* Legacy app token sponsor txt on white container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-partnership-txt-on-white-container: #00415d; /* Legacy app token partnership txt on white container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-error-txt-on-white-container: #be0a0a; /* Legacy app token error txt on white container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-savings-badge-container: #ffd12d; /* Legacy app token savings badge container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-on-savings-badge-container: #171716; /* Legacy app token txt on savings badge container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-error-container: #fffafa; /* Legacy app token error container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-on-error-container: #be0a0a; /* Legacy app token txt on error container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-success-container: #f0f6ef; /* Legacy app token success container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-on-success-container: #166700; /* Legacy app token txt on success container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-info-container: #f0faff; /* Legacy app token info container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-on-info-container: #194185; /* Legacy app token txt on info container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-warning-container: #fdf7f1; /* Legacy app token warning container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-on-warning-container: #c36a17; /* Legacy app token txt on warning container (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-tab-background-bar: #ffffff; /* Legacy app token tab background bar (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-tab-selected-bg: #3f3d34; /* Legacy app token tab selected bg (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-tab-selected-icon: #f7f6f3; /* Legacy app token tab selected icon (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-tab-selected-label: #171716; /* Legacy app token tab selected label (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-tab-unselected-icon-label: #151411; /* Legacy app token tab unselected icon label (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --lt-txt-always-dark: #171716; /* Legacy app token txt always dark (colors.ts), kept so existing cards render; prefer the theme roles for new work. */
+  --shadow-base: 0 1px 3px 0 rgba(19, 19, 18, .08), 0 1px 2px -1px rgba(19, 19, 18, .08); /* Elevation step base: warm ink shadow in light, deeper black in dark. */
+  --shadow-md: 0 4px 6px -1px rgba(19, 19, 18, .08), 0 2px 4px -2px rgba(19, 19, 18, .06); /* Elevation step md: warm ink shadow in light, deeper black in dark. */
+  --shadow-lg: 0 10px 15px -3px rgba(19, 19, 18, .08), 0 4px 6px -4px rgba(19, 19, 18, .06); /* Elevation step lg: warm ink shadow in light, deeper black in dark. */
+  --shadow-xl: 0 20px 25px -5px rgba(19, 19, 18, .10), 0 8px 10px -6px rgba(19, 19, 18, .06); /* Elevation step xl: warm ink shadow in light, deeper black in dark. */
+  --shadow-2xl: 0 25px 50px -12px rgba(19, 19, 18, .22); /* Elevation step 2xl: warm ink shadow in light, deeper black in dark. */
+  --shadow-inner: inset 0 2px 4px 0 rgba(19, 19, 18, .06); /* Elevation step inner: warm ink shadow in light, deeper black in dark. */
+  --shadow-sm: 0px 1px 2px 0px rgba(19, 19, 18, 0.05); /* Smallest elevation (Figma theme effect). */
+  --lt-shadow-card: 0 4px 30px 0 rgba(0, 0, 0, 0.08); /* Cards and the primary article carousel. */
+  --lt-shadow-md: 0 2px 4px -2px rgba(0, 0, 0, 0.10), 0 4px 6px -1px rgba(0, 0, 0, 0.10); /* Floating buttons, sheets. */
+  --lt-shadow-strong: 0 0 0 1px rgba(9, 9, 11, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.10), 0 1px 3px 0 rgba(0, 0, 0, 0.10); /* Menus, popovers (with a hairline ring). */
+  --lt-shadow-primary-card: 0 4px 20px rgba(0, 0, 0, 0.10); /* Carousel primary card (web). */
+}
+[data-theme="dark"] {
+  --logo: #ffffff;
+  --background-disable: #40403e;
+  --background-error: #1b0002;
+  --background-success: #0b2d00;
+  --background-warning: #301e0e;
+  --background-info: #000b14;
+  --background-overlay-white: rgba(21, 20, 17, 0.85);
+  --background-scrim: rgba(21, 20, 17, 0.5);
+  --background-page-base: #151510;
+  --background-base-enable: #282827;
+  --background-base-hover: #595956;
+  --background-invert-enable: #ffffff;
+  --background-invert-hover: #cececd;
+  --background-primary-enable: #f06368;
+  --background-primary-hover: #ca3e42;
+  --background-secondary-enable: #595956;
+  --background-secondary-hover: #40403e;
+  --background-tertiary-enable: #282827;
+  --background-tertiary-hover: #40403e;
+  --background-static-dark: #282827;
+  --background-static-dark-raised: #131312;
+  --background-offer-enable: #f0cd50;
+  --background-offer-enable-100: #fcf7e5;
+  --background-offer-hover: #bca03d;
+  --background-premium-enable: #897b3e;
+  --background-premium-enable-100: #e4dec6;
+  --background-chart-yes: #98c837;
+  --background-chart-no: #f06368;
+  --background-chart-neutral: #595956;
+  --border-error: #f06368;
+  --border-success: #f0f6ef;
+  --border-warning: #fdf7f1;
+  --border-info: #88a7bb;
+  --border-disable: #898986;
+  --border-base-enable: #ffffff;
+  --border-base-hover: #ca3e42;
+  --border-invert-enable: #151510;
+  --border-primary-enable: #f06368;
+  --border-primary-hover: #ca3e42;
+  --border-secondary-enable: #bdb99e;
+  --border-secondary-hover: #ca3e42;
+  --border-tertiary-enable: #cececd;
+  --border-tertiary-hover: #ca3e42;
+  --border-offer-enable: #f0cd50;
+  --border-offer-hover: #bca03d;
+  --border-partnership-enable: #83a3ae;
+  --border-premium-enable: #b09e51;
+  --border-premium-hover: #897b3e;
+  --content-error: #ca3e42;
+  --content-success: #98c837;
+  --content-warning: #f4d0b1;
+  --content-info: #88a7bb;
+  --content-disable: #898986;
+  --content-base-enable: #ffffff;
+  --content-base-hover: #ca3e42;
+  --content-active: #aa3f47;
+  --hd-secondary-premium-500: #94831a;
+  --content-invert-enable: #131312;
+  --content-invert-hover: #ca3e42;
+  --content-static-light: #ffffff;
+  --content-primary-enable: #f06368;
+  --content-primary-hover: #ca3e42;
+  --content-secondary-enable: #bdb99e;
+  --content-secondary-hover: #ca3e42;
+  --content-tertiary-enable: #cececd;
+  --content-tertiary-hover: #ca3e42;
+  --content-offer-enable: #f0cd50;
+  --content-offer-hover: #bca03d;
+  --content-partnership-enable: #83a3ae;
+  --content-premium-enable: #b09e51;
+  --content-premium-hover: #897b3e;
+  --switch-background-success: #f0f6ef;
+  --lt-background-app: #171716;
+  --lt-divider: #3f3d34;
+  --lt-overlay: #474747;
+  --lt-overlay-inverse: #f8f8f8b2;
+  --lt-scrim: #47474752;
+  --lt-primary-container: #ff6363;
+  --lt-primary-action-container: #ff8e8e;
+  --lt-primary-txt-on-secondary-container: #ff6363;
+  --lt-primary-txt-on-white-container: #ff6363;
+  --lt-txt-on-primary-container: #171716;
+  --lt-premium-container: #dacba3;
+  --lt-premium-active-container: #f0eadb;
+  --lt-txt-on-premium-container: #f7f6f3;
+  --lt-secondary-container: #2a2923;
+  --lt-secondary-enable: #bdb99e;
+  --lt-secondary-action-selected-container: #d2cdaf;
+  --lt-secondary-action-selected-txt: #151411;
+  --lt-secondary-action-pressed-container: #696758;
+  --lt-secondary-disabled-container: #2a2923;
+  --lt-secondary-disabled-txt: #bdb99e;
+  --lt-secondary-txt-on-white-container: #d7d7cd;
+  --lt-txt-on-secondary-container: #fbfaf7;
+  --lt-white-container: #3b3b3b;
+  --lt-txt-on-white-container: #f7f6f3;
+  --lt-sponsor-txt-on-white-container: #cececd;
+  --lt-partnership-txt-on-white-container: #88a7bb;
+  --lt-error-txt-on-white-container: #ff8e8e;
+  --lt-savings-badge-container: #ffd12d;
+  --lt-txt-on-savings-badge-container: #171716;
+  --lt-error-container: #480101;
+  --lt-txt-on-error-container: #f7f6f3;
+  --lt-success-container: #0b2d00;
+  --lt-txt-on-success-container: #f7f6f3;
+  --lt-info-container: #0f2750;
+  --lt-txt-on-info-container: #f7f6f3;
+  --lt-warning-container: #381b01;
+  --lt-txt-on-warning-container: #f7f6f3;
+  --lt-tab-background-bar: #3b3b3b;
+  --lt-tab-selected-bg: #d2cdaf;
+  --lt-tab-selected-icon: #151411;
+  --lt-tab-selected-label: #fbfaf7;
+  --lt-tab-unselected-icon-label: #d2cdaf;
+  --lt-txt-always-dark: #171716;
+  --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, .40), 0 1px 2px -1px rgba(0, 0, 0, .40);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, .44), 0 2px 4px -2px rgba(0, 0, 0, .36);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .48), 0 4px 6px -4px rgba(0, 0, 0, .36);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, .52), 0 8px 10px -6px rgba(0, 0, 0, .38);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, .64);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, .40);
+  --shadow-sm: 0px 1px 2px 0px rgba(255, 255, 255, 0.05);
+}
+:root {
+  --spacing-0: 0px; /* Spacing step 0 on the 4px grid. */
+  --spacing-1: 4px; /* Spacing step 1 on the 4px grid. */
+  --spacing-2: 8px; /* Spacing step 2 on the 4px grid. */
+  --spacing-3: 12px; /* Spacing step 3 on the 4px grid. */
+  --spacing-4: 16px; /* Spacing step 4 on the 4px grid. */
+  --spacing-5: 20px; /* Spacing step 5 on the 4px grid. */
+  --spacing-6: 24px; /* Spacing step 6 on the 4px grid. */
+  --spacing-7: 28px; /* Spacing step 7 on the 4px grid. */
+  --spacing-8: 32px; /* Spacing step 8 on the 4px grid. */
+  --spacing-9: 36px; /* Spacing step 9 on the 4px grid. */
+  --spacing-10: 40px; /* Spacing step 10 on the 4px grid. */
+  --spacing-11: 44px; /* Spacing step 11 on the 4px grid. */
+  --spacing-12: 48px; /* Spacing step 12 on the 4px grid. */
+  --spacing-14: 56px; /* Spacing step 14 on the 4px grid. */
+  --spacing-16: 64px; /* Spacing step 16 on the 4px grid. */
+  --spacing-20: 80px; /* Spacing step 20 on the 4px grid. */
+  --spacing-24: 96px; /* Spacing step 24 on the 4px grid. */
+  --spacing-28: 112px; /* Spacing step 28 on the 4px grid. */
+  --spacing-32: 128px; /* Spacing step 32 on the 4px grid. */
+  --spacing-36: 144px; /* Spacing step 36 on the 4px grid. */
+  --spacing-0-5: 2px; /* Spacing step 0.5 on the 4px grid. */
+  --spacing-1-5: 6px; /* Spacing step 1.5 on the 4px grid. */
+  --lt-space-0: 0px; /* Legacy app spacing step. */
+  --lt-space-1: 4px; /* Legacy app spacing step. */
+  --lt-space-1-5: 6px; /* Legacy app spacing step. */
+  --lt-space-2: 8px; /* Legacy app spacing step. */
+  --lt-space-2-5: 10px; /* Legacy app spacing step. */
+  --lt-space-3: 12px; /* Legacy app spacing step. */
+  --lt-space-4: 16px; /* Legacy app spacing step. */
+  --lt-space-5: 20px; /* Legacy app spacing step. */
+  --lt-space-6: 24px; /* Legacy app spacing step. */
+  --lt-space-8: 32px; /* Legacy app spacing step. */
+  --lt-space-10: 40px; /* Legacy app spacing step. */
+  --lt-space-11: 44px; /* Legacy app spacing step — standard tap target, button and icon-button height. */
+  --lt-space-12: 48px; /* Legacy app spacing step. */
+  --lt-space-16: 64px; /* Legacy app spacing step. */
+  --radius-none: 0px; /* Radius step none. */
+  --radius-xs: 2px; /* Radius step xs. */
+  --radius-sm: 4px; /* Article cards. */
+  --radius-md: 6px; /* Images and small containers. */
+  --radius-lg: 8px; /* Radius step lg. */
+  --radius-xl: 12px; /* Radius step xl. */
+  --radius-2xl: 16px; /* Radius step 2xl. */
+  --radius-3xl: 24px; /* Radius step 3xl. */
+  --radius-4xl: 32px; /* Radius step 4xl. */
+  --radius-full: 9999px; /* Pills, buttons, avatars, icon buttons. */
+  --lt-radius-sm: 4px; /* Article cards. */
+  --lt-radius-md: 8px; /* Chips, images, containers. */
+  --lt-radius-lg: 12px; /* Large surfaces. */
+  --lt-radius-full: 9999px; /* Buttons, pills, avatars, icon buttons. */
+  --blur-none: 0px; /* No blur. */
+  --blur-xs: 4px; /* Glass chrome (bottom nav, sheets). */
+  --blur-sm: 8px; /* Glass chrome (bottom nav, sheets). */
+  --blur-md: 12px; /* Glass chrome (bottom nav, sheets). */
+  --blur-lg: 16px; /* Obscuring content behind a paywall or modal scrim. */
+  --blur-xl: 24px; /* Obscuring content behind a paywall or modal scrim. */
+  --blur-2xl: 40px; /* Obscuring content behind a paywall or modal scrim. */
+  --blur-3xl: 64px; /* Obscuring content behind a paywall or modal scrim. */
+  --font-weight-regular: 400; /* Font weight regular. */
+  --font-weight-medium: 500; /* Font weight medium. */
+  --font-weight-semibold: 600; /* Font weight semibold. */
+  --lt-weight-regular: 400; /* Font weight regular. */
+  --lt-weight-medium: 500; /* Font weight medium. */
+  --lt-weight-semibold: 600; /* Font weight semibold. */
+  --lt-weight-bold: 700; /* Font weight bold. */
+  --page-width: 390px; /* Mobile page width. */
+  --page-width-container: 358px; /* Layout grid size. */
+  --page-grid-column: 3px; /* Layout grid size. */
+  --page-margin: 16px; /* Screen gutter. */
+  --page-gutter: 16px; /* Layout grid size. */
+  --section-gap: 20px; /* Gap between feed sections. */
+  --col-1: 109px; /* Layout grid size. */
+  --col-2: 233px; /* Layout grid size. */
+  --col-3: 358px; /* Layout grid size. */
+  --col-4: 358px; /* Layout grid size. */
+  --col-5: 358px; /* Layout grid size. */
+  --col-6: 358px; /* Layout grid size. */
+  --col-7: 358px; /* Layout grid size. */
+  --col-8: 358px; /* Layout grid size. */
+  --col-9: 358px; /* Layout grid size. */
+  --col-10: 358px; /* Layout grid size. */
+  --col-11: 358px; /* Layout grid size. */
+  --col-12: 358px; /* Layout grid size. */
+  --max-page-width: 1304px; /* Maximum page width (web). */
+  --lt-tap-target: 44px; /* Standard hit target. */
+  --lt-border-hairline: 1px; /* Hairline borders and dividers. */
+  --lt-border-width: 1px; /* Hairline borders and dividers. */
+  --font-sans: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Financier Text', Georgia, 'Times New Roman', serif;
+  --font-icons: letempsicons;
+  --text-text-display-1: 500 36px/40px var(--font-sans); /* Hero titles. */
+  --text-text-heading-1: 500 28px/30px var(--font-serif); /* Editorial headlines (serif). */
+  --text-text-heading-2: 500 26px/31px var(--font-serif); /* Editorial headlines (serif). */
+  --text-text-heading-3: 500 20px/24px var(--font-serif); /* Editorial headlines (serif). */
+  --text-text-heading-4: 500 18px/23px var(--font-serif); /* Editorial headlines (serif). */
+  --text-text-title-1: 500 28px/30px var(--font-sans); /* Section and screen titles (sans). */
+  --text-text-title-2: 500 26px/28px var(--font-sans); /* Section and screen titles (sans). */
+  --text-text-title-3: 500 20px/24px var(--font-sans); /* Section and screen titles (sans). */
+  --text-text-title-4: 500 16px/20px var(--font-sans); /* Section and screen titles (sans). */
+  --text-text-body-1: 400 20px/24px var(--font-serif); /* Article body copy (serif). */
+  --text-text-body-2: 400 18px/23px var(--font-serif); /* Article body copy (serif). */
+  --text-text-body-3: 400 16px/20px var(--font-serif); /* Article body copy (serif). */
+  --text-text-label-1: 500 16px/20px var(--font-sans); /* Buttons, chips, metadata (sans). */
+  --text-text-label-2: 500 14px/18px var(--font-sans); /* Buttons, chips, metadata (sans). */
+  --text-text-label-3: 500 12px/16px var(--font-sans); /* Buttons, chips, metadata (sans). */
+  --text-text-xs: 400 12px/16px var(--font-sans); /* Type scale step xs (Figma text/xs); role styles are built from it. */
+  --text-text-sm: 400 14px/18px var(--font-sans); /* Type scale step sm (Figma text/sm); role styles are built from it. */
+  --text-text-md: 400 16px/20px var(--font-sans); /* Type scale step md (Figma text/md); role styles are built from it. */
+  --text-text-lg: 400 18px/23px var(--font-sans); /* Type scale step lg (Figma text/lg); role styles are built from it. */
+  --text-text-xl: 400 20px/24px var(--font-sans); /* Type scale step xl (Figma text/xl); role styles are built from it. */
+  --text-text-2xl: 400 26px/28px var(--font-sans); /* Type scale step 2xl (Figma text/2xl); role styles are built from it. */
+  --text-text-3xl: 400 28px/30px var(--font-sans); /* Type scale step 3xl (Figma text/3xl); role styles are built from it. */
+  --text-text-4xl: 400 36px/40px var(--font-sans); /* Type scale step 4xl (Figma text/4xl); role styles are built from it. */
+  --text-text-5xl: 400 40px/44px var(--font-sans); /* Type scale step 5xl (Figma text/5xl); role styles are built from it. */
+  --text-text-6xl: 400 44px/56px var(--font-sans); /* Type scale step 6xl (Figma text/6xl); role styles are built from it. */
+  --text-text-7xl: 400 48px/58px var(--font-sans); /* Type scale step 7xl (Figma text/7xl); role styles are built from it. */
+  --text-lt-display-sm-regular: 400 36px/44px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-display-sm-medium: 500 36px/44px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-headline-lg-regular: 400 30px/36px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-headline-lg-medium: 500 30px/36px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-headline-lg-bold: 700 30px/36px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-headline-md-regular: 400 26px/28px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-headline-md-medium: 500 26px/28px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-headline-md-bold: 700 26px/28px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-headline-sm-regular: 400 20px/23px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-headline-sm-medium: 500 20px/23px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-headline-sm-bold: 700 20px/23px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-body-md-regular: 400 18px/24px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-body-md-medium: 500 18px/24px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-body-md-bold: 700 18px/24px var(--font-serif); /* Legacy app style (text.ts fontkey). */
+  --text-lt-title-lg-regular: 400 30px/36px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-title-lg-medium: 500 30px/36px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-title-lg-semibold: 600 30px/36px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-title-md-regular: 400 20px/23px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-title-md-medium: 500 20px/23px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-title-md-semibold: 600 20px/23px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-title-sm-regular: 400 16px/20px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-title-sm-medium: 500 16px/20px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-title-sm-semibold: 600 16px/20px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-lg-regular: 400 16px/20px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-lg-medium: 500 16px/20px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-lg-semibold: 600 16px/20px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-md-regular: 400 14px/18px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-md-medium: 500 14px/18px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-md-semibold: 600 14px/18px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-sm-regular: 400 12px/16px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-sm-medium: 500 12px/16px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-sm-semibold: 600 12px/16px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-xs-regular: 400 10px/12px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-xs-medium: 500 10px/12px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+  --text-lt-label-xs-semibold: 600 10px/12px var(--font-sans); /* Legacy app style (text.ts fontkey). */
+}
+.text-display-1 {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-heading-1 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 30px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-heading-2 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 31px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-heading-3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-heading-4 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 23px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-title-1 {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 30px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-title-2 {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-title-3 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-title-4 {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-body-1 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-body-2 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 23px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-body-3 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-label-1 {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-label-2 {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-label-3 {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+.text-xs {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-md {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 23px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-xl {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-2xl {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-3xl {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-4xl {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-5xl {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-6xl {
+  font-family: var(--font-sans);
+  font-size: 44px;
+  line-height: 56px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.text-7xl {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 58px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.lt-display-sm-regular {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-display-sm-medium {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-headline-lg-regular {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-headline-lg-medium {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-headline-lg-bold {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.lt-headline-md-regular {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-headline-md-medium {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-headline-md-bold {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.lt-headline-sm-regular {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 23px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-headline-sm-medium {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 23px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-headline-sm-bold {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 23px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.lt-body-md-regular {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-body-md-medium {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-body-md-bold {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.lt-title-lg-regular {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-title-lg-medium {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-title-lg-semibold {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.lt-title-md-regular {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 23px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-title-md-medium {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 23px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-title-md-semibold {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 23px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.lt-title-sm-regular {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-title-sm-medium {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-title-sm-semibold {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.lt-label-lg-regular {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-label-lg-medium {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-label-lg-semibold {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.lt-label-md-regular {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-label-md-medium {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-label-md-semibold {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.lt-label-sm-regular {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-label-sm-medium {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-label-sm-semibold {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.lt-label-xs-regular {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lt-label-xs-medium {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lt-label-xs-semibold {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Financier Text";
+  src: url("fonts/FinancierText-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Financier Text";
+  src: url("fonts/FinancierText-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Financier Text";
+  src: url("fonts/FinancierText-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-Semibold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("fonts/GeneralSans-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "letempsicons";
+  src: url("fonts/letempsicons.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
