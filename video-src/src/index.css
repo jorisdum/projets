@@ -1,0 +1,8 @@
+/* Design tokens, fonts and component styles come from the Le Temps design system
+   (public/ds/letempsdesignsystem_96fa2c, linked in index.html). */
+body {
+  margin: 0;
+  background: var(--background-secondary-enable);
+  color: var(--content-base-enable);
+  font-family: var(--font-sans);
+}

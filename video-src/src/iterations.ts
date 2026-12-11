@@ -1,0 +1,161 @@
+// Each iteration is a frozen copy of the whole prototype (src/iterations/itN), so earlier
+// iterations stay viewable exactly as they were shown. The last one in the list is the current one.
+import type { ComponentType } from 'react';
+import type { ScreenId } from './screens';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Loader = () => Promise<{ default: ComponentType<any> }>;
+
+export interface Iteration {
+  n: number;
+  /** When it was frozen, as shown in the menu. */
+  date: string;
+  load: Record<ScreenId, Loader>;
+  /** What changed since the previous iteration, grouped by screen. */
+  changes?: { screen: string; items: string[] }[];
+  /** Further sections shown after the changes (open questions, tests…), each with its own heading. */
+  notes?: { title: string; items: string[] }[];
+  /** One line shown above the changes, with an optional link (e.g. the meeting notes). */
+  intro?: { text: string; link?: { label: string; href: string } };
+  /** Design-system bundle file (public/ds/…/components/) this iteration was built with. */
+  ds?: string;
+}
+
+const it2Video: Loader = () => import('./iterations/it2/VideoPrototype/VideoPrototype.jsx');
+const it3Video: Loader = () => import('./iterations/it3/VideoPrototype/VideoPrototype.jsx');
+const it4Video: Loader = () => import('./iterations/it4/VideoPrototype/VideoPrototype.jsx');
+
+export const ITERATIONS: Iteration[] = [
+  {
+    n: 2,
+    date: '2 décembre 2026',
+    load: {
+      iphone: it2Video,
+      ipad: it2Video,
+      desktop: it2Video,
+      'article-augmente': () => import('./iterations/it2/ArticleAugmente/ArticleAugmente.jsx'),
+      'place-video': () => import('./iterations/it2/PlaceVideo/PlaceVideo.jsx'),
+      'desk-short': () => import('./iterations/it2/DeskShort/DeskShort.jsx'),
+    },
+  },
+  {
+    n: 3,
+    date: '3 décembre 2026',
+    load: {
+      iphone: it3Video,
+      ipad: it3Video,
+      desktop: it3Video,
+      'article-augmente': () => import('./iterations/it3/ArticleAugmente/ArticleAugmente.jsx'),
+      'place-video': () => import('./iterations/it3/PlaceVideo/PlaceVideo.jsx'),
+      'desk-short': () => import('./iterations/it3/DeskShort/DeskShort.jsx'),
+    },
+    changes: [
+      {
+        screen: 'Home (iPhone, iPad, desktop)',
+        items: [
+          'Nouveau bouton de démo « Lecture simultanée » : toutes les boucles vidéo visibles jouent en même temps, sans son.',
+        ],
+      },
+      {
+        screen: 'Page Vidéo — desktop',
+        items: [
+          'La mosaïque est organisée en rubriques avec « Voir plus » : Les dernières vidéos, L’actualité, Lives et webinaires.',
+        ],
+      },
+      {
+        screen: 'Lecteur vidéo',
+        items: ['Historique : chaque entrée affiche le titre de la vidéo (sur deux lignes) au lieu de l’heure.'],
+      },
+    ],
+    notes: [
+      {
+        title: 'Questionnements qui perdurent',
+        items: [
+          'Les notifications push vidéo sont-elles pertinentes, et avec quelle granularité ?',
+          'Objectif de base : faire découvrir des vidéos à des lecteurs qui viennent pour lire.',
+          'Format de la vidéo dans les cartes vidéo.',
+        ],
+      },
+      {
+        title: 'Tests utilisateurs',
+        items: [
+          'Scénario possible : simuler la fréquence de publication — semaine 1, retour trois jours après, puis retour une semaine après avec quatre vidéos de plus.',
+          'Proposer aussi des entretiens sur les habitudes vidéo des utilisateurs.',
+          'Faire tester un espace vidéo en navigation globale, alors qu’il n’y a que quatre vidéos par semaine ? Risque d’un contenu trop peu renouvelé pour un flux infini.',
+          'Afficher le bouton vidéo seulement quand il y a de nouvelles vidéos ?',
+        ],
+      },
+      {
+        title: 'Tests A/B',
+        items: ['Les teasers animés (boucle de 20 secondes) augmentent-ils les clics ?'],
+      },
+    ],
+  },
+  {
+    n: 4,
+    date: '11 décembre 2026',
+    ds: 'bundle-it4.js',
+    load: {
+      iphone: it4Video,
+      ipad: it4Video,
+      desktop: it4Video,
+      'article-augmente': () => import('./iterations/it4/ArticleAugmente/ArticleAugmente.jsx'),
+      'place-video': () => import('./iterations/it4/PlaceVideo/PlaceVideo.jsx'),
+      'desk-short': () => import('./iterations/it4/DeskShort/DeskShort.jsx'),
+    },
+    intro: {
+      text: 'Suite de la réunion du 9 décembre',
+      link: { label: 'notes', href: 'https://app.notion.com/p/letemps/431ee8be736f8008a97fd1ae0910fa1e' },
+    },
+    changes: [
+      {
+        screen: 'Lecture et accessibilité',
+        items: [
+          'Le prototype assume que plusieurs vidéos peuvent jouer en même temps (le bouton de démo « Lecture simultanée » est retiré). Les tests utilisateurs devront vérifier le pouls des utilisateurs.',
+        ],
+      },
+      {
+        screen: 'Formats et production (contexte)',
+        items: [
+          'Lives et webinaires : live finance d’environ 30 minutes, horizontal, hebdomadaire souhaité ; webinaires (~6 par an) filmés à l’horizontale par des partenaires externes.',
+          'Vidéos d’actualité surtout courtes, produites en vertical et en horizontal, souvent de même durée (Instagram pénalise le vertical au-delà de 3 minutes, YouTube favorise le long horizontal).',
+        ],
+      },
+      {
+        screen: 'Organisation et découverte des vidéos',
+        items: [
+          '« Dernières vidéos » / « Actu » redondants ; miniatures Live et Webinaire distinguées : carte Live (personne à l’image, pastille « En direct »), carte Webinaire en affiche (grand titre + image du sujet), en 16:9.',
+          'Historique des vidéos : panneau « En continu » (liste avec dates et titres) avec une barre de recherche limitée aux vidéos de la page Vidéo ; la liste suit la vidéo en cours ; sur desktop, le panneau s’ouvre sous le bouton et la vidéo se réduit à droite.',
+          '« À voir aussi » dans les articles : carte vidéo 16:9 discrète (quel que soit le format d’origine), qui ouvre le lecteur en portrait ; en bas d’article, carrousels « Pour vous » et « Lire aussi » (contenu partenaire).',
+          'Pastille rouge avec un nombre sur le bouton Vidéo quand de nouvelles vidéos sont disponibles ; elle disparaît dès que la page Vidéo a été visitée.',
+        ],
+      },
+      {
+        screen: 'Notifications',
+        items: [
+          'Push vidéo : deux variantes sur iOS et Android — « Vidéo » (iOS : vignette à l’arrivée, vidéo lue à l’appui long ; Android : aperçu animé selon l’appareil) et « Image fixe » (titre puis image de la vidéo en paysage avec ▶ et durée), la plus simple et identique sur les deux systèmes.',
+          'Granularité des réglages : nouveau menu du compte (rangées compactes) avec une page « Notifications » — un interrupteur général et un par type : Alertes info, Articles, Vidéos, Lives et webinaires, Événements, Podcasts (composant AccountMenu du Design System).',
+        ],
+      },
+      {
+        screen: 'Mise en avant sur la Une',
+        items: [
+          'Actu chaude : vidéo en 16:9 dans les quatre cartes du haut (2e carte), titre affiché 1 s avant la lecture, sous-titres pendant la lecture.',
+          'Prototype desktop passé sur la nouvelle Une.',
+          'Boucles de 20 s dans les teasers de la home : 22 extraits (Le Temps et autres médias, pour le prototype et les tests uniquement).',
+        ],
+      },
+      {
+        screen: 'Également dans le design en cours',
+        items: [
+          'Un seul écran de prototype avec deux menus : Support (App / Web) et Format (Mobile / Tablette / Desktop) ; changer de support ou de format garde l’écran en cours.',
+          'Section « En vidéos » de la home = composant Carousel du DS (mobile : 1 vidéo en lecture ; tablette : 3 ; desktop : lecture au survol).',
+          'Composants du Design System mis à jour ou créés : VideoCard (court, 16:9, live, webinaire), Carousel « En vidéos », CarouselRecirculation, SearchInput sur fond sombre, SegmentedControl, AccountMenu, Mini app (app tablette).',
+        ],
+      },
+    ],
+  },
+];
+
+export const LATEST = ITERATIONS[ITERATIONS.length - 1];
+export const iterationByN = (n: string | null) => ITERATIONS.find((i) => String(i.n) === n) ?? null;

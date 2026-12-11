@@ -1,0 +1,21 @@
+/* Generated from the design canvas (PlaceVideo.dc.html): page-level styles. */
+body{margin:0}
+*{box-sizing:border-box}
+::-webkit-scrollbar{display:none}
+a{color:var(--content-primary-enable)}a:hover{color:var(--content-primary-hover)}
+@keyframes ltKb{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.16) translate(-3%,-2%)}}
+.lt-phone,.lt-phone *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}.lt-phone input,.lt-phone textarea{-webkit-user-select:text;user-select:text}
+.lt-kb{animation:ltKb 9s ease-in-out infinite alternate}
+@keyframes ltGif{0%,49%{opacity:0}50%,100%{opacity:1}}
+.lt-gif{animation:ltGif 1.4s steps(1) infinite}
+@keyframes ltPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.lt-pulse{animation:ltPulse 1.6s ease-in-out infinite}
+@keyframes ltInA{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ltInB{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lt-inA{animation:ltInA .45s cubic-bezier(.2,.8,.2,1) both}
+.lt-inB{animation:ltInB .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ltUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.lt-up{animation:ltUp .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ltSpin{to{transform:rotate(360deg)}}
+.lt-spin{animation:ltSpin .9s linear infinite}
+@media (prefers-reduced-motion: reduce){.lt-kb,.lt-gif,.lt-pulse,.lt-inA,.lt-inB,.lt-up{animation:none}}

@@ -1,0 +1,113 @@
+/* Uses the Le Temps design-system tokens (tokens.css). */
+.lt-itmenu {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 10000;
+  font-family: var(--font-sans);
+  color: var(--content-base-enable);
+}
+.lt-itmenu-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-base-enable);
+  border-radius: 9999px;
+  background: var(--background-base-enable);
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-sm-font-size);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+.lt-itmenu-old {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--background-secondary-enable);
+  color: var(--content-secondary-enable);
+  font-size: var(--text-xs-font-size);
+  font-weight: 500;
+}
+.lt-itmenu-panel {
+  position: absolute;
+  bottom: 44px;
+  right: 0;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100vh - 72px);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border-base-enable);
+  border-radius: 12px;
+  background: var(--background-base-enable);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.18);
+  font-size: var(--text-sm-font-size);
+  line-height: var(--text-sm-line-height);
+}
+.lt-itmenu-h {
+  margin: 0 0 8px;
+  color: var(--content-secondary-enable);
+  font-size: var(--text-xs-font-size);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lt-itmenu-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.lt-itmenu-it {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.lt-itmenu-it:hover {
+  background: var(--background-secondary-enable);
+}
+.lt-itmenu-it[aria-current] {
+  background: var(--background-invert-enable);
+  color: var(--content-invert-enable);
+}
+.lt-itmenu-it em {
+  font-style: normal;
+  font-weight: 500;
+}
+.lt-itmenu-date {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.lt-itmenu-changes {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-base-enable);
+}
+.lt-itmenu-scr {
+  margin: 12px 0 4px;
+  font-weight: 600;
+}
+.lt-itmenu-changes ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.lt-itmenu-changes li + li {
+  margin-top: 4px;
+}
+.lt-itmenu-note {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-secondary-enable);
+}
+.lt-itmenu-intro {
+  margin: 8px 0 0;
+  color: var(--content-secondary-enable);
+}
+.lt-itmenu-intro a {
+  color: inherit;
+}
