@@ -93,7 +93,7 @@ export const ITERATIONS: Iteration[] = [
   },
   {
     n: 4,
-    date: '11 décembre 2026',
+    date: '14 décembre 2026',
     ds: 'bundle-it4.js',
     load: {
       iphone: it4Video,
@@ -143,6 +143,16 @@ export const ITERATIONS: Iteration[] = [
           'Actu chaude : vidéo en 16:9 dans les quatre cartes du haut (2e carte), titre affiché 1 s avant la lecture, sous-titres pendant la lecture.',
           'Prototype desktop passé sur la nouvelle Une.',
           'Boucles de 20 s dans les teasers de la home : 22 extraits (Le Temps et autres médias, pour le prototype et les tests uniquement).',
+        ],
+      },
+      {
+        screen: 'Mode test utilisateur',
+        items: [
+          'Le prototype s’ouvre désormais en mode test, sur l’écran « Réglages de la session », à remplir avec la personne d’après l’entretien préalable : appareil (iPhone, iPad, ordinateur), support (App / Web), premier lancement avec ou sans notification, fréquence de visite et nombre de nouvelles vidéos au retour.',
+          'Avec notification, celle-ci arrive sur l’écran d’accueil du téléphone 3 secondes après « Commencer ».',
+          'Simulation d’un retour : la personne quitte l’app (ou le site), l’animateur dit la phrase de retour liée à la fréquence choisie (« Quelques heures plus tard… », « Le lendemain… », « Une semaine plus tard… »…), puis elle revient et trouve les nouvelles vidéos (sur la base de 4 vidéos publiées par semaine).',
+          'Panneau animateur (appui long de 2 s) : nombre de nouvelles vidéos au retour, envoyer la notification, appliquer le retour, revenir aux réglages, recommencer ou quitter le test.',
+          '« Voir tout » quitte le mode test et rouvre le prototype complet ; « Mode test (usager) » dans le menu de démo y revient. Le lien avec « ?test=0 » ouvre directement le prototype complet.',
         ],
       },
       {

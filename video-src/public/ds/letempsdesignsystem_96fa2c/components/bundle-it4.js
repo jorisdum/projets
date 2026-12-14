@@ -24,6 +24,8 @@ const {
  *   Size     → size: md (44px) | sm (34px)
  *   Icon only→ iconOnly (circular, single icon)
  *   State    → native :hover / :active / :focus-visible / :disabled
+ *              No hover in a touch context: inside an ancestor with
+ *              data-lt-input="touch" (app frame), :hover styles do not apply.
  *
  * Colors come entirely from tokens/theme.css (light + dark), which
  * mirror the same Figma variables (background/*, content/*, border/*).
@@ -42,26 +44,26 @@ const CSS = `
 .lt-btn[data-full="true"]{width:100%;}
 /* primary — filled Bordeaux */
 .lt-btn[data-variant="primary"]{background:var(--background-primary-enable);color:var(--content-invert-enable);}
-.lt-btn[data-variant="primary"]:hover:not(:disabled){background:var(--background-primary-hover);}
+.lt-btn[data-variant="primary"]:hover:not(:disabled):not([data-lt-input="touch"] *){background:var(--background-primary-hover);}
 /* secondary — filled beige */
 .lt-btn[data-variant="secondary"]{background:var(--background-secondary-enable);color:var(--content-base-enable);}
-.lt-btn[data-variant="secondary"]:hover:not(:disabled){background:var(--background-secondary-hover);}
+.lt-btn[data-variant="secondary"]:hover:not(:disabled):not([data-lt-input="touch"] *){background:var(--background-secondary-hover);}
 /* premium — filled gold */
 .lt-btn[data-variant="premium"]{background:var(--background-premium-enable);color:var(--content-base-enable);}
-.lt-btn[data-variant="premium"]:hover:not(:disabled){background:var(--background-premium-hover,var(--background-premium-enable-100));}
+.lt-btn[data-variant="premium"]:hover:not(:disabled):not([data-lt-input="touch"] *){background:var(--background-premium-hover,var(--background-premium-enable-100));}
 /* premium fill is gold in both themes, so its label keeps the dark ink in dark mode */
 [data-theme="dark"] .lt-btn[data-variant="premium"]:not([data-appearance="text"]){color:var(--content-invert-enable);}
 /* offer — outlined */
 .lt-btn[data-variant="offer"]{background:transparent;color:var(--content-offer-enable);box-shadow:inset 0 0 0 1px var(--border-offer-enable);}
-.lt-btn[data-variant="offer"]:hover:not(:disabled){color:var(--content-offer-hover);box-shadow:inset 0 0 0 1px var(--border-offer-hover);}
+.lt-btn[data-variant="offer"]:hover:not(:disabled):not([data-lt-input="touch"] *){color:var(--content-offer-hover);box-shadow:inset 0 0 0 1px var(--border-offer-hover);}
 /* ghost — text link */
 .lt-btn[data-variant="ghost"]{background:transparent;color:var(--content-primary-enable);text-decoration:underline;text-underline-offset:2px;padding-left:0;padding-right:0;min-height:0;}
-.lt-btn[data-variant="ghost"]:hover:not(:disabled){color:var(--content-primary-hover);}
+.lt-btn[data-variant="ghost"]:hover:not(:disabled):not([data-lt-input="touch"] *){color:var(--content-primary-hover);}
 /* brand sign-in (Figma "Brand=Apple|Google") — brand guidelines colours, not themed */
 .lt-btn[data-variant="apple"],.lt-btn[data-variant="google"]{min-height:40px;height:40px;border-radius:4px;background:#FFFFFF;gap:0;padding:0 12px 0 0;font-weight:500;}
 .lt-btn[data-variant="apple"]{color:#000000;box-shadow:inset 0 0 0 1px #000000;font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,var(--font-sans,"General Sans"),sans-serif;font-size:15px;line-height:100%;letter-spacing:-0.32px;}
 .lt-btn[data-variant="google"]{color:#1F1F1F;box-shadow:inset 0 0 0 1px #747775;font-family:Roboto,var(--font-sans,"General Sans"),sans-serif;font-size:14px;line-height:100%;gap:10px;padding-right:8px;}
-.lt-btn[data-variant="apple"]:hover:not(:disabled),.lt-btn[data-variant="google"]:hover:not(:disabled){background:#F7F7F7;}
+.lt-btn[data-variant="apple"]:hover:not(:disabled):not([data-lt-input="touch"] *),.lt-btn[data-variant="google"]:hover:not(:disabled):not([data-lt-input="touch"] *){background:#F7F7F7;}
 .lt-btn[data-variant="apple"][data-icononly="true"],.lt-btn[data-variant="google"][data-icononly="true"]{width:40px;height:40px;min-height:40px;padding:0;gap:0;border-radius:9999px;}
 .lt-btn__brand{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;}
 .lt-btn[data-variant="google"]:not([data-icononly="true"]) .lt-btn__brand{width:38px;}
@@ -82,14 +84,14 @@ const CSS = `
 .lt-btn[data-appearance="text"]:not([data-icononly="true"]){text-decoration:none;}
 .lt-btn[data-appearance="text"]:not([data-icononly="true"]) .lt-btn__lab{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
 .lt-btn[data-appearance="text"] .lt-btn__ico{text-decoration:none;}
-.lt-btn[data-appearance="text"]:hover:not(:disabled){background:transparent;}
+.lt-btn[data-appearance="text"]:hover:not(:disabled):not([data-lt-input="touch"] *){background:transparent;}
 .lt-btn[data-appearance="text"]:focus-visible{box-shadow:0 0 0 2px var(--background-page-base),0 0 0 4px var(--border-base-enable);border-radius:6px;}
 .lt-btn[data-appearance="text"][data-variant="primary"]{color:var(--content-primary-enable);}
-.lt-btn[data-appearance="text"][data-variant="primary"]:hover:not(:disabled){color:var(--content-primary-hover);}
+.lt-btn[data-appearance="text"][data-variant="primary"]:hover:not(:disabled):not([data-lt-input="touch"] *){color:var(--content-primary-hover);}
 .lt-btn[data-appearance="text"][data-variant="secondary"]{color:var(--content-base-enable);}
-.lt-btn[data-appearance="text"][data-variant="secondary"]:hover:not(:disabled){color:var(--content-base-hover,var(--content-base-enable));}
+.lt-btn[data-appearance="text"][data-variant="secondary"]:hover:not(:disabled):not([data-lt-input="touch"] *){color:var(--content-base-hover,var(--content-base-enable));}
 .lt-btn[data-appearance="text"][data-variant="premium"]{color:var(--content-premium-enable);}
-.lt-btn[data-appearance="text"][data-variant="premium"]:hover:not(:disabled){color:var(--content-premium-hover);}
+.lt-btn[data-appearance="text"][data-variant="premium"]:hover:not(:disabled):not([data-lt-input="touch"] *){color:var(--content-premium-hover);}
 .lt-btn[data-appearance="text"]:disabled{background:transparent;box-shadow:none;color:var(--content-disable);}
 .lt-btn[data-appearance="text"][data-icononly="true"]{text-decoration:none;}
 .lt-btn__ico{display:inline-flex;align-items:center;justify-content:center;width:var(--_ico);height:var(--_ico);flex:none;}
@@ -2818,7 +2820,7 @@ function Checkbox(_p = {}) {
     "aria-checked": selected,
     disabled: disabled,
     onClick: toggle,
-    onMouseEnter: () => setHover(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
     onMouseLeave: () => setHover(false),
     onFocus: () => setFocus(true),
     onBlur: () => setFocus(false),
@@ -3010,7 +3012,7 @@ function DatePicker(_p = {}) {
     type: "button",
     disabled: disabled,
     onClick: () => setOpen(o => !o),
-    onMouseEnter: () => setHover(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
     onMouseLeave: () => setHover(false),
     onFocus: () => setFocus(true),
     onBlur: () => setFocus(false),
@@ -3142,7 +3144,7 @@ function DayCell({
   return /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: () => onPick(d),
-    onMouseEnter: () => setH(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setH(true); },
     onMouseLeave: () => setH(false),
     style: {
       height: 32,
@@ -3392,7 +3394,7 @@ function Pill({
   return /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: onClick,
-    onMouseEnter: () => setH(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setH(true); },
     onMouseLeave: () => setH(false),
     style: {
       border: 0,
@@ -3552,7 +3554,7 @@ function Radio(_p = {}) {
     disabled: disabled,
     name: p.name,
     onClick: pick,
-    onMouseEnter: () => setHover(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
     onMouseLeave: () => setHover(false),
     onFocus: onFocus,
     onBlur: () => setFocus(false),
@@ -4036,7 +4038,7 @@ function SearchInput(_p = {}) {
     "label",
     {
       className: [p.className, dark ? "ds-search-ondark" : ""].filter(Boolean).join(" ") || void 0,
-      onMouseEnter: () => setHover(true),
+      onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
       onMouseLeave: () => setHover(false),
       style: {
         display: "flex",
@@ -4159,7 +4161,7 @@ function SelectInput(_p = {}) {
     type: "button",
     disabled: disabled,
     onClick: () => setOpen(o => !o),
-    onMouseEnter: () => setHover(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
     onMouseLeave: () => setHover(false),
     style: {
       display: 'flex',
@@ -4237,7 +4239,7 @@ function SelectInput(_p = {}) {
       background: o === value ? 'var(--background-secondary-enable)' : 'transparent'
     },
     onMouseEnter: e => {
-      if (o !== value) e.currentTarget.style.background = 'var(--background-secondary-enable)';
+      if (o !== value && !e.currentTarget.closest('[data-lt-input="touch"]')) e.currentTarget.style.background = 'var(--background-secondary-enable)';
     },
     onMouseLeave: e => {
       if (o !== value) e.currentTarget.style.background = 'transparent';
@@ -4417,7 +4419,7 @@ function Switch(_p = {}) {
     disabled: disabled,
     className: props.className,
     onClick: toggle,
-    onMouseEnter: () => setHover(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
     onMouseLeave: () => {
       setHover(false);
       setPress(false);
@@ -5074,7 +5076,7 @@ function TagGroup(_p = {}) {
           toggle(i);
         }
       },
-      onPointerEnter: () => setHover(i),
+      onPointerEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(i); },
       onPointerLeave: () => {
         setHover(h => h === i ? null : h);
         setPress(p => p === i ? null : p);
@@ -5371,7 +5373,7 @@ function TextInput(_p = {}) {
       color: labelColor
     }
   }, p.label), /*#__PURE__*/React.createElement("label", {
-    onMouseEnter: () => setHover(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
     onMouseLeave: () => setHover(false),
     style: {
       display: 'flex',
@@ -5556,7 +5558,7 @@ function Textarea(_p = {}) {
       color: disabled ? 'var(--content-disable)' : 'var(--content-base-enable)'
     }
   }, p.label), /*#__PURE__*/React.createElement("div", {
-    onMouseEnter: () => setHover(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
     onMouseLeave: () => setHover(false),
     style: {
       borderRadius: 2,
@@ -5703,7 +5705,7 @@ function BlocLink(_p = {}) {
     disabled: disabled,
     className: props.className,
     onClick: onClick,
-    onMouseEnter: () => setHover(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
     onMouseLeave: () => {
       setHover(false);
       setPress(false);
@@ -5828,7 +5830,7 @@ function Crumb({
   }
   return /*#__PURE__*/React.createElement("a", {
     href: item.href,
-    onMouseEnter: () => setHover(true),
+    onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
     onMouseLeave: () => setHover(false),
     style: {
       ...base,
@@ -6287,7 +6289,7 @@ function VideoRail({ title, items, linkLabel = "Voir plus", layout = "mobile", s
       onPointerLeave: up,
       style: { margin: desktop ? 0 : "0 -16px", padding: desktop ? 0 : "0 16px", display: "flex", gap: 10, overflowX: "auto", scrollSnapType: "x mandatory", scrollPadding: "0 16px", scrollbarWidth: "none", cursor: "grab", touchAction: "pan-x pan-y", overscrollBehaviorX: "contain" }
     },
-    items.map((c, i) => /* @__PURE__ */ React.createElement("div", { key: i, onMouseEnter: desktop ? () => setHover(i) : void 0, onMouseLeave: desktop ? () => setHover((h) => h === i ? -1 : h) : void 0, style: { flex: desktop ? "0 0 calc((100% - 30px) / 4)" : tablet ? "0 0 calc((100% - 48px) / 3)" : "0 0 calc(100% - 28px)", scrollSnapAlign: "start", minWidth: 0 } }, /* @__PURE__ */ React.createElement(__ds_scope.VideoCard, { mode: "app", ...c, autoPlay: desktop ? i === hover : tablet ? i >= active && i < active + 3 : i === active, playDelay: desktop ? 0 : void 0 })))
+    items.map((c, i) => /* @__PURE__ */ React.createElement("div", { key: i, onMouseEnter: desktop ? (e) => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(i); } : void 0, onMouseLeave: desktop ? () => setHover((h) => h === i ? -1 : h) : void 0, style: { flex: desktop ? "0 0 calc((100% - 30px) / 4)" : tablet ? "0 0 calc((100% - 48px) / 3)" : "0 0 calc(100% - 28px)", scrollSnapAlign: "start", minWidth: 0 } }, /* @__PURE__ */ React.createElement(__ds_scope.VideoCard, { mode: "app", ...c, autoPlay: desktop ? i === hover : tablet ? i >= active && i < active + 3 : i === active, playDelay: desktop ? 0 : void 0 })))
   ), /* @__PURE__ */ React.createElement("div", { "aria-hidden": "true", style: { position: "relative", height: 4, margin: "0 auto", width: 120, borderRadius: "var(--radius-full)", background: "var(--border-secondary-enable)", overflow: "hidden" } }, /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", top: 0, bottom: 0, left: bar.l + "%", width: bar.w + "%", borderRadius: "var(--radius-full)", background: "var(--content-base-enable)", transition: "left .15s linear" } })), /* @__PURE__ */ React.createElement("span", { style: { alignSelf: "center", marginTop: -8, fontFamily: "var(--font-sans)", fontSize: "var(--text-xs-font-size)", lineHeight: "var(--text-xs-line-height)", color: "var(--content-secondary-enable)" } }, active + 1, " / ", items.length));
 }
 
@@ -7562,7 +7564,7 @@ const TABS_RUBRICS = [{
 }, {
   label: 'Iran'
 }, {
-  label: "Séries d'été"
+  label: 'Vidéos'
 }, {
   label: 'Suisse'
 }, {
@@ -7581,8 +7583,6 @@ const TABS_RUBRICS = [{
   label: 'Sport'
 }, {
   label: 'Cyber'
-}, {
-  label: 'Vidéos'
 }, {
   label: 'Podcasts'
 }, {
@@ -7698,7 +7698,7 @@ function Tabs(_p = {}) {
       role: "tab",
       "aria-selected": on,
       onClick: guardClick(i),
-      onMouseEnter: () => setHover(i),
+      onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(i); },
       onMouseLeave: () => setHover(h => h === i ? -1 : h),
       style: {
         position: 'relative',
@@ -7728,7 +7728,10 @@ function Tabs(_p = {}) {
     }, /*#__PURE__*/React.createElement(__ds_scope.Glyph, {
       name: t.icon,
       size: 16
-    })) : null, t.label, t.dot ? /*#__PURE__*/React.createElement("span", {
+    })) : null, t.label, t.badge ? /*#__PURE__*/React.createElement("span", {
+      "aria-label": t.badge + ' nouveautés',
+      style: { minWidth: 18, height: 18, padding: '0 4px', boxSizing: 'border-box', borderRadius: 'var(--radius-full)', flexShrink: 0, background: 'var(--lt-primary-action-container)', color: 'var(--lt-txt-on-primary-container)', fontSize: 12, fontWeight: 600, lineHeight: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }
+    }, t.badge) : null, t.dot && !t.badge ? /*#__PURE__*/React.createElement("span", {
       style: {
         width: 6,
         height: 6,
@@ -9663,7 +9666,7 @@ function Subtitle({ subtitles, t, bottom }) {
   if (!text) return null;
   return /* @__PURE__ */ React.createElement("div", { "aria-live": "off", style: { position: "absolute", left: 12, right: 12, bottom, display: "flex", justifyContent: "center", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("span", { style: { maxWidth: "100%", padding: "4px 8px", borderRadius: "var(--radius-sm)", background: "color-mix(in srgb, var(--background-static-dark-raised) 70%, transparent)", color: "var(--content-static-light)", fontFamily: SANS, fontSize: "var(--text-sm-font-size)", lineHeight: "var(--text-sm-line-height)", fontWeight: 500, textAlign: "center", textWrap: "balance" } }, text));
 }
-function AppCard({ title, duration, still, video, rubric, subtitles, type = "video", tag, format, autoPlay = true, playDelay = AUTOPLAY_DELAY, fill = false, onClick, style }) {
+function AppCard({ title, duration, still, video, rubric, subtitles, type = "video", tag, format, autoPlay = true, playDelay = AUTOPLAY_DELAY, fill = false, titlePanel = type === "live", onClick, style }) {
   const [sound, setSound] = React.useState(false);
   const playing = useAfter(!!video && autoPlay, playDelay);
   const [ref, p, onTime, t] = useClip(playing, sound);
@@ -9671,7 +9674,7 @@ function AppCard({ title, duration, still, video, rubric, subtitles, type = "vid
   return /* @__PURE__ */ React.createElement("div", { role: "link", tabIndex: 0, "aria-label": "Regarder la vid\xE9o : " + title, onClick, style: { width: "100%", height: fill ? "100%" : void 0, cursor: "pointer", ...style } }, /* @__PURE__ */ React.createElement("div", { style: { position: "relative", width: "100%", aspectRatio: fill ? void 0 : (format ? format === "normal" : type !== "video") ? "16/9" : "4/5", height: fill ? "100%" : void 0, overflow: "hidden", borderRadius: "var(--radius-sm)", background: "var(--background-static-dark-raised)" } }, /* @__PURE__ */ React.createElement("img", { src: still, alt: "", draggable: false, style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" } }), video && /* @__PURE__ */ React.createElement("video", { ref, src: video, poster: still, muted: true, loop: true, playsInline: true, preload: "auto", onTimeUpdate: onTime, style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" } }), type === "webinar" && /* @__PURE__ */ React.createElement("div", { style: fade }, /* @__PURE__ */ React.createElement(WebinarFace, { title, meta: rubric, duration, still, wide: fill || (format ? format === "normal" : true) })), type !== "webinar" && /* @__PURE__ */ React.createElement("div", { style: { ...fade, position: "absolute", left: 10, top: 10, display: "flex", gap: 6 } }, type === "live" && !tag ? /* @__PURE__ */ React.createElement(TypeTag, { type: "live" }) : /* @__PURE__ */ React.createElement("span", { style: PILL }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: "Play", size: 16 }), duration), type === "live" && tag && /* @__PURE__ */ React.createElement(TypeTag, { type: "live", label: tag })), video && /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": sound ? "Couper le son" : "Activer le son", onClick: (e) => {
     e.stopPropagation();
     setSound(!sound);
-  }, style: { position: "absolute", right: 6, top: 6, width: 44, height: 44, padding: 0, border: 0, background: "transparent", color: "var(--content-static-light)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" } }, /* @__PURE__ */ React.createElement("span", { style: { width: 32, height: 32, borderRadius: "var(--radius-full)", background: "var(--background-scrim)", display: "flex", alignItems: "center", justifyContent: "center" } }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: sound ? "Volume" : "Mute", size: 18 }))), type !== "webinar" && /* @__PURE__ */ React.createElement("div", { style: { ...PANEL, ...fade, position: "absolute", left: 0, right: 0, bottom: 0, padding: "12px 14px 16px", display: "flex", flexDirection: "column", gap: "var(--spacing-2)", color: "var(--content-static-light)", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: SANS, fontSize: "var(--text-xs-font-size)", lineHeight: "var(--text-xs-line-height)", fontWeight: 600, letterSpacing: ".04em", textTransform: "uppercase" } }, type === "live" ? "Live" : type === "webinar" ? "Webinaire" : "Vid\xE9o", rubric ? " \xB7 " + rubric : ""), /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "var(--font-serif)", fontSize: "var(--text-lg-font-size)", lineHeight: "var(--text-lg-line-height)", fontWeight: 500, textWrap: "pretty" } }, title)), playing && /* @__PURE__ */ React.createElement(Subtitle, { subtitles, t, bottom: 14 }), video && /* @__PURE__ */ React.createElement("div", { "aria-hidden": "true", style: { position: "absolute", left: 0, right: 0, bottom: 0, height: 3, background: "color-mix(in srgb, var(--content-static-light) 30%, transparent)" } }, /* @__PURE__ */ React.createElement("div", { style: { height: "100%", width: (p * 100).toFixed(1) + "%", background: "var(--content-static-light)", transition: "width .4s linear" } }))));
+  }, style: { position: "absolute", right: 6, top: 6, width: 44, height: 44, padding: 0, border: 0, background: "transparent", color: "var(--content-static-light)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" } }, /* @__PURE__ */ React.createElement("span", { style: { width: 32, height: 32, borderRadius: "var(--radius-full)", background: "var(--background-scrim)", display: "flex", alignItems: "center", justifyContent: "center" } }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: sound ? "Volume" : "Mute", size: 18 }))), type !== "webinar" && titlePanel && /* @__PURE__ */ React.createElement("div", { style: { ...PANEL, ...fade, position: "absolute", left: 0, right: 0, bottom: 0, padding: "12px 14px 16px", display: "flex", flexDirection: "column", gap: "var(--spacing-2)", color: "var(--content-static-light)", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: SANS, fontSize: "var(--text-xs-font-size)", lineHeight: "var(--text-xs-line-height)", fontWeight: 600, letterSpacing: ".04em", textTransform: "uppercase" } }, type === "live" ? "Live" : type === "webinar" ? "Webinaire" : "Vid\xE9o", rubric ? " \xB7 " + rubric : ""), /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "var(--font-serif)", fontSize: "var(--text-lg-font-size)", lineHeight: "var(--text-lg-line-height)", fontWeight: 500, textWrap: "pretty" } }, title)), playing && /* @__PURE__ */ React.createElement(Subtitle, { subtitles, t, bottom: 14 }), video && /* @__PURE__ */ React.createElement("div", { "aria-hidden": "true", style: { position: "absolute", left: 0, right: 0, bottom: 0, height: 3, background: "color-mix(in srgb, var(--content-static-light) 30%, transparent)" } }, /* @__PURE__ */ React.createElement("div", { style: { height: "100%", width: (p * 100).toFixed(1) + "%", background: "var(--content-static-light)", transition: "width .4s linear" } }))));
 }
 function DesktopTile({ title, duration, still, video, meta, badge, subtitles, type = "video", tag, format, autoPlay = false, onClick, style }) {
   const [hover, setHover] = React.useState(false);
@@ -9685,7 +9688,7 @@ function DesktopTile({ title, duration, still, video, meta, badge, subtitles, ty
       type: "button",
       "aria-label": "Regarder : " + title,
       onClick,
-      onMouseEnter: () => setHover(true),
+      onMouseEnter: e => { if (!e.currentTarget.closest('[data-lt-input="touch"]')) setHover(true); },
       onMouseLeave: () => setHover(false),
       onFocus: () => setHover(true),
       onBlur: () => setHover(false),
@@ -9934,7 +9937,7 @@ function BottomNavPreview({ items, style }) {
 }
 
 const NAV_FIXED = [{ id: 'alaune', label: 'À la une' }, { id: 'encontinu', label: 'En continu' }];
-const NAV_RUBRICS = ['Iran', 'Séries d’été', 'Suisse', 'Monde', 'Économie', 'Opinions', 'Culture', 'Société', 'Sciences', 'Sport', 'Cyber', 'Vidéos', 'Podcasts', 'E-Paper', 'Data'].map(l => ({ id: l.toLowerCase(), label: l, checked: true }));
+const NAV_RUBRICS = ['Iran', 'Vidéos', 'Suisse', 'Monde', 'Économie', 'Opinions', 'Culture', 'Société', 'Sciences', 'Sport', 'Cyber', 'Podcasts', 'E-Paper', 'Data'].map(l => ({ id: l.toLowerCase(), label: l, checked: true, ...(l === 'Vidéos' ? { badge: 3 } : {}) }));
 const NAV_SHORTCUTS = [
   { id: 'contenus', label: 'Mes contenus', icon: 'Save', checked: true }, { id: 'epaper', label: 'E-Paper', icon: 'EPaper', checked: true },
   { id: 'audio', label: 'Audio', icon: 'Audio', checked: false }, { id: 'videos', label: 'Vidéos', icon: 'Video', checked: false, badge: 3 },

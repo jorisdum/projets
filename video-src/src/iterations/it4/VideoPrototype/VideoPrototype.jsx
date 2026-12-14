@@ -1955,7 +1955,8 @@ export default class VideoPrototype extends DCLogic {
       const mk = ([vi, dur, lead], j) => {
         const kk = 'vb_' + k + '_' + j;
         const gs = GSHOT[kk];
-        const sh = gs ? gs[0].map(A) : [items[vi].img];
+        const pst = VideoPrototype.POSTER[GIFV[kk]];
+        const sh = pst ? [pst, pst, pst] : gs ? gs[0].map(A) : [items[vi].img];
         while (sh.length < 3) sh.push(sh[sh.length - 1]);
         return {
           s1: sh[0],
@@ -2003,6 +2004,10 @@ export default class VideoPrototype extends DCLogic {
   }
   state = {
     chan: 'app',
+    testMode: !/[?&](test=0|demo=1)/.test(location.search),
+    startScr: !/[?&](test=0|demo=1)/.test(location.search),
+    tCfg: { dev: 'phone', chan: 'app', notif: 'on', cadI: 1, nNew: '1' },
+    hideNew: 0,
     multi: true,
     iosTab: 0,
     searching: false,
@@ -2055,6 +2060,18 @@ export default class VideoPrototype extends DCLogic {
     });
   }
   componentDidMount() {
+    this.onTestResize = () => {
+      const c = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      const patch = {};
+      if (c !== !!this.state.tCompact) patch.tCompact = c;
+      if (this.state.testMode && c && this.curDev() !== 'desktop') {
+        const land = window.innerWidth > window.innerHeight;
+        if (land !== !!this.state.landscape) patch.landscape = land;
+      }
+      if (Object.keys(patch).length) this.setState(patch);
+    };
+    window.addEventListener('resize', this.onTestResize);
+    setTimeout(this.onTestResize, 0);
     {
       let framed = false;
       try {
@@ -2627,9 +2644,11 @@ export default class VideoPrototype extends DCLogic {
               'Permis et seniors: alors que la population vieillit, les méthodes d’évaluation de la conduite après 75 ans sont de plus en plus contestées',
           };
           if (t.closest('a')) e.preventDefault();
+          const mg = im.parentElement && im.parentElement.querySelector('.lt-mont[data-gv]');
           this.openArticle({
             title: RT[im.getAttribute('data-railgif')],
             img: im.src,
+            gif: mg ? mg.getAttribute('data-gv') : '',
             dur: '0:20',
             shots: [im.src, im.src, im.src],
             fx: 'lt-fx-none',
@@ -2648,7 +2667,8 @@ export default class VideoPrototype extends DCLogic {
       if (vo && vk.indexOf('vb_') === 0) {
         if (t.closest('a')) e.preventDefault();
         if (vo.kiev) this.openArticle();
-        else this.openArticle({ title: vo.title, img: vo.src, dur: vo.dur });
+        else
+          this.openArticle({ title: vo.title, img: vo.src, dur: vo.dur, gif: (this.d().VB.__all[vk] || {}).gif || '' });
         return;
       }
       if (vo) {
@@ -2668,6 +2688,36 @@ export default class VideoPrototype extends DCLogic {
         this.openReader(-1, false);
         if (vk.indexOf('vb_') === 0) this.toVideo();
         return;
+      }
+      if (!t.closest('button, [role="button"], [data-artroot]')) {
+        let card = null,
+          hd = null;
+        for (let el = t, n = 0; el && el !== feed && n < 9; el = el.parentElement, n++) {
+          const hs = el.querySelectorAll ? el.querySelectorAll('h2, h3, h4') : [];
+          if (hs.length === 1 && hs[0].textContent.trim().length > 25) {
+            card = el;
+            hd = hs[0];
+            if (el.querySelector('img, video')) break;
+          } else if (hs.length > 1) break;
+        }
+        const title = hd && hd.textContent.trim().replace(/^●\s*/, '');
+        if (card && title && this.realArt(title)) {
+          e.preventDefault();
+          const vid = card.querySelector('video');
+          const gvb = card.querySelector('[data-gv]');
+          const gk = card.closest('[data-gif]') || card.querySelector('[data-gif]');
+          const all = this.d().VB.__all;
+          const gke = gk && all[gk.getAttribute('data-gif')];
+          const gif =
+            (gvb && gvb.getAttribute('data-gv')) ||
+            (gke && gke.gif) ||
+            (vid && (vid.getAttribute('data-src') || vid.getAttribute('src'))) ||
+            '';
+          const ie = Array.prototype.slice.call(card.querySelectorAll('img')).find((x) => x.offsetWidth >= 100);
+          const img = ie ? ie.getAttribute('src') : '';
+          this.openArticle({ title, img, gif, dur: '0:20', shots: [img, img, img], fx: 'lt-fx-none' });
+          return;
+        }
       }
       if (t.closest('button, a, [role="button"]')) return;
       const art = t.closest('article');
@@ -2764,6 +2814,8 @@ export default class VideoPrototype extends DCLogic {
           v.playsInline = true;
           v.autoplay = true;
           v.src = (window.__ltRes && window.__ltRes(src)) || src;
+          if (VideoPrototype.POSTER[src])
+            v.poster = (window.__ltRes && window.__ltRes(VideoPrototype.POSTER[src])) || VideoPrototype.POSTER[src];
           v.style.cssText =
             'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none';
           box.insertBefore(v, b);
@@ -2869,11 +2921,15 @@ export default class VideoPrototype extends DCLogic {
       document.querySelectorAll('.lt-mont[data-rg]').forEach((m) => {
         if (m.querySelector(':scope > .lt-vtag, :scope > .lt-credit')) return;
         const sm = m.offsetWidth < 160;
+        const CRD = {
+          'media/0fec980eba0f140d4707d412e25aee11.mp4': 'RTS',
+          'media/9bf0979a80e196ab75ed550888c8a94d.mp4': 'LCP',
+        };
         if (!sm)
           m.insertAdjacentHTML(
             'beforeend',
             '<span class="lt-credit">Vidéo : ' +
-              srcOf((m.parentElement && m.parentElement.textContent) || 'x') +
+              (CRD[m.getAttribute('data-gv')] || srcOf((m.parentElement && m.parentElement.textContent) || 'x')) +
               '</span>',
           );
         m.insertAdjacentHTML(
@@ -3077,8 +3133,8 @@ export default class VideoPrototype extends DCLogic {
     const sr = sc.getBoundingClientRect();
     const k = fr.width / (feed.offsetWidth || fr.width) || 1;
     [
-      ['sugg-societes-chocs.jpg', 'media/e11f1d11891eb3f24dbe95a4fefbd807.mp4'],
-      ['mostread-permis.jpg', 'media/303020795276c633d931849ddaf82268.mp4'],
+      ['sugg-societes-chocs.jpg', 'media/9bf0979a80e196ab75ed550888c8a94d.mp4'],
+      ['mostread-permis.jpg', 'media/0fec980eba0f140d4707d412e25aee11.mp4'],
     ].forEach(([f, gv]) => {
       const im = feed.querySelector('img[src$="' + f + '"]');
       if (!im || im.getAttribute('data-railgif')) return;
@@ -3103,7 +3159,7 @@ export default class VideoPrototype extends DCLogic {
         'px;pointer-events:none;z-index:0';
       ['lt-m1', 'lt-m2', 'lt-m3'].forEach((c) => {
         const x = document.createElement('img');
-        x.src = im.src;
+        x.src = (gv && VideoPrototype.POSTER[gv]) || im.src;
         x.className = c;
         x.alt = '';
         m.appendChild(x);
@@ -3297,6 +3353,8 @@ export default class VideoPrototype extends DCLogic {
           v.playsInline = true;
           v.autoplay = true;
           v.src = (window.__ltRes && window.__ltRes(src)) || src;
+          if (VideoPrototype.POSTER[src])
+            v.poster = (window.__ltRes && window.__ltRes(VideoPrototype.POSTER[src])) || VideoPrototype.POSTER[src];
           v.style.cssText =
             'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none';
           box.insertBefore(v, box.querySelector(':scope > .lt-vplay'));
@@ -3441,11 +3499,11 @@ export default class VideoPrototype extends DCLogic {
     this.setState({ screen: 'horiz', hzCtrl: false, hzDir: null, hzIn: true });
   }
   openArticle(data) {
-    if (data && data.title && !data.gif) {
+    if (data && data.title && data.gif === undefined) {
       const all = this.d().VB.__all;
       const hit = Object.keys(all)
         .map((k) => all[k])
-        .find((v) => v.gif && (v.title === data.title || (data.img && v.img === data.img)));
+        .find((v) => v.gif && v.title === data.title);
       if (hit) data = Object.assign({}, data, { gif: hit.gif });
     }
     if (data && data.title && !data.blocks) {
@@ -3496,6 +3554,230 @@ export default class VideoPrototype extends DCLogic {
   }
 
   // Articles réels du Temps (archive), affichés à l’ouverture d’un article depuis la Une.
+  // Première image de chaque clip : affichée avant que la vidéo ne démarre, pour ne jamais montrer une ancienne vignette.
+  static POSTER = {
+    'media/1eab0d4e5f7fb33f4fa5611c48a12236.mp4': 'media/bc74965110d55061e315a790b757f2cc.jpg',
+    'media/52a5b1f742a11be626a6cdbf303ffaeb.mp4': 'media/d66f31c73e6a5439e5d45fe893ee93a6.jpg',
+    'media/084ad9125c7523538db525df0fbb085a.mp4': 'media/8b2250cdccff067face41c73a0afb692.jpg',
+    'media/58fd6e4e648a1b82d6094b594cb03281.mp4': 'media/6ca463e6225febbec89365468349536a.jpg',
+    'media/ebafbe57cb953c237d873f3f5ba5d837.mp4': 'media/c6816f0e25213e1462707b8dac31bb63.jpg',
+    'media/5658ed8850bc53e29e0639e91f673bd5.mp4': 'media/b26e95fed86b978b4c710b62cedc4075.jpg',
+    'media/c418b817164bc34b07eb2179f2a83c73.mp4': 'media/5c63bc0e80048547cf430088b1dc0fb8.jpg',
+    'media/38ecd6498be5d4fce272f878fb0bb06f.mp4': 'media/7a9b67d23a8b07a2f68a961aba28fbe8.jpg',
+    'media/fc1e99f07e480acf21b1b77e246c664a.mp4': 'media/47aa2d017cd57044fabfb87be50d4243.jpg',
+    'media/b41f1f60da5e5824830865e592296d5e.mp4': 'media/ff9ba5275d9e5fff89c38e01a1b0543f.jpg',
+    'media/e248e9fb9da95a843f57332267c2894c.mp4': 'media/aff82b0f123bb97b7ca77e22957b7c6e.jpg',
+    'media/1b26591ff6fe2cc30cca1069ff35faa0.mp4': 'media/3669cc0e51ee9db7262eeb2d5530af97.jpg',
+    'media/2508c2eee19bd40f5317810c134d4290.mp4': 'media/886bf10dd12fe5f6604ba533bc91878a.jpg',
+    'media/4b0b0ec440857321e354f3c98ae56e31.mp4': 'media/3004a394d756800bf07e0a8a637abc4a.jpg',
+    'media/faa9080780a3688687ccd0c805ec63c5.mp4': 'media/9ed76579056ec67d4905ede1a3f29abd.jpg',
+    'media/5d26827b9fe81c2ce844fba139a0748e.mp4': 'media/08b00ee23c63d12318e0e47d8f05c5e6.jpg',
+    'media/2d8d1060662ea4507b80827a62d15891.mp4': 'media/07706eb5c4fa3c05a9a2c0446da03b30.jpg',
+    'media/7717197e86a7fe14a34f6401a5aa86fe.mp4': 'media/9e7c93a8a3c14d5f934e0992750509b7.jpg',
+    'media/384335f81efa7c05b8e4fa7b869f5280.mp4': 'media/3e9a02a919b0d50b058651b49d32c2f7.jpg',
+    'media/cd7c07894cf316056aa26a55033ef34a.mp4': 'media/d3644d0268b580100617c3290a65eb20.jpg',
+    'media/2377f9d99321b60e75be1943416ee89e.mp4': 'media/c9f4760803dcab2fe22adefbb3b9f14d.jpg',
+    'media/93f459e64b760f74e673f920f0445152.mp4': 'media/7bdc79df979bab951333a09e27d3259f.jpg',
+    'media/9bf0979a80e196ab75ed550888c8a94d.mp4': 'media/acfc00495fb9a33d396677cf735e6349.jpg',
+    'media/0fec980eba0f140d4707d412e25aee11.mp4': 'media/5f894c3f2fb9654d97cc50b4cac790ab.jpg',
+  };
+  // Navigation personnalisable (DS NavCustomizer) : rubriques du menu du haut, raccourcis du menu du bas.
+  // Mode test utilisateur : écran de démarrage, écran d’accueil du téléphone, retour avec 0, 1 ou 2 nouvelles vidéos, panneau animateur.
+  // Cadence de retour → ce qu’on dit au retour et le nombre de nouvelles vidéos (4 vidéos publiées par semaine).
+  static CAD = [
+    ['Plusieurs fois par jour', '« Quelques heures plus tard… »', 0],
+    ['1 fois par jour', '« Le lendemain… »', 1],
+    ['3 fois par semaine', '« Deux jours plus tard… »', 1],
+    ['2 fois par semaine', '« Trois jours plus tard… »', 2],
+    ['1 fois par semaine', '« Une semaine plus tard… »', 4],
+    ['Quelques fois par mois', '« Dix jours plus tard… »', 6],
+  ];
+  quitTest() {
+    clearTimeout(this.notifT);
+    this.setState({
+      testMode: false,
+      startScr: false,
+      facOpen: false,
+      homeScr: false,
+      homeNotif: false,
+      webAway: false,
+      tAway: false,
+      tApplied: false,
+      hideNew: 0,
+      vidNew: undefined,
+      vidSeen: false,
+      screen: 'home',
+      active: 'une',
+    });
+  }
+  restartTest() {
+    clearTimeout(this.notifT);
+    this.setState({
+      testMode: true,
+      startScr: true,
+      facOpen: false,
+      homeScr: false,
+      homeNotif: false,
+      webAway: false,
+      tAway: false,
+      tApplied: false,
+      sheet: false,
+      fs: false,
+      searching: false,
+      navOpen: false,
+      accOpen: false,
+    });
+  }
+  enterTest() {
+    this.setState({ testMode: true, startScr: true, homeScr: false, facOpen: false });
+  }
+  setTCfg(key, v) {
+    const t = Object.assign({}, this.state.tCfg, { [key]: v });
+    if (key === 'cadI') t.nNew = String(VideoPrototype.CAD[v] ? VideoPrototype.CAD[v][2] : 0);
+    if (t.dev === 'desktop') t.chan = 'web';
+    if (!(t.chan === 'app' && t.dev !== 'desktop')) t.notif = 'off';
+    this.setState({ tCfg: t });
+    if (key === 'dev' || key === 'chan') this.switchDev(t.dev, t.chan);
+  }
+  retPatch() {
+    return { hideNew: 0, tApplied: true, vidSeen: !((this.state.vidNew || 0) > 0) };
+  }
+  startTest() {
+    const t = this.state.tCfg;
+    const n = +t.nNew || 0;
+    const app = t.chan === 'app' && t.dev !== 'desktop';
+    clearTimeout(this.notifT);
+    this.setState({
+      startScr: false,
+      hideNew: n,
+      vidNew: n,
+      vidSeen: true,
+      tAway: false,
+      tApplied: false,
+      navRub: null,
+      navSc: null,
+      navOpen: false,
+      accOpen: false,
+      facOpen: false,
+      landscape: false,
+      pushOS: 'ios',
+      pushExp: false,
+      pushIos: 'video',
+      searching: false,
+      iosTab: 0,
+      sheet: false,
+      fs: false,
+      deskPush: null,
+    });
+    if (app) {
+      this.setState({ screen: 'push', homeScr: true, homeNotif: false });
+      if (t.notif === 'on') this.notifT = setTimeout(() => this.setState({ homeNotif: true }), 3000);
+    } else this.setState({ screen: 'home', active: 'une', homeScr: false, homeNotif: false });
+  }
+  leaveApp() {
+    if (this.state.tApplied) return;
+    const t = this.state.tCfg || {};
+    if (t.chan === 'app' && t.dev !== 'desktop') this.goPhoneHome();
+    else
+      this.setState({
+        webAway: true,
+        tAway: true,
+        sheet: false,
+        fs: false,
+        searching: false,
+        navOpen: false,
+        accOpen: false,
+      });
+  }
+  goPhoneHome() {
+    clearTimeout(this.notifT);
+    this.setState({
+      screen: 'push',
+      homeScr: true,
+      homeNotif: false,
+      pushOS: 'ios',
+      pushExp: false,
+      tAway: true,
+      landscape: false,
+      sheet: false,
+      fs: false,
+      searching: false,
+      navOpen: false,
+      accOpen: false,
+    });
+  }
+  openFromHome() {
+    const s = this.state;
+    const ap = s.tAway && !s.tApplied;
+    this.setState(
+      Object.assign(
+        {
+          homeScr: false,
+          homeNotif: false,
+          webAway: false,
+          screen: 'home',
+          active: 'une',
+          iosTab: 0,
+          searching: false,
+        },
+        ap ? this.retPatch() : {},
+      ),
+    );
+  }
+  sendNotif() {
+    this.goPhoneHome();
+    this.setState({ facOpen: false });
+    this.notifT = setTimeout(() => this.setState({ homeNotif: true }), 2000);
+  }
+  // Le cadre suit la fenêtre : après chaque rendu (rotation, changement d’appareil, mode test), on recalcule le zoom et la taille si besoin.
+  componentDidUpdate() {
+    const r = document.querySelector('[data-ltroot]');
+    if (!r) return;
+    const w = +r.getAttribute('data-w') || 1180,
+      h = +r.getAttribute('data-h') || 960;
+    const z = Math.min(1, window.innerWidth / w, window.innerHeight / h);
+    const v = z < 0.999 ? String(Math.floor(z * 1000) / 1000) : '';
+    if (r.style.zoom !== v) r.style.zoom = v;
+    const W = Math.max(w, Math.floor(window.innerWidth / z)) + 'px',
+      H = Math.max(h, Math.floor(window.innerHeight / z)) + 'px';
+    if (r.style.width !== W) r.style.width = W;
+    if (r.style.height !== H) r.style.height = H;
+  }
+  navRubrics() {
+    const NS = window.LeTempsDesignSystem_96fa2c || {};
+    return this.state.navRub || NS.NAV_RUBRICS || [];
+  }
+  navShortcuts() {
+    const NS = window.LeTempsDesignSystem_96fa2c || {};
+    return (
+      this.state.navSc ||
+      NS.NAV_SHORTCUTS || [
+        { id: 'contenus', label: 'Mes contenus', icon: 'Save', checked: true },
+        { id: 'epaper', label: 'E-Paper', icon: 'EPaper', checked: true },
+      ]
+    );
+  }
+  navTabs() {
+    return [{ label: 'À la Une' }, { label: 'En continu' }].concat(
+      this.navRubrics()
+        .filter((r) => r.checked)
+        .map((r) => {
+          const s = this.state,
+            n = s.vidNew === undefined ? 3 : s.vidNew;
+          return r.label === 'Vidéos' && !s.vidSeen && n > 0 ? { label: r.label, badge: n } : { label: r.label };
+        }),
+    );
+  }
+  navBottom() {
+    return [{ id: 'alaune', label: 'À la Une', icon: 'Home' }].concat(
+      this.navShortcuts()
+        .filter((x) => x.checked)
+        .map((x) => ({ id: x.id, label: x.label, icon: x.icon })),
+    );
+  }
+  vidTab() {
+    return this.navBottom().findIndex((t) => t.id === 'videos');
+  }
   static realKey(t) {
     return String(t || '')
       .toLowerCase()
@@ -7880,6 +8162,8 @@ export default class VideoPrototype extends DCLogic {
   renderVals() {
     const { IMG, VIDEOS, LONGS, CAR, fmtT, PAGE, CATS } = this.d();
     const s = this.state;
+    if (!CATS[0].allItems) CATS[0].allItems = CATS[0].items;
+    CATS[0].items = s.testMode && s.hideNew ? CATS[0].allItems.slice(s.hideNew) : CATS[0].allItems;
     const isLong = s.screen === 'long';
     const isHoriz = s.screen === 'horiz';
     const land = !!s.landscape;
@@ -7910,6 +8194,7 @@ export default class VideoPrototype extends DCLogic {
             : this.go({ screen: 'push', pushOS: 'ios', pushExp: false }),
       ],
       ['Revue du matin / du soir', 'revue', () => this.openRevue()],
+      ['Mode test (usager)', 'test', () => this.enterTest()],
     ];
     const VSCR = ['reader', 'horiz', 'long', 'mosaic', 'catalog', 'videos'];
     const cur =
@@ -8162,12 +8447,9 @@ export default class VideoPrototype extends DCLogic {
       ]),
     ];
 
-    const tabDefs = [
-      ['À la une', 'Home', 'home'],
-      ['Mes contenus', 'Bookmark', 'mes'],
-      ['E-Paper', 'EPaper', 'epaper'],
-      ['Explorer', 'Search', 'explore'],
-    ];
+    const tabDefs = this.navBottom()
+      .map((t) => [t.label, t.icon, t.id === 'alaune' ? 'home' : t.id === 'videos' ? 'video' : t.id])
+      .concat([['Explorer', 'Search', 'explore']]);
     const curTab = s.screen === 'home' ? 'home' : 'video';
     const tabs = tabDefs.map(([label, icon, key]) => {
       const on = key === curTab;
@@ -8187,7 +8469,10 @@ export default class VideoPrototype extends DCLogic {
           key === 'home'
             ? () => this.go({ screen: 'home', active: 'une' })
             : key === 'video'
-              ? () => this.openReader(0, true)
+              ? () => {
+                  this.setState({ vidSeen: true });
+                  this.openVideoPage();
+                }
               : () => {},
       };
     });
@@ -8263,6 +8548,7 @@ export default class VideoPrototype extends DCLogic {
               this.openArticle({
                 title: it.title,
                 img: it.img,
+                gif: '',
                 dur: '0:20',
                 shots: [it.img, it.img, it.img],
                 fx: 'lt-fx-none',
@@ -8348,6 +8634,7 @@ export default class VideoPrototype extends DCLogic {
               this.openArticle({
                 title: it.title,
                 img: it.img,
+                gif: '',
                 dur: '0:20',
                 shots: [it.img, it.img, it.img],
                 fx: 'lt-fx-none',
@@ -8414,6 +8701,7 @@ export default class VideoPrototype extends DCLogic {
                 this.openArticle({
                   title: it.title,
                   img: it.img,
+                  gif: isVid ? v.gif || '' : '',
                   dur: v ? v.dur : '0:20',
                   shots: v ? [v.s1, v.s2, v.s3] : [it.img, it.img, it.img],
                   fx: v ? v.fx : 'lt-fx-none',
@@ -8460,6 +8748,7 @@ export default class VideoPrototype extends DCLogic {
               this.openArticle({
                 title: it.title,
                 img: it.img,
+                gif: '',
                 dur: '0:20',
                 shots: [it.img, it.img, it.img],
                 fx: 'lt-fx-none',
@@ -8528,13 +8817,7 @@ export default class VideoPrototype extends DCLogic {
             const di = CI.findIndex((x) => x.key === 'diet');
             const dv = CI[di] || {};
             const R = (title) => () =>
-              this.openArticle({
-                title,
-                img: A('kiev-abri.jpg'),
-                dur: '0:20',
-                shots: [A('kiev-abri.jpg'), A('kiev-abri.jpg'), A('kiev-abri.jpg')],
-                fx: 'lt-fx-none',
-              });
+              this.openArticle({ title, img: '', gif: '', dur: '0:20', shots: ['', '', ''], fx: 'lt-fx-none' });
             return [
               {
                 title: 'Moyen-Orient — Les Etats-Unis ont bombardé l’Iran pour la troisième nuit consécutive',
@@ -8600,8 +8883,8 @@ export default class VideoPrototype extends DCLogic {
         };
         DHX.ops[0].role = 'Directeur adjoint de l’Institut libéral';
         DHX.ops[1].role = 'Ancien diplomate, chroniqueur';
-        const RD = (title, img) => () =>
-          this.openArticle({ title, img, dur: '0:20', shots: [img, img, img], fx: 'lt-fx-none' });
+        const RD = (title, img, gif) => () =>
+          this.openArticle({ title, img, gif: gif || '', dur: '0:20', shots: [img, img, img], fx: 'lt-fx-none' });
         const CH =
           'Après des semaines de pourparlers, les positions se sont rapprochées. Reste à convaincre une majorité, et le dossier pourrait encore évoluer d’ici à la fin de l’année.';
         const AR = (k, i, loc) => {
@@ -8672,7 +8955,7 @@ export default class VideoPrototype extends DCLogic {
           title,
           img: A(f),
           meta: 4 + (n % 3) + ' min. de lecture',
-          read: RD(title, A(f)),
+          read: RD(title, A(f), f === 'mostread-permis.jpg' ? 'media/0fec980eba0f140d4707d412e25aee11.mp4' : ''),
         }));
         DHX.chapSz = 34;
         DHX.chap = ['publié aujourd’hui', 'publié hier', 'publié lundi'].map((meta) => ({
@@ -8827,26 +9110,197 @@ export default class VideoPrototype extends DCLogic {
           plus: PL,
         });
       })(),
+      ...(() => {
+        const t = s.tCfg || {};
+        const T = !!s.testMode;
+        const app = (t.chan || 'app') === 'app';
+        const notifOk = app && (t.dev || 'phone') !== 'desktop';
+        const seg = (label, key, opts, hint) => ({
+          label,
+          value: t[key],
+          options: opts,
+          change: (v) => this.setTCfg(key, v),
+          hasHint: !!hint,
+          hint: hint || '',
+        });
+        const A = (label, icon, bg, fg) => ({
+          label,
+          icon,
+          isGlyph: true,
+          isLT: false,
+          bg: bg || 'var(--background-base-enable)',
+          fg: fg || 'var(--content-base-enable)',
+          go: () => {},
+          cursor: 'default',
+        });
+        const LT = {
+          label: 'Le Temps',
+          icon: '',
+          isGlyph: false,
+          isLT: true,
+          bg: 'var(--background-primary-enable)',
+          fg: 'var(--content-static-light)',
+          go: () => this.openFromHome(),
+          cursor: 'pointer',
+        };
+        const n = s.vidNew || 0;
+        return {
+          startOn: T && !!s.startScr,
+          startTest: () => this.startTest(),
+          tGroups: [
+            seg('Appareil', 'dev', [
+              { value: 'phone', label: 'iPhone' },
+              { value: 'tablet', label: 'iPad' },
+              { value: 'desktop', label: 'Ordinateur' },
+            ]),
+            seg(
+              'Support',
+              'chan',
+              [
+                { value: 'app', label: 'App' },
+                { value: 'web', label: 'Web', disabled: false },
+              ].map((o) => Object.assign(o, { disabled: o.value === 'app' && t.dev === 'desktop' })),
+            ),
+            seg(
+              'Premier lancement',
+              'notif',
+              [
+                { value: 'on', label: 'Avec notification', disabled: !notifOk },
+                { value: 'off', label: 'Sans notification' },
+              ],
+              notifOk
+                ? 'La notification arrive sur l’écran d’accueil du téléphone, 3 secondes après « Commencer ».'
+                : 'La notification n’existe qu’avec l’app, sur iPhone ou iPad.',
+            ),
+          ],
+          cadMin: 0,
+          cadMax: 5,
+          cadStep: 1,
+          cadIdx: +t.cadI || 0,
+          setCadIdx: (v) => this.setTCfg('cadI', Math.round(+v || 0)),
+          cadLabel: (VideoPrototype.CAD[+t.cadI || 0] || [])[0],
+          cadNews: (() => {
+            const c = VideoPrototype.CAD[+t.cadI || 0] || ['', '', 0];
+            return 'Au retour, on dit : ' + c[1];
+          })(),
+          sbOn: s.screen === 'push' && !!s.homeScr,
+          sbCols: isTab ? 6 : 4,
+          sbApps: [
+            A('Météo', 'Analyse'),
+            A('Agenda', 'Database'),
+            A('Photos', 'Collection', 'var(--background-secondary-enable)'),
+            A('Plans', 'Pin'),
+            A('Notes', 'EPaper', 'var(--background-secondary-enable)'),
+            LT,
+            A('Musique', 'Audio', 'var(--background-static-dark-raised)', 'var(--content-static-light)'),
+            A('Vidéos', 'Video', 'var(--background-static-dark-raised)', 'var(--content-static-light)'),
+            A('Fichiers', 'Save'),
+            A('Horloge', 'Language', 'var(--background-static-dark-raised)', 'var(--content-static-light)'),
+            A('Réglages', 'User', 'var(--background-secondary-enable)'),
+            A('Recherche', 'Search'),
+          ],
+          sbDock: [A('Téléphone', 'User'), A('Messages', 'Language'), A('Navigateur', 'Search'), A('Mail', 'Save')],
+          homeBarOn: T && !s.startScr && !s.homeScr && !s.tApplied && app && !isDesk,
+          goPhoneHome: () => this.goPhoneHome(),
+          facZoneOn: T && !s.startScr,
+          facOn: T && !!s.facOpen,
+          facDown: () => {
+            clearTimeout(this.facT);
+            this.facT = setTimeout(() => this.setState({ facOpen: true }), 2000);
+          },
+          facUp: () => clearTimeout(this.facT),
+          facCtx: (e) => {
+            if (e && e.preventDefault) e.preventDefault();
+          },
+          facNewOpts: ['0', '1', '2', '3', '4', '5', '6'].map((x) => ({ value: x, label: x })),
+          facNewVal: String(n),
+          facSetNew: (v) => {
+            const k = +v || 0;
+            this.setState(s.tApplied ? { vidNew: k, vidSeen: !(k > 0) } : { vidNew: k, hideNew: k });
+          },
+          facActions: [
+            notifOk ? ['Envoyer la notification', () => this.sendNotif()] : null,
+            ['Recommencer le test', () => this.restartTest()],
+            ['Appliquer le retour maintenant', () => this.setState(Object.assign({ facOpen: false }, this.retPatch()))],
+            ['Réglages de la session', () => this.setState({ startScr: true, facOpen: false, homeScr: false })],
+            ['Quitter le mode test', () => this.quitTest()],
+            ['Fermer', () => this.setState({ facOpen: false })],
+          ]
+            .filter(Boolean)
+            .map(([label, go]) => ({ label, go })),
+          facStatus:
+            (s.tApplied ? 'Retour appliqué' : 'Retour pas encore appliqué') +
+            ' · ' +
+            n +
+            (n > 1 ? ' nouvelles vidéos' : ' nouvelle vidéo'),
+          awayBtnsOn: T && !s.startScr && !s.tCompact && !s.tApplied,
+          restartOn: T && !s.startScr && !s.tCompact,
+          seeAllOn: T && !s.tCompact,
+          seeAll: () => this.quitTest(),
+          restartTest: () => this.restartTest(),
+          webAwayOn: T && !!s.webAway,
+          awayBtns: (() => {
+            const away = !!s.homeScr || !!s.webAway;
+            const B = (label, go, on, primary) => ({
+              label,
+              go,
+              off: !on,
+              op: on ? 1 : 0.4,
+              bg: primary && on ? 'var(--background-invert-enable)' : 'var(--background-base-enable)',
+              fg: primary && on ? 'var(--content-invert-enable)' : 'var(--content-base-enable)',
+            });
+            return [
+              B(
+                app && (t.dev || 'phone') !== 'desktop' ? 'Partir : quitter l’app' : 'Partir : quitter le site',
+                () => this.leaveApp(),
+                !away,
+                !away,
+              ),
+              B('Revenir dans l’app', () => this.openFromHome(), away, away),
+            ].map((b, k) =>
+              k === 1 && !(app && (t.dev || 'phone') !== 'desktop')
+                ? Object.assign(b, { label: 'Revenir sur le site' })
+                : b,
+            );
+          })(),
+          awayHint:
+            s.homeScr || s.webAway
+              ? 'Dites la phrase de retour choisie au démarrage, puis touchez « Revenir ».'
+              : 'La personne quitte l’app comme si elle fermait son téléphone.',
+          navD: T ? 'none' : 'flex',
+          rcolD: T && s.tCompact ? 'none' : 'flex',
+          ctlD: T ? 'none' : 'flex',
+        };
+      })(),
       showIsland: !land && !wide && !(s.screen === 'push' && s.pushOS === 'android'),
       andLock: s.screen === 'push' && s.pushOS === 'android',
-      iosLock: !(s.screen === 'push' && s.pushOS === 'android'),
+      iosLock: !(s.screen === 'push' && s.pushOS === 'android') && !s.homeScr,
       dpOn: isDesk && !!s.deskPush && s.screen === 'home',
       dpClose: () => this.setState({ deskPush: null }),
       openVideoPageFn: () => this.openVideoPage(),
       tabSelect: (i) => {
-        if (i === 13) this.openVideoPage();
+        const l = (this.navTabs()[i] || {}).label;
+        if (l === 'Vidéos') this.openVideoPage();
         else if (i === 0) this.go({ screen: 'home', active: 'une', fs: false });
       },
       goHomeDesk: () => this.go({ screen: 'home', active: 'une', fs: false, deskPush: null }),
-      deskTab: ['mosaic', 'reader', 'horiz', 'long', 'videos', 'catalog'].indexOf(s.screen) >= 0 ? 13 : 0,
+      deskTab:
+        ['mosaic', 'reader', 'horiz', 'long', 'videos', 'catalog'].indexOf(s.screen) >= 0
+          ? Math.max(
+              0,
+              this.navTabs().findIndex((t) => t.label === 'Vidéos'),
+            )
+          : 0,
+      navTabItems: this.navTabs(),
       isDeskDev: isDesk,
       devCls: isDesk ? 'lt-wide lt-desk' : isTab ? 'lt-wide lt-tab' : 'lt-phonedev',
-      rootW: isDesk ? 2240 : isTab ? 1960 : 1180,
-      rootH: isDesk ? 1060 : isTab ? 1320 : 960,
-      framePad: isDesk ? 0 : isTab ? 16 : 11,
-      frameR: isDesk ? 12 : isTab ? 40 : 56,
-      innerR: isDesk ? '0 0 12px 12px' : isTab ? '26px' : '46px',
+      rootW: s.testMode && s.tCompact ? fw : isDesk ? 2240 : isTab ? 1960 : 1180,
+      rootH: s.testMode && s.tCompact ? fh + (isDesk ? 40 : 0) : isDesk ? 1060 : isTab ? 1320 : 960,
+      framePad: s.testMode && s.tCompact ? 0 : isDesk ? 0 : isTab ? 16 : 11,
+      frameR: s.testMode && s.tCompact ? 0 : isDesk ? 12 : isTab ? 40 : 56,
+      innerR: s.testMode && s.tCompact ? '0' : isDesk ? '0 0 12px 12px' : isTab ? '26px' : '46px',
       touchCls: isDesk ? '' : 'lt-touch',
+      inputMode: isDesk ? 'mouse' : 'touch',
       fsCls: '',
       fsStr: isDesk && s.fs && ['reader', 'horiz', 'long'].indexOf(s.screen) >= 0 ? '1' : '0',
       fsOn: isDesk && !!s.fs && ['reader', 'horiz', 'long'].indexOf(s.screen) >= 0,
@@ -8896,7 +9350,7 @@ export default class VideoPrototype extends DCLogic {
       webSmall: !isDesk && s.chan === 'web',
       recLayout: isTab ? 'tablet' : 'carousel',
       recOpen: (it) =>
-        this.openArticle({ title: it.title, img: it.img, shots: [it.img, it.img, it.img], fx: 'lt-fx-none' }),
+        this.openArticle({ title: it.title, img: it.img, gif: '', shots: [it.img, it.img, it.img], fx: 'lt-fx-none' }),
       devLinks: [
         ['phone', 'iPhone · app', 'Main.dc.html'],
         ['tablet', 'iPad · app', 'Tablet.dc.html'],
@@ -9195,20 +9649,25 @@ export default class VideoPrototype extends DCLogic {
       ],
       ...(() => {
         const A2 = (f) => VideoPrototype.dsBase() + 'assets/images/' + f;
-        const sh = s.artData
-          ? s.artData.shots || [s.artData.img, s.artData.img, s.artData.img]
-          : [A2('kiev-abri.jpg'), A2('moscou.jpg'), A2('estonie.jpg')];
-        return {
-          artS1: sh[0],
-          artS2: sh[1],
-          artS3: sh[2],
-          artFx: s.artData ? s.artData.fx || 'lt-fx-none' : 'lt-fx-war',
-        };
+        const pgv = s.artData
+          ? s.artData.gif && VideoPrototype.POSTER[s.artData.gif]
+          : VideoPrototype.POSTER['media/1eab0d4e5f7fb33f4fa5611c48a12236.mp4'];
+        const sh = pgv
+          ? [pgv, pgv, pgv]
+          : s.artData
+            ? s.artData.shots || [s.artData.img, s.artData.img, s.artData.img]
+            : [A2('kiev-abri.jpg'), A2('moscou.jpg'), A2('estonie.jpg')];
+        return { artS1: sh[0], artS2: sh[1], artS3: sh[2], artFx: 'lt-fx-none' };
       })(),
       ...(() => {
         const all = this.d().VB.__all;
         const gv = s.artData ? s.artData.gif || '' : (all.vb_fort_0 && all.vb_fort_0.gif) || '';
-        return { artGv: gv, artHasGv: !!gv };
+        return {
+          artGv: gv,
+          artPoster: VideoPrototype.POSTER[gv] || '',
+          artHasGv: !!gv,
+          artFigD: gv || !s.artData || s.artData.img ? 'block' : 'none',
+        };
       })(),
       artGif: s.artData && s.artData.gif ? s.artData.gif : 'media/cd4b83736be04d0bc5e8690988c33880.mp4',
       kievImg: s.artData ? s.artData.img : VideoPrototype.fixSrc(VIDEOS[0].img) || VIDEOS[0].img,
@@ -9616,7 +10075,7 @@ export default class VideoPrototype extends DCLogic {
       openEnergie: () => this.openReader(5, false),
       openLongGlacier: () => this.openLong('glacier', 'home'),
       goVideoTab: () => this.openVideoPage(),
-      goCatalog: stopAnd(() => this.go({ screen: 'videos', iosTab: 2 })),
+      goCatalog: stopAnd(() => this.go({ screen: 'videos', iosTab: this.vidTab() })),
       goHome: stopAnd(() => this.closeReader()),
       onHomeScroll: (e) => {
         const sc = e.currentTarget;
@@ -9658,13 +10117,7 @@ export default class VideoPrototype extends DCLogic {
         const di = CI.findIndex((x) => x.key === 'diet');
         const dv = CI[di] || {};
         const R = (title) => () =>
-          this.openArticle({
-            title,
-            img: A('kiev-abri.jpg'),
-            dur: '0:20',
-            shots: [A('kiev-abri.jpg'), A('kiev-abri.jpg'), A('kiev-abri.jpg')],
-            fx: 'lt-fx-none',
-          });
+          this.openArticle({ title, img: '', gif: '', dur: '0:20', shots: ['', '', ''], fx: 'lt-fx-none' });
         return [
           {
             title: 'Moyen-Orient — Les Etats-Unis ont bombardé l’Iran pour la troisième nuit consécutive',
@@ -9968,29 +10421,25 @@ export default class VideoPrototype extends DCLogic {
           { pill: false, pausedPill: o.paused && o.full },
         ),
       ),
-      iosTabs: [
-        ['À la Une', 'Home'],
-        ['Mes contenus', 'Collection'],
-        ['Vidéo', 'Video'],
-      ].map(([label, icon], i) => ({
-        label,
-        icon,
-        hasBadge: i === 2 && !s.vidSeen,
-        badge: '3',
-        badgeAria: '3 nouvelles vidéos',
+      iosTabs: this.navBottom().map((t, i) => ({
+        label: t.label,
+        icon: t.icon,
+        hasBadge: t.id === 'videos' && !s.vidSeen && (s.vidNew === undefined ? 3 : s.vidNew) > 0,
+        badge: String(s.vidNew === undefined ? 3 : s.vidNew),
+        badgeAria: (s.vidNew === undefined ? 3 : s.vidNew) + ' nouvelles vidéos',
         current: s.iosTab === i ? 'page' : 'false',
         weight: s.iosTab === i ? 700 : 500,
         go: () =>
-          i === 2
-            ? (this.setState({ vidSeen: true }), this.openVideoPage())
+          t.id === 'videos'
+            ? (this.setState({ vidSeen: true, iosTab: i }), this.openVideoPage())
             : i === 0
               ? this.go({ screen: 'home', iosTab: 0, searching: false })
               : this.setState({ iosTab: i }),
       })),
-      pillX: 6 + s.iosTab * 95,
+      pillX: 6 + Math.max(0, s.iosTab) * 95,
       pillW: 95,
-      pillL: 'calc(6px + ' + s.iosTab + ' * (100% - 12px) / 3)',
-      pillWc: 'calc((100% - 12px) / 3)',
+      pillL: 'calc(6px + ' + Math.max(0, s.iosTab) + ' * (100% - 12px) / ' + this.navBottom().length + ')',
+      pillWc: s.iosTab < 0 ? '0px' : 'calc((100% - 12px) / ' + this.navBottom().length + ')',
       searching: s.searching,
       notSearching: !s.searching,
       startSearch: () => this.setState({ searching: true }),
@@ -10134,6 +10583,20 @@ export default class VideoPrototype extends DCLogic {
         return null;
       })(),
       // user menu (behind the user icon): the design system's AccountMenu, with its Notifications page
+      navOpen: !!s.navOpen,
+      navPe: s.navOpen ? 'auto' : 'none',
+      navLayout: isDesk ? 'side' : isTab ? 'center' : 'bottom',
+      navRub: this.navRubrics(),
+      navSc: this.navShortcuts(),
+      openNavCustom: () => this.setState({ navOpen: true }),
+      closeNavCustom: () => this.setState({ navOpen: false }),
+      saveNavCustom: (v) =>
+        this.setState({
+          navOpen: false,
+          navRub: v.rubrics,
+          navSc: v.shortcuts,
+          iosTab: s.screen === 'home' ? 0 : s.iosTab,
+        }),
       accOpen: !!s.accOpen,
       accPe: s.accOpen ? 'auto' : 'none',
       openAccount: () => this.setState({ accOpen: true }),
@@ -10183,10 +10646,10 @@ export default class VideoPrototype extends DCLogic {
         fg: s.screen === 'revue' ? 'var(--content-invert-enable)' : 'var(--content-base-enable)',
         go: () => this.openRevue(),
       },
-      onRevue: s.screen === 'revue',
+      onRevue: s.screen === 'revue' && !s.testMode,
       onVideoPage,
       onHomePage: cur === 'home',
-      onFmt: ['reader', 'horiz', 'long'].indexOf(s.screen) >= 0,
+      onFmt: ['reader', 'horiz', 'long'].indexOf(s.screen) >= 0 && !s.testMode,
       get fmtShown() {
         return (this.fmtModes || []).filter((m) => m.dis !== 'true');
       },
@@ -10538,7 +11001,7 @@ export default class VideoPrototype extends DCLogic {
         const gif = (s.pushAnd || 'gif') === 'gif';
         const watch = () => {
           clearTimeout(this.pushT);
-          this.setState({ pushExp: false, deskPush: null, cat: 'latest' });
+          this.setState({ pushExp: false, deskPush: null, cat: 'latest', homeScr: false, homeNotif: false });
           this.openReader(pi, false, 'page');
         };
         return {
@@ -10547,7 +11010,10 @@ export default class VideoPrototype extends DCLogic {
           still: v.himg || v.thumb || v.img,
           clip: v.clipH || v.clipV || '',
           sub: v.subs && v.subs.length ? v.subs[s.tick % v.subs.length] : '',
-          iosCol: os === 'ios' && !exp,
+          iosCol: os === 'ios' && !exp && (!s.homeScr || !!s.homeNotif),
+          cardTop: s.homeScr ? '54px' : '300px',
+          cardCls: s.homeScr ? 'lt-notif-in' : '',
+          hintD: s.testMode ? 'none' : 'block',
           iosExp: os === 'ios' && exp,
           iosVid: (s.pushIos || 'video') === 'video',
           imgOrder: (s.pushIos || 'video') === 'video' ? 0 : 2,
@@ -10571,7 +11037,8 @@ export default class VideoPrototype extends DCLogic {
           andHint: gif
             ? 'Aperçu animé muet (quelques secondes), selon l’appareil. Un tap ouvre directement le lecteur vertical, la vidéo démarre.'
             : 'Grande image fixe + boutons d’action. Un tap ouvre directement le lecteur vertical.',
-          later: () => this.setState({ screen: 'home', active: 'une', pushExp: false }),
+          later: () =>
+            this.setState({ screen: 'home', active: 'une', pushExp: false, homeScr: false, homeNotif: false }),
           down: () => {
             this.pushLP = false;
             clearTimeout(this.pushT);
@@ -10593,7 +11060,7 @@ export default class VideoPrototype extends DCLogic {
           toggle: () => this.setState({ pushExp: !exp }),
           watch,
           read: () => {
-            this.setState({ pushExp: false, deskPush: null });
+            this.setState({ pushExp: false, deskPush: null, homeScr: false, homeNotif: false });
             this.openArticle({
               title: v.title,
               img: v.himg || v.img,
@@ -10640,7 +11107,7 @@ export default class VideoPrototype extends DCLogic {
             ? 'background: var(--background-base-enable); color: var(--content-base-enable);'
             : 'background: transparent; color: var(--content-secondary-enable);'),
       })),
-      onPushScr: s.screen === 'push',
+      onPushScr: s.screen === 'push' && !s.testMode,
       pushOSModes: [
         ['ios', 'iOS'],
         ['android', 'Android'],

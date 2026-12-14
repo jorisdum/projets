@@ -15,19 +15,20 @@ export default function VideoPrototypeView(v) {
           `--lt-colw: ${s(v.colWpx)}; width: ${s(v.rootW)}px; height: ${s(v.rootH)}px; display: flex; background: var(--background-secondary-enable); font-family: var(--font-sans); color: var(--content-base-enable);`,
         )}
       >
+        {v.seeAllOn ? (
+          <>
+            <div style={{ position: 'fixed', left: '12px', top: '12px', zIndex: '300' }}>
+              <DS.Button variant="secondary" size="sm" onClick={v.seeAll}>
+                {'Voir tout'}
+              </DS.Button>
+            </div>
+          </>
+        ) : null}
         <nav
           aria-label="Menu de la présentation"
-          style={{
-            width: '230px',
-            flex: 'none',
-            padding: '28px 14px 20px 18px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '2px',
-            fontFamily: 'var(--font-sans)',
-            overflowY: 'auto',
-            scrollbarWidth: 'none',
-          }}
+          style={css(
+            `width: 230px; flex: none; padding: 28px 14px 20px 18px; display: flex; flex-direction: column; gap: 2px; font-family: var(--font-sans); overflow-y: auto; scrollbar-width: none; display: ${s(v.navD)};`,
+          )}
         >
           <p
             style={{
@@ -143,15 +144,9 @@ export default function VideoPrototypeView(v) {
           style={{ position: 'relative', flex: '1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
           <div
-            style={{
-              position: 'absolute',
-              top: '16px',
-              right: '16px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              gap: '6px',
-            }}
+            style={css(
+              `position: absolute; top: 16px; right: 16px; display: ${s(v.rcolD)}; flex-direction: column; align-items: flex-end; gap: 6px;`,
+            )}
           >
             <button
               data-orient="1"
@@ -178,7 +173,66 @@ export default function VideoPrototypeView(v) {
               </svg>
               {t(v.orientLabel)}
             </button>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '208px', marginTop: '14px' }}>
+            {v.awayBtnsOn ? (
+              <>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-end',
+                    gap: '8px',
+                    marginTop: '14px',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 'var(--text-xs-font-size)',
+                      lineHeight: 'var(--text-xs-line-height)',
+                      fontWeight: '600',
+                      color: 'var(--content-secondary-enable)',
+                    }}
+                  >
+                    {'Simuler un retour plus tard'}
+                  </span>
+                  {(v.awayBtns || []).map((ab2, i2) => (
+                    <Fragment key={i2}>
+                      <button
+                        onClick={ab2?.go}
+                        disabled={ab2?.off}
+                        style={css(
+                          `height: 44px; padding: 0 18px; border: 1px solid var(--border-base-enable); border-radius: 9999px; background: ${s(ab2?.bg)}; color: ${s(ab2?.fg)}; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 600; cursor: pointer; opacity: ${s(ab2?.op)};`,
+                        )}
+                      >
+                        {t(ab2?.label)}
+                      </button>
+                    </Fragment>
+                  ))}
+                  <span
+                    style={{
+                      maxWidth: '220px',
+                      textAlign: 'right',
+                      fontSize: 'var(--text-xs-font-size)',
+                      lineHeight: 'var(--text-xs-line-height)',
+                      color: 'var(--content-secondary-enable)',
+                    }}
+                  >
+                    {t(v.awayHint)}
+                  </span>
+                </div>
+              </>
+            ) : null}
+            {v.restartOn ? (
+              <>
+                <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'flex-end' }}>
+                  <DS.Button variant="secondary" size="sm" onClick={v.restartTest}>
+                    {'Recommencer le test'}
+                  </DS.Button>
+                </div>
+              </>
+            ) : null}
+            <div
+              style={css(`display: ${s(v.ctlD)}; flex-direction: column; gap: 10px; width: 208px; margin-top: 14px;`)}
+            >
               <DS.SelectInput
                 className="lt-sel"
                 label="Support"
@@ -227,10 +281,10 @@ export default function VideoPrototypeView(v) {
                       background: 'var(--background-secondary-enable)',
                     }}
                   >
-                    {(v.revModes || []).map((rm2, i2) => (
-                      <Fragment key={i2}>
-                        <button role="radio" onClick={rm2?.go} aria-checked={rm2?.on} style={css(rm2?.style)}>
-                          {t(rm2?.label)}
+                    {(v.revModes || []).map((rm3, i3) => (
+                      <Fragment key={i3}>
+                        <button role="radio" onClick={rm3?.go} aria-checked={rm3?.on} style={css(rm3?.style)}>
+                          {t(rm3?.label)}
                         </button>
                       </Fragment>
                     ))}
@@ -281,10 +335,10 @@ export default function VideoPrototypeView(v) {
                       background: 'var(--background-secondary-enable)',
                     }}
                   >
-                    {(v.pushOSModes || []).map((po3, i3) => (
-                      <Fragment key={i3}>
-                        <button role="radio" onClick={po3?.go} aria-checked={po3?.on} style={css(po3?.style)}>
-                          {t(po3?.label)}
+                    {(v.pushOSModes || []).map((po4, i4) => (
+                      <Fragment key={i4}>
+                        <button role="radio" onClick={po4?.go} aria-checked={po4?.on} style={css(po4?.style)}>
+                          {t(po4?.label)}
                         </button>
                       </Fragment>
                     ))}
@@ -323,10 +377,10 @@ export default function VideoPrototypeView(v) {
                           background: 'var(--background-secondary-enable)',
                         }}
                       >
-                        {(v.pushAndModes || []).map((pa4, i4) => (
-                          <Fragment key={i4}>
-                            <button role="radio" onClick={pa4?.go} aria-checked={pa4?.on} style={css(pa4?.style)}>
-                              {t(pa4?.label)}
+                        {(v.pushAndModes || []).map((pa5, i5) => (
+                          <Fragment key={i5}>
+                            <button role="radio" onClick={pa5?.go} aria-checked={pa5?.on} style={css(pa5?.style)}>
+                              {t(pa5?.label)}
                             </button>
                           </Fragment>
                         ))}
@@ -368,10 +422,10 @@ export default function VideoPrototypeView(v) {
                           background: 'var(--background-secondary-enable)',
                         }}
                       >
-                        {(v.pushIosModes || []).map((pi5, i5) => (
-                          <Fragment key={i5}>
-                            <button role="radio" onClick={pi5?.go} aria-checked={pi5?.on} style={css(pi5?.style)}>
-                              {t(pi5?.label)}
+                        {(v.pushIosModes || []).map((pi6, i6) => (
+                          <Fragment key={i6}>
+                            <button role="radio" onClick={pi6?.go} aria-checked={pi6?.on} style={css(pi6?.style)}>
+                              {t(pi6?.label)}
                             </button>
                           </Fragment>
                         ))}
@@ -424,18 +478,18 @@ export default function VideoPrototypeView(v) {
                       background: 'var(--background-secondary-enable)',
                     }}
                   >
-                    {(v.fmtModes || []).map((fm6, i6) => (
-                      <Fragment key={i6}>
+                    {(v.fmtModes || []).map((fm7, i7) => (
+                      <Fragment key={i7}>
                         <button
                           role="radio"
-                          aria-checked={fm6?.on}
-                          aria-disabled={fm6?.dis}
-                          onClick={fm6?.go}
+                          aria-checked={fm7?.on}
+                          aria-disabled={fm7?.dis}
+                          onClick={fm7?.go}
                           style={css(
-                            `height: 32px; padding: 0 12px; border: 0; border-radius: 9999px; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 500; cursor: ${s(fm6?.cur)}; opacity: ${s(fm6?.op)}; background: ${s(fm6?.bg)}; color: ${s(fm6?.fg)};`,
+                            `height: 32px; padding: 0 12px; border: 0; border-radius: 9999px; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 500; cursor: ${s(fm7?.cur)}; opacity: ${s(fm7?.op)}; background: ${s(fm7?.bg)}; color: ${s(fm7?.fg)};`,
                           )}
                         >
-                          {t(fm6?.label)}
+                          {t(fm7?.label)}
                         </button>
                       </Fragment>
                     ))}
@@ -511,10 +565,334 @@ export default function VideoPrototypeView(v) {
             ) : null}
             <div
               className={`${s(v.touchCls)} lt-phone`}
+              data-lt-input={v.inputMode}
               style={css(
                 `position: relative; overflow: hidden; width: ${s(v.fw)}px; height: ${s(v.fh)}px; border-radius: ${s(v.innerR)}; background: var(--background-page-base); display: flex; flex-direction: column; transition: width .5s ease, height .5s ease;`,
               )}
             >
+              {v.startOn ? (
+                <>
+                  <div
+                    style={{
+                      position: 'absolute',
+                      inset: '0',
+                      zIndex: '200',
+                      overflowY: 'auto',
+                      background: 'var(--background-page-base)',
+                      padding: '64px 20px 32px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '20px',
+                      fontFamily: 'var(--font-sans)',
+                      color: 'var(--content-base-enable)',
+                    }}
+                  >
+                    <div>
+                      <p
+                        style={{
+                          margin: '0',
+                          fontSize: 'var(--text-xs-font-size)',
+                          lineHeight: 'var(--text-xs-line-height)',
+                          fontWeight: '600',
+                          letterSpacing: '.04em',
+                          textTransform: 'uppercase',
+                          color: 'var(--content-primary-enable)',
+                        }}
+                      >
+                        {'Test utilisateur'}
+                      </p>
+                      <h1
+                        style={{
+                          margin: '4px 0 0',
+                          fontFamily: 'var(--font-heading)',
+                          fontSize: 'var(--text-heading-3-font-size)',
+                          lineHeight: 'var(--text-heading-3-line-height)',
+                          fontWeight: '500',
+                        }}
+                      >
+                        {'Réglages de la session'}
+                      </h1>
+                      <p
+                        style={{
+                          margin: '8px 0 0',
+                          fontSize: 'var(--text-sm-font-size)',
+                          lineHeight: 'var(--text-sm-line-height)',
+                          color: 'var(--content-secondary-enable)',
+                        }}
+                      >
+                        {'À remplir avec la personne, d’après l’entretien préalable.'}
+                      </p>
+                    </div>
+                    {(v.tGroups || []).map((g8, i8) => (
+                      <Fragment key={i8}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                          <span
+                            style={{
+                              fontSize: 'var(--text-sm-font-size)',
+                              lineHeight: 'var(--text-sm-line-height)',
+                              fontWeight: '600',
+                            }}
+                          >
+                            {t(g8?.label)}
+                          </span>
+                          <DS.SegmentedControl options={g8?.options} value={g8?.value} onChange={g8?.change} />
+                          {g8?.hasHint ? (
+                            <>
+                              <span
+                                style={{
+                                  fontSize: 'var(--text-xs-font-size)',
+                                  lineHeight: 'var(--text-xs-line-height)',
+                                  color: 'var(--content-secondary-enable)',
+                                }}
+                              >
+                                {t(g8?.hint)}
+                              </span>
+                            </>
+                          ) : null}
+                        </div>
+                      </Fragment>
+                    ))}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      <DS.RangeSlider
+                        className="lt-sel"
+                        label="Cadence de retour"
+                        min={v.cadMin}
+                        max={v.cadMax}
+                        step={v.cadStep}
+                        value={v.cadIdx}
+                        showValue={false}
+                        onChange={v.setCadIdx}
+                      />
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          fontSize: 'var(--text-xs-font-size)',
+                          lineHeight: 'var(--text-xs-line-height)',
+                          color: 'var(--content-secondary-enable)',
+                        }}
+                      >
+                        <span>{'Plusieurs fois par jour'}</span>
+                        <span>{'Quelques fois par mois'}</span>
+                      </div>
+                      <span
+                        style={{
+                          marginTop: '4px',
+                          fontSize: 'var(--text-md-font-size)',
+                          lineHeight: 'var(--text-md-line-height)',
+                          fontWeight: '600',
+                        }}
+                      >
+                        {t(v.cadLabel)}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 'var(--text-sm-font-size)',
+                          lineHeight: 'var(--text-sm-line-height)',
+                          color: 'var(--content-secondary-enable)',
+                        }}
+                      >
+                        {t(v.cadNews)}
+                      </span>
+                    </div>
+                    <DS.Button variant="primary" onClick={v.startTest}>
+                      {'Commencer'}
+                    </DS.Button>
+                  </div>
+                </>
+              ) : null}
+              {v.facZoneOn ? (
+                <>
+                  <div
+                    onPointerDown={v.facDown}
+                    onPointerUp={v.facUp}
+                    onPointerLeave={v.facUp}
+                    onContextMenu={v.facCtx}
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      zIndex: '205',
+                      left: '50%',
+                      top: '4px',
+                      width: '140px',
+                      height: '44px',
+                      marginLeft: '-70px',
+                      WebkitTouchCallout: 'none',
+                      userSelect: 'none',
+                    }}
+                  ></div>
+                </>
+              ) : null}
+              {v.facOn ? (
+                <>
+                  <div
+                    style={{
+                      position: 'absolute',
+                      inset: '0',
+                      zIndex: '210',
+                      background: 'color-mix(in srgb, var(--background-static-dark-raised) 50%, transparent)',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      justifyContent: 'center',
+                      paddingTop: '70px',
+                    }}
+                  >
+                    <div
+                      role="dialog"
+                      aria-label="Panneau animateur"
+                      style={{
+                        width: 'calc(100% - 32px)',
+                        maxWidth: '360px',
+                        borderRadius: '16px',
+                        background: 'var(--background-base-enable)',
+                        boxShadow: 'var(--shadow-2xl)',
+                        padding: '16px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '12px',
+                        fontFamily: 'var(--font-sans)',
+                        color: 'var(--content-base-enable)',
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: 'var(--text-md-font-size)',
+                          lineHeight: 'var(--text-md-line-height)',
+                          fontWeight: '600',
+                        }}
+                      >
+                        {'Panneau animateur'}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 'var(--text-xs-font-size)',
+                          lineHeight: 'var(--text-xs-line-height)',
+                          color: 'var(--content-secondary-enable)',
+                        }}
+                      >
+                        {t(v.facStatus)}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 'var(--text-sm-font-size)',
+                          lineHeight: 'var(--text-sm-line-height)',
+                          fontWeight: '600',
+                        }}
+                      >
+                        {'Nouvelles vidéos au retour'}
+                      </span>
+                      <DS.SegmentedControl options={v.facNewOpts} value={v.facNewVal} onChange={v.facSetNew} />
+                      {(v.facActions || []).map((a9, i9) => (
+                        <Fragment key={i9}>
+                          <button
+                            onClick={a9?.go}
+                            style={{
+                              height: '44px',
+                              border: '1px solid var(--border-base-enable)',
+                              borderRadius: '9999px',
+                              background: 'var(--background-base-enable)',
+                              color: 'var(--content-base-enable)',
+                              fontFamily: 'var(--font-sans)',
+                              fontSize: 'var(--text-sm-font-size)',
+                              fontWeight: '500',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {t(a9?.label)}
+                          </button>
+                        </Fragment>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              ) : null}
+              {v.homeBarOn ? (
+                <>
+                  <button
+                    onClick={v.goPhoneHome}
+                    aria-label="Quitter l’app (écran d’accueil du téléphone)"
+                    style={{
+                      position: 'absolute',
+                      zIndex: '95',
+                      left: '50%',
+                      bottom: '2px',
+                      width: '160px',
+                      height: '22px',
+                      marginLeft: '-80px',
+                      border: '0',
+                      padding: '0',
+                      background: 'transparent',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: 'block',
+                        width: '134px',
+                        height: '5px',
+                        borderRadius: '3px',
+                        background: 'var(--content-static-light)',
+                        mixBlendMode: 'difference',
+                      }}
+                    ></span>
+                  </button>
+                </>
+              ) : null}
+              {v.webAwayOn ? (
+                <>
+                  <div
+                    style={{
+                      position: 'absolute',
+                      inset: '0',
+                      zIndex: '90',
+                      background: 'var(--background-secondary-enable)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px',
+                      padding: '24px',
+                      textAlign: 'center',
+                      fontFamily: 'var(--font-sans)',
+                      color: 'var(--content-base-enable)',
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-heading)',
+                        fontSize: 'var(--text-heading-4-font-size)',
+                        lineHeight: 'var(--text-heading-4-line-height)',
+                        fontWeight: '500',
+                      }}
+                    >
+                      {'Plus tard…'}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: 'var(--text-sm-font-size)',
+                        lineHeight: 'var(--text-sm-line-height)',
+                        color: 'var(--content-secondary-enable)',
+                      }}
+                    >
+                      {'La personne a quitté le site. Elle y revient avec le bouton « Revenir ».'}
+                    </span>
+                  </div>
+                </>
+              ) : null}
+              <div style={css(`position: absolute; inset: 0; z-index: 81; pointer-events: ${s(v.navPe)};`)}>
+                <DS.NavCustomizer
+                  open={v.navOpen}
+                  onClose={v.closeNavCustom}
+                  onSave={v.saveNavCustom}
+                  rubrics={v.navRub}
+                  shortcuts={v.navSc}
+                  layout={v.navLayout}
+                  contained={true}
+                />
+              </div>
               {v.notDesk ? (
                 <>
                   <div style={css(`position: absolute; inset: 0; z-index: 80; pointer-events: ${s(v.accPe)};`)}>
@@ -710,7 +1088,12 @@ export default function VideoPrototypeView(v) {
                       </button>
                     </div>
                     <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
-                      <DS.Tabs selected={v.deskTab} onSelect={v.tabSelect} />
+                      <DS.TabsBar
+                        items={v.navTabItems}
+                        selected={v.deskTab}
+                        onSelect={v.tabSelect}
+                        onSettings={v.openNavCustom}
+                      />
                     </div>
                   </header>
                 </>
@@ -1038,18 +1421,18 @@ export default function VideoPrototypeView(v) {
                           background: 'color-mix(in srgb, var(--content-static-light) 12%, transparent)',
                         }}
                       >
-                        {(v.fmtShown || []).map((fm7, i7) => (
-                          <Fragment key={i7}>
+                        {(v.fmtShown || []).map((fm10, i10) => (
+                          <Fragment key={i10}>
                             <button
                               role="radio"
-                              aria-checked={fm7?.on}
-                              aria-disabled={fm7?.dis}
-                              onClick={fm7?.go}
+                              aria-checked={fm10?.on}
+                              aria-disabled={fm10?.dis}
+                              onClick={fm10?.go}
                               style={css(
-                                `height: 34px; padding: 0 14px; border: 0; border-radius: 9999px; background: ${s(fm7?.dbg)}; color: ${s(fm7?.dfg)}; opacity: ${s(fm7?.op)}; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 600; cursor: ${s(fm7?.cur)};`,
+                                `height: 34px; padding: 0 14px; border: 0; border-radius: 9999px; background: ${s(fm10?.dbg)}; color: ${s(fm10?.dfg)}; opacity: ${s(fm10?.op)}; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 600; cursor: ${s(fm10?.cur)};`,
                               )}
                             >
-                              {t(fm7?.label)}
+                              {t(fm10?.label)}
                             </button>
                           </Fragment>
                         ))}
@@ -1411,7 +1794,12 @@ export default function VideoPrototypeView(v) {
                                   </DS.Button>
                                 </div>
                               </div>
-                              <DS.Tabs selected={v.zero} onSelect={v.tabSelect} />
+                              <DS.TabsBar
+                                items={v.navTabItems}
+                                selected={v.zero}
+                                onSelect={v.tabSelect}
+                                onSettings={v.openNavCustom}
+                              />
                             </div>
                           </>
                         ) : null}
@@ -1517,13 +1905,13 @@ export default function VideoPrototypeView(v) {
                                       gap: '16px',
                                     }}
                                   >
-                                    {(v.dh?.top || []).map((it8, i8) => (
-                                      <Fragment key={i8}>
+                                    {(v.dh?.top || []).map((it11, i11) => (
+                                      <Fragment key={i11}>
                                         <div
                                           role="link"
                                           tabIndex="0"
-                                          onClick={it8?.read}
-                                          aria-label={it8?.title}
+                                          onClick={it11?.read}
+                                          aria-label={it11?.title}
                                           style={{
                                             position: 'relative',
                                             minHeight: '150px',
@@ -1539,24 +1927,24 @@ export default function VideoPrototypeView(v) {
                                             minWidth: '0',
                                           }}
                                         >
-                                          {it8?.isVid ? (
+                                          {it11?.isVid ? (
                                             <>
                                               <div style={{ position: 'absolute', inset: '0' }}>
                                                 <DS.VideoCard
                                                   mode="app"
                                                   format="normal"
                                                   fill={true}
-                                                  title={it8?.title}
-                                                  rubric={it8?.rub}
-                                                  duration={it8?.dur}
-                                                  still={it8?.img}
-                                                  video={it8?.clip}
-                                                  subtitles={it8?.subs}
+                                                  title={it11?.title}
+                                                  rubric={it11?.rub}
+                                                  duration={it11?.dur}
+                                                  still={it11?.img}
+                                                  video={it11?.clip}
+                                                  subtitles={it11?.subs}
                                                 />
                                               </div>
                                             </>
                                           ) : null}
-                                          {it8?.notVid ? (
+                                          {it11?.notVid ? (
                                             <>
                                               <h3
                                                 style={{
@@ -1569,14 +1957,14 @@ export default function VideoPrototypeView(v) {
                                                   margin: '0',
                                                 }}
                                               >
-                                                {it8?.live ? (
+                                                {it11?.live ? (
                                                   <>
                                                     <span style={{ color: 'var(--content-primary-enable)' }}>
                                                       {'● En direct – '}
                                                     </span>
                                                   </>
                                                 ) : null}
-                                                {t(it8?.title)}
+                                                {t(it11?.title)}
                                               </h3>
                                               <div
                                                 style={{
@@ -1594,7 +1982,7 @@ export default function VideoPrototypeView(v) {
                                                     color: 'var(--content-tertiary-enable)',
                                                   }}
                                                 >
-                                                  {t(it8?.meta)}
+                                                  {t(it11?.meta)}
                                                 </span>
                                                 <DS.CardActions show={v.dh?.svOnly} />
                                               </div>
@@ -1617,14 +2005,14 @@ export default function VideoPrototypeView(v) {
                                     <div
                                       style={{ display: 'flex', flexDirection: 'column', gap: '28px', minWidth: '0' }}
                                     >
-                                      {(v.dh?.lead || []).map((it9, i9) => (
-                                        <Fragment key={i9}>
+                                      {(v.dh?.lead || []).map((it12, i12) => (
+                                        <Fragment key={i12}>
                                           <div
-                                            data-gif={it9?.key}
+                                            data-gif={it12?.key}
                                             role="link"
                                             tabIndex="0"
-                                            onClick={it9?.read}
-                                            aria-label={it9?.title}
+                                            onClick={it12?.read}
+                                            aria-label={it12?.title}
                                             style={{
                                               display: 'flex',
                                               flexDirection: 'column',
@@ -1644,14 +2032,14 @@ export default function VideoPrototypeView(v) {
                                                 margin: '0',
                                               }}
                                             >
-                                              {it9?.live ? (
+                                              {it12?.live ? (
                                                 <>
                                                   <span style={{ color: 'var(--content-primary-enable)' }}>
                                                     {'● En direct – '}
                                                   </span>
                                                 </>
                                               ) : null}
-                                              {t(it9?.title)}
+                                              {t(it12?.title)}
                                             </h2>
                                             <div
                                               style={{
@@ -1670,35 +2058,50 @@ export default function VideoPrototypeView(v) {
                                                   color: 'var(--content-secondary-enable)',
                                                 }}
                                               >
-                                                {t(it9?.chapo)}
+                                                {t(it12?.chapo)}
                                               </p>
                                               <div style={{ minWidth: '0' }}>
-                                                {it9?.isVid ? (
+                                                {it12?.isVid ? (
                                                   <>
                                                     <div
                                                       className="lt-gifbox"
                                                       style={css(
-                                                        `position: relative; width: 100%; aspect-ratio: ${s(it9?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                        `position: relative; width: 100%; aspect-ratio: ${s(it12?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                       )}
                                                     >
-                                                      <div className={`lt-mont ${s(it9?.fx)}`}>
-                                                        <img src={it9?.s1} alt="" draggable="false" className="lt-m1" />
-                                                        <img src={it9?.s2} alt="" draggable="false" className="lt-m2" />
-                                                        <img src={it9?.s3} alt="" draggable="false" className="lt-m3" />
+                                                      <div className={`lt-mont ${s(it12?.fx)}`}>
+                                                        <img
+                                                          src={it12?.s1}
+                                                          alt=""
+                                                          draggable="false"
+                                                          className="lt-m1"
+                                                        />
+                                                        <img
+                                                          src={it12?.s2}
+                                                          alt=""
+                                                          draggable="false"
+                                                          className="lt-m2"
+                                                        />
+                                                        <img
+                                                          src={it12?.s3}
+                                                          alt=""
+                                                          draggable="false"
+                                                          className="lt-m3"
+                                                        />
                                                         <span className="lt-fxl" aria-hidden="true"></span>
                                                       </div>
                                                     </div>
                                                   </>
                                                 ) : null}
-                                                {it9?.isImg ? (
+                                                {it12?.isImg ? (
                                                   <>
                                                     <div
                                                       style={css(
-                                                        `position: relative; width: 100%; aspect-ratio: ${s(it9?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                        `position: relative; width: 100%; aspect-ratio: ${s(it12?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                       )}
                                                     >
                                                       <img
-                                                        src={it9?.img}
+                                                        src={it12?.img}
                                                         alt=""
                                                         draggable="false"
                                                         style={{
@@ -1726,13 +2129,13 @@ export default function VideoPrototypeView(v) {
                                           borderBottom: '4px solid var(--border-secondary-enable)',
                                         }}
                                       >
-                                        {(v.dh?.related || []).map((it10, i10) => (
-                                          <Fragment key={i10}>
+                                        {(v.dh?.related || []).map((it13, i13) => (
+                                          <Fragment key={i13}>
                                             <div
                                               role="link"
                                               tabIndex="0"
-                                              onClick={it10?.read}
-                                              aria-label={it10?.title}
+                                              onClick={it13?.read}
+                                              aria-label={it13?.title}
                                               style={{
                                                 cursor: 'pointer',
                                                 minWidth: '0',
@@ -1751,15 +2154,15 @@ export default function VideoPrototypeView(v) {
                                                   margin: '0',
                                                 }}
                                               >
-                                                {t(it10?.title)}
+                                                {t(it13?.title)}
                                               </h3>
                                             </div>
                                           </Fragment>
                                         ))}
                                       </div>
                                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 28px' }}>
-                                        {(v.dh?.grid || []).map((it11, i11) => (
-                                          <Fragment key={i11}>
+                                        {(v.dh?.grid || []).map((it14, i14) => (
+                                          <Fragment key={i14}>
                                             <div
                                               style={{
                                                 padding: '0 0 24px',
@@ -1769,11 +2172,11 @@ export default function VideoPrototypeView(v) {
                                               }}
                                             >
                                               <div
-                                                data-gif={it11?.key}
+                                                data-gif={it14?.key}
                                                 role="link"
                                                 tabIndex="0"
-                                                onClick={it11?.read}
-                                                aria-label={it11?.title}
+                                                onClick={it14?.read}
+                                                aria-label={it14?.title}
                                                 className=""
                                                 style={{
                                                   display: 'flex',
@@ -1783,29 +2186,29 @@ export default function VideoPrototypeView(v) {
                                                   minWidth: '0',
                                                 }}
                                               >
-                                                {it11?.isVid ? (
+                                                {it14?.isVid ? (
                                                   <>
                                                     <div
                                                       className="lt-gifbox"
                                                       style={css(
-                                                        `position: relative; width: 100%; aspect-ratio: ${s(it11?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                        `position: relative; width: 100%; aspect-ratio: ${s(it14?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                       )}
                                                     >
-                                                      <div className={`lt-mont ${s(it11?.fx)}`}>
+                                                      <div className={`lt-mont ${s(it14?.fx)}`}>
                                                         <img
-                                                          src={it11?.s1}
+                                                          src={it14?.s1}
                                                           alt=""
                                                           draggable="false"
                                                           className="lt-m1"
                                                         />
                                                         <img
-                                                          src={it11?.s2}
+                                                          src={it14?.s2}
                                                           alt=""
                                                           draggable="false"
                                                           className="lt-m2"
                                                         />
                                                         <img
-                                                          src={it11?.s3}
+                                                          src={it14?.s3}
                                                           alt=""
                                                           draggable="false"
                                                           className="lt-m3"
@@ -1815,15 +2218,15 @@ export default function VideoPrototypeView(v) {
                                                     </div>
                                                   </>
                                                 ) : null}
-                                                {it11?.isImg ? (
+                                                {it14?.isImg ? (
                                                   <>
                                                     <div
                                                       style={css(
-                                                        `position: relative; width: 100%; aspect-ratio: ${s(it11?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                        `position: relative; width: 100%; aspect-ratio: ${s(it14?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                       )}
                                                     >
                                                       <img
-                                                        src={it11?.img}
+                                                        src={it14?.img}
                                                         alt=""
                                                         draggable="false"
                                                         style={{
@@ -1839,19 +2242,19 @@ export default function VideoPrototypeView(v) {
                                                 ) : null}
                                                 <h3
                                                   style={css(
-                                                    `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it11?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                    `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it14?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                   )}
                                                 >
-                                                  {it11?.live ? (
+                                                  {it14?.live ? (
                                                     <>
                                                       <span style={{ color: 'var(--content-primary-enable)' }}>
                                                         {'● En direct – '}
                                                       </span>
                                                     </>
                                                   ) : null}
-                                                  {t(it11?.title)}
+                                                  {t(it14?.title)}
                                                 </h3>
-                                                {it11?.hasChapo ? (
+                                                {it14?.hasChapo ? (
                                                   <>
                                                     <p
                                                       style={{
@@ -1862,7 +2265,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-secondary-enable)',
                                                       }}
                                                     >
-                                                      {t(it11?.chapo)}
+                                                      {t(it14?.chapo)}
                                                     </p>
                                                   </>
                                                 ) : null}
@@ -1874,7 +2277,7 @@ export default function VideoPrototypeView(v) {
                                                     color: 'var(--content-tertiary-enable)',
                                                   }}
                                                 >
-                                                  {t(it11?.meta)}
+                                                  {t(it14?.meta)}
                                                 </span>
                                               </div>
                                             </div>
@@ -1958,13 +2361,13 @@ export default function VideoPrototypeView(v) {
                                                 </button>
                                               </div>
                                             </div>
-                                            {(v.dh?.ops || []).map((op12, i12) => (
-                                              <Fragment key={i12}>
+                                            {(v.dh?.ops || []).map((op15, i15) => (
+                                              <Fragment key={i15}>
                                                 <div
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={op12?.read}
-                                                  aria-label={op12?.title}
+                                                  onClick={op15?.read}
+                                                  aria-label={op15?.title}
                                                   style={{
                                                     padding: '0 0 18px',
                                                     marginBottom: '18px',
@@ -1986,7 +2389,7 @@ export default function VideoPrototypeView(v) {
                                                       margin: '0',
                                                     }}
                                                   >
-                                                    {t(op12?.title)}
+                                                    {t(op15?.title)}
                                                   </h3>
                                                   <div
                                                     style={{
@@ -2015,10 +2418,10 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-secondary-enable)',
                                                       }}
                                                     >
-                                                      {op12?.hasImg ? (
+                                                      {op15?.hasImg ? (
                                                         <>
                                                           <img
-                                                            src={op12?.avatar}
+                                                            src={op15?.avatar}
                                                             alt=""
                                                             draggable="false"
                                                             style={{
@@ -2029,10 +2432,10 @@ export default function VideoPrototypeView(v) {
                                                           />
                                                         </>
                                                       ) : null}
-                                                      {op12?.noImg ? <>{t(op12?.initials)}</> : null}
+                                                      {op15?.noImg ? <>{t(op15?.initials)}</> : null}
                                                     </span>
                                                     <span style={{ display: 'flex', flexDirection: 'column' }}>
-                                                      <span>{t(op12?.name)}</span>
+                                                      <span>{t(op15?.name)}</span>
                                                       <span
                                                         style={{
                                                           fontFamily: 'var(--font-sans)',
@@ -2041,7 +2444,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-tertiary-enable)',
                                                         }}
                                                       >
-                                                        {t(op12?.role)}
+                                                        {t(op15?.role)}
                                                       </span>
                                                     </span>
                                                   </div>
@@ -2060,7 +2463,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(op12?.meta)}
+                                                      {t(op15?.meta)}
                                                     </span>
                                                     <DS.CardActions show={v.dh?.svOnly} />
                                                   </div>
@@ -2072,8 +2475,8 @@ export default function VideoPrototypeView(v) {
                                       ) : null}
                                       {v.dh?.shEdito ? (
                                         <>
-                                          {(v.dh?.edito || []).map((ed13, i13) => (
-                                            <Fragment key={i13}>
+                                          {(v.dh?.edito || []).map((ed16, i16) => (
+                                            <Fragment key={i16}>
                                               <div>
                                                 <div
                                                   style={{
@@ -2150,8 +2553,8 @@ export default function VideoPrototypeView(v) {
                                                 <div
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={ed13?.read}
-                                                  aria-label={`Éditorial : ${s(ed13?.title)}`}
+                                                  onClick={ed16?.read}
+                                                  aria-label={`Éditorial : ${s(ed16?.title)}`}
                                                   style={{
                                                     padding: '28px 20px 22px',
                                                     background: 'var(--background-primary-enable)',
@@ -2179,7 +2582,7 @@ export default function VideoPrototypeView(v) {
                                                     >
                                                       {'“'}
                                                     </span>
-                                                    {t(ed13?.title)}
+                                                    {t(ed16?.title)}
                                                   </h3>
                                                   <div
                                                     style={{
@@ -2208,10 +2611,10 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-static-light)',
                                                       }}
                                                     >
-                                                      {ed13?.hasImg ? (
+                                                      {ed16?.hasImg ? (
                                                         <>
                                                           <img
-                                                            src={ed13?.avatar}
+                                                            src={ed16?.avatar}
                                                             alt=""
                                                             draggable="false"
                                                             style={{
@@ -2222,9 +2625,9 @@ export default function VideoPrototypeView(v) {
                                                           />
                                                         </>
                                                       ) : null}
-                                                      {ed13?.noImg ? <>{t(ed13?.initials)}</> : null}
+                                                      {ed16?.noImg ? <>{t(ed16?.initials)}</> : null}
                                                     </span>
-                                                    {t(ed13?.name)}
+                                                    {t(ed16?.name)}
                                                   </div>
                                                   <div
                                                     style={{
@@ -2240,7 +2643,7 @@ export default function VideoPrototypeView(v) {
                                                         opacity: '.8',
                                                       }}
                                                     >
-                                                      {t(ed13?.meta)}
+                                                      {t(ed16?.meta)}
                                                     </span>
                                                     <DS.CardActions show={v.dh?.svOnly} />
                                                   </div>
@@ -2331,13 +2734,13 @@ export default function VideoPrototypeView(v) {
                                           gap: '24px',
                                         }}
                                       >
-                                        {(v.dh?.regions || []).map((it14, i14) => (
-                                          <Fragment key={i14}>
+                                        {(v.dh?.regions || []).map((it17, i17) => (
+                                          <Fragment key={i17}>
                                             <div
                                               role="link"
                                               tabIndex="0"
-                                              onClick={it14?.read}
-                                              aria-label={it14?.title}
+                                              onClick={it17?.read}
+                                              aria-label={it17?.title}
                                               style={{
                                                 display: 'flex',
                                                 flexDirection: 'column',
@@ -2356,7 +2759,7 @@ export default function VideoPrototypeView(v) {
                                                 }}
                                               >
                                                 <img
-                                                  src={it14?.img}
+                                                  src={it17?.img}
                                                   alt=""
                                                   draggable="false"
                                                   style={{
@@ -2375,7 +2778,7 @@ export default function VideoPrototypeView(v) {
                                                   color: 'var(--content-secondary-enable)',
                                                 }}
                                               >
-                                                {t(it14?.loc)}
+                                                {t(it17?.loc)}
                                               </span>
                                               <h3
                                                 style={{
@@ -2408,7 +2811,7 @@ export default function VideoPrototypeView(v) {
                                                 >
                                                   {'T'}
                                                 </span>
-                                                {t(it14?.title)}
+                                                {t(it17?.title)}
                                               </h3>
                                               <div
                                                 style={{
@@ -2426,7 +2829,7 @@ export default function VideoPrototypeView(v) {
                                                     color: 'var(--content-tertiary-enable)',
                                                   }}
                                                 >
-                                                  {t(it14?.meta)}
+                                                  {t(it17?.meta)}
                                                 </span>
                                                 <DS.CardActions show={v.dh?.svOnly} />
                                               </div>
@@ -2512,14 +2915,14 @@ export default function VideoPrototypeView(v) {
                                             margin: '-4px -4px 0',
                                           }}
                                         >
-                                          {(v.dh?.choix || []).map((it15, i15) => (
-                                            <Fragment key={i15}>
+                                          {(v.dh?.choix || []).map((it18, i18) => (
+                                            <Fragment key={i18}>
                                               <div
-                                                data-gif={it15?.key}
+                                                data-gif={it18?.key}
                                                 role="link"
                                                 tabIndex="0"
-                                                onClick={it15?.read}
-                                                aria-label={it15?.title}
+                                                onClick={it18?.read}
+                                                aria-label={it18?.title}
                                                 style={{
                                                   flex: '0 0 calc(25% - 11px)',
                                                   scrollSnapAlign: 'start',
@@ -2531,7 +2934,7 @@ export default function VideoPrototypeView(v) {
                                                   minWidth: '0',
                                                 }}
                                               >
-                                                {it15?.isVid ? (
+                                                {it18?.isVid ? (
                                                   <>
                                                     <div
                                                       className="lt-gifbox"
@@ -2543,21 +2946,21 @@ export default function VideoPrototypeView(v) {
                                                         background: 'var(--background-static-dark-raised)',
                                                       }}
                                                     >
-                                                      <div className={`lt-mont ${s(it15?.fx)}`}>
+                                                      <div className={`lt-mont ${s(it18?.fx)}`}>
                                                         <img
-                                                          src={it15?.s1}
+                                                          src={it18?.s1}
                                                           alt=""
                                                           draggable="false"
                                                           className="lt-m1"
                                                         />
                                                         <img
-                                                          src={it15?.s2}
+                                                          src={it18?.s2}
                                                           alt=""
                                                           draggable="false"
                                                           className="lt-m2"
                                                         />
                                                         <img
-                                                          src={it15?.s3}
+                                                          src={it18?.s3}
                                                           alt=""
                                                           draggable="false"
                                                           className="lt-m3"
@@ -2567,7 +2970,7 @@ export default function VideoPrototypeView(v) {
                                                     </div>
                                                   </>
                                                 ) : null}
-                                                {it15?.isImg ? (
+                                                {it18?.isImg ? (
                                                   <>
                                                     <div
                                                       style={{
@@ -2579,7 +2982,7 @@ export default function VideoPrototypeView(v) {
                                                       }}
                                                     >
                                                       <img
-                                                        src={it15?.img}
+                                                        src={it18?.img}
                                                         alt=""
                                                         draggable="false"
                                                         style={{
@@ -2614,7 +3017,7 @@ export default function VideoPrototypeView(v) {
                                                     }}
                                                   >
                                                     <DS.Glyph name="Info" size="14" />
-                                                    {t(it15?.spons)}
+                                                    {t(it18?.spons)}
                                                   </span>
                                                   <h3
                                                     style={{
@@ -2648,7 +3051,7 @@ export default function VideoPrototypeView(v) {
                                                     >
                                                       {'T'}
                                                     </span>
-                                                    {t(it15?.title)}
+                                                    {t(it18?.title)}
                                                   </h3>
                                                   <div
                                                     style={{
@@ -2666,7 +3069,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(it15?.meta)}
+                                                      {t(it18?.meta)}
                                                     </span>
                                                     <DS.CardActions show={v.cardShow} />
                                                   </div>
@@ -2834,13 +3237,13 @@ export default function VideoPrototypeView(v) {
                                           alignItems: 'start',
                                         }}
                                       >
-                                        {(v.dh?.f2?.lead || []).map((it16, i16) => (
-                                          <Fragment key={i16}>
+                                        {(v.dh?.f2?.lead || []).map((it19, i19) => (
+                                          <Fragment key={i19}>
                                             <div
                                               role="link"
                                               tabIndex="0"
-                                              onClick={it16?.read}
-                                              aria-label={it16?.title}
+                                              onClick={it19?.read}
+                                              aria-label={it19?.title}
                                               style={{ display: 'contents', cursor: 'pointer' }}
                                             >
                                               <div
@@ -2851,7 +3254,7 @@ export default function VideoPrototypeView(v) {
                                                   minWidth: '0',
                                                   cursor: 'pointer',
                                                 }}
-                                                onClick={it16?.read}
+                                                onClick={it19?.read}
                                               >
                                                 <h3
                                                   style={{
@@ -2884,9 +3287,9 @@ export default function VideoPrototypeView(v) {
                                                   >
                                                     {'T'}
                                                   </span>
-                                                  {t(it16?.title)}
+                                                  {t(it19?.title)}
                                                 </h3>
-                                                {it16?.hasLoc ? (
+                                                {it19?.hasLoc ? (
                                                   <>
                                                     <span
                                                       style={{
@@ -2899,7 +3302,7 @@ export default function VideoPrototypeView(v) {
                                                       }}
                                                     >
                                                       <DS.Glyph name="Pin" size="14" />
-                                                      {t(it16?.loc)}
+                                                      {t(it19?.loc)}
                                                     </span>
                                                   </>
                                                 ) : null}
@@ -2916,7 +3319,7 @@ export default function VideoPrototypeView(v) {
                                                     overflow: 'hidden',
                                                   }}
                                                 >
-                                                  {t(it16?.chapo)}
+                                                  {t(it19?.chapo)}
                                                 </p>
                                                 <div style={{ flex: '1' }}></div>
                                                 <div
@@ -2935,12 +3338,12 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it16?.meta)}
+                                                    {t(it19?.meta)}
                                                   </span>
                                                   <DS.CardActions show={v.dh?.svOnly} />
                                                 </div>
                                               </div>
-                                              <div style={{ minWidth: '0', cursor: 'pointer' }} onClick={it16?.read}>
+                                              <div style={{ minWidth: '0', cursor: 'pointer' }} onClick={it19?.read}>
                                                 <div
                                                   style={{
                                                     position: 'relative',
@@ -2951,7 +3354,7 @@ export default function VideoPrototypeView(v) {
                                                   }}
                                                 >
                                                   <img
-                                                    src={it16?.img}
+                                                    src={it19?.img}
                                                     alt=""
                                                     draggable="false"
                                                     style={{
@@ -2968,13 +3371,13 @@ export default function VideoPrototypeView(v) {
                                           </Fragment>
                                         ))}
                                         <div>
-                                          {(v.dh?.f2?.side || []).map((it17, i17) => (
-                                            <Fragment key={i17}>
+                                          {(v.dh?.f2?.side || []).map((it20, i20) => (
+                                            <Fragment key={i20}>
                                               <div
                                                 role="link"
                                                 tabIndex="0"
-                                                onClick={it17?.read}
-                                                aria-label={it17?.title}
+                                                onClick={it20?.read}
+                                                aria-label={it20?.title}
                                                 style={{
                                                   display: 'flex',
                                                   flexDirection: 'column',
@@ -3019,7 +3422,7 @@ export default function VideoPrototypeView(v) {
                                                     >
                                                       {'T'}
                                                     </span>
-                                                    {t(it17?.title)}
+                                                    {t(it20?.title)}
                                                   </h3>
                                                   <div style={{ flex: 'none', width: '96px' }}>
                                                     <div
@@ -3032,7 +3435,7 @@ export default function VideoPrototypeView(v) {
                                                       }}
                                                     >
                                                       <img
-                                                        src={it17?.img}
+                                                        src={it20?.img}
                                                         alt=""
                                                         draggable="false"
                                                         style={{
@@ -3062,7 +3465,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it17?.meta)}
+                                                    {t(it20?.meta)}
                                                   </span>
                                                   <DS.CardActions show={v.dh?.svOnly} />
                                                 </div>
@@ -3157,13 +3560,13 @@ export default function VideoPrototypeView(v) {
                                           alignItems: 'start',
                                         }}
                                       >
-                                        {(v.dh?.f3?.lead || []).map((it18, i18) => (
-                                          <Fragment key={i18}>
+                                        {(v.dh?.f3?.lead || []).map((it21, i21) => (
+                                          <Fragment key={i21}>
                                             <div
                                               role="link"
                                               tabIndex="0"
-                                              onClick={it18?.read}
-                                              aria-label={it18?.title}
+                                              onClick={it21?.read}
+                                              aria-label={it21?.title}
                                               style={{ display: 'contents', cursor: 'pointer' }}
                                             >
                                               <div
@@ -3174,7 +3577,7 @@ export default function VideoPrototypeView(v) {
                                                   minWidth: '0',
                                                   cursor: 'pointer',
                                                 }}
-                                                onClick={it18?.read}
+                                                onClick={it21?.read}
                                               >
                                                 <h3
                                                   style={{
@@ -3207,9 +3610,9 @@ export default function VideoPrototypeView(v) {
                                                   >
                                                     {'T'}
                                                   </span>
-                                                  {t(it18?.title)}
+                                                  {t(it21?.title)}
                                                 </h3>
-                                                {it18?.hasLoc ? (
+                                                {it21?.hasLoc ? (
                                                   <>
                                                     <span
                                                       style={{
@@ -3222,7 +3625,7 @@ export default function VideoPrototypeView(v) {
                                                       }}
                                                     >
                                                       <DS.Glyph name="Pin" size="14" />
-                                                      {t(it18?.loc)}
+                                                      {t(it21?.loc)}
                                                     </span>
                                                   </>
                                                 ) : null}
@@ -3239,7 +3642,7 @@ export default function VideoPrototypeView(v) {
                                                     overflow: 'hidden',
                                                   }}
                                                 >
-                                                  {t(it18?.chapo)}
+                                                  {t(it21?.chapo)}
                                                 </p>
                                                 <div style={{ flex: '1' }}></div>
                                                 <div
@@ -3258,12 +3661,12 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it18?.meta)}
+                                                    {t(it21?.meta)}
                                                   </span>
                                                   <DS.CardActions show={v.dh?.svOnly} />
                                                 </div>
                                               </div>
-                                              <div style={{ minWidth: '0', cursor: 'pointer' }} onClick={it18?.read}>
+                                              <div style={{ minWidth: '0', cursor: 'pointer' }} onClick={it21?.read}>
                                                 <div
                                                   style={{
                                                     position: 'relative',
@@ -3274,7 +3677,7 @@ export default function VideoPrototypeView(v) {
                                                   }}
                                                 >
                                                   <img
-                                                    src={it18?.img}
+                                                    src={it21?.img}
                                                     alt=""
                                                     draggable="false"
                                                     style={{
@@ -3291,354 +3694,7 @@ export default function VideoPrototypeView(v) {
                                           </Fragment>
                                         ))}
                                         <div>
-                                          {(v.dh?.f3?.side || []).map((it19, i19) => (
-                                            <Fragment key={i19}>
-                                              <div
-                                                role="link"
-                                                tabIndex="0"
-                                                onClick={it19?.read}
-                                                aria-label={it19?.title}
-                                                style={{
-                                                  display: 'flex',
-                                                  flexDirection: 'column',
-                                                  gap: '8px',
-                                                  paddingBottom: '16px',
-                                                  marginBottom: '16px',
-                                                  borderBottom: '1px solid var(--border-secondary-enable)',
-                                                  cursor: 'pointer',
-                                                }}
-                                              >
-                                                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                                                  <h3
-                                                    style={{
-                                                      margin: '0',
-                                                      fontFamily: 'var(--font-heading)',
-                                                      fontWeight: '500',
-                                                      fontSize: 'var(--text-sm-font-size)',
-                                                      lineHeight: '1.25',
-                                                      color: 'var(--content-base-enable)',
-                                                      textWrap: 'pretty',
-                                                      flex: '1',
-                                                      fontSize: 'var(--text-sm-font-size)',
-                                                    }}
-                                                  >
-                                                    <span
-                                                      aria-hidden="true"
-                                                      style={{
-                                                        display: 'inline-flex',
-                                                        alignItems: 'center',
-                                                        justifyContent: 'center',
-                                                        verticalAlign: '-2px',
-                                                        width: '16px',
-                                                        height: '16px',
-                                                        marginRight: '6px',
-                                                        background: 'var(--background-premium-enable)',
-                                                        color: 'var(--content-static-light)',
-                                                        fontFamily: 'var(--font-heading)',
-                                                        fontSize: 'var(--text-xs-font-size)',
-                                                        fontWeight: '700',
-                                                        lineHeight: '1',
-                                                      }}
-                                                    >
-                                                      {'T'}
-                                                    </span>
-                                                    {t(it19?.title)}
-                                                  </h3>
-                                                  <div style={{ flex: 'none', width: '96px' }}>
-                                                    <div
-                                                      style={{
-                                                        position: 'relative',
-                                                        width: '100%',
-                                                        aspectRatio: '4 / 3',
-                                                        overflow: 'hidden',
-                                                        background: 'var(--background-secondary-enable)',
-                                                      }}
-                                                    >
-                                                      <img
-                                                        src={it19?.img}
-                                                        alt=""
-                                                        draggable="false"
-                                                        style={{
-                                                          position: 'absolute',
-                                                          inset: '0',
-                                                          width: '100%',
-                                                          height: '100%',
-                                                          objectFit: 'cover',
-                                                        }}
-                                                      />
-                                                    </div>
-                                                  </div>
-                                                </div>
-                                                <div
-                                                  style={{
-                                                    display: 'flex',
-                                                    alignItems: 'center',
-                                                    justifyContent: 'space-between',
-                                                    gap: '8px',
-                                                  }}
-                                                >
-                                                  <span
-                                                    style={{
-                                                      fontFamily: 'var(--font-sans)',
-                                                      fontSize: 'var(--text-xs-font-size)',
-                                                      lineHeight: 'var(--text-xs-line-height)',
-                                                      color: 'var(--content-tertiary-enable)',
-                                                    }}
-                                                  >
-                                                    {t(it19?.meta)}
-                                                  </span>
-                                                  <DS.CardActions show={v.dh?.svOnly} />
-                                                </div>
-                                              </div>
-                                            </Fragment>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    </section>
-                                  </>
-                                ) : null}
-                                {v.dh?.sh?.flux4 ? (
-                                  <>
-                                    <section data-dhsec="flux4">
-                                      <div
-                                        style={{
-                                          display: 'flex',
-                                          alignItems: 'center',
-                                          justifyContent: 'space-between',
-                                          gap: '16px',
-                                          marginBottom: '20px',
-                                          minHeight: '32px',
-                                        }}
-                                      >
-                                        <h2
-                                          style={{
-                                            margin: '0',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '12px',
-                                            fontFamily: 'var(--text-label-1-font-family)',
-                                            fontSize: 'var(--text-label-1-font-size)',
-                                            lineHeight: 'var(--text-label-1-line-height)',
-                                            fontWeight: '600',
-                                            letterSpacing: '.02em',
-                                            textTransform: 'uppercase',
-                                            color: 'var(--content-base-enable)',
-                                          }}
-                                        >
-                                          {t(v.dh?.f4?.name)}
-                                        </h2>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                                          <a
-                                            href="#"
-                                            onClick={v.noop}
-                                            style={{
-                                              fontFamily: 'var(--font-sans)',
-                                              fontSize: 'var(--text-sm-font-size)',
-                                              fontWeight: '600',
-                                              color: 'var(--content-primary-enable)',
-                                              textDecoration: 'underline',
-                                              textUnderlineOffset: '4px',
-                                            }}
-                                          >
-                                            {'Voir plus'}
-                                          </a>
-                                          <span
-                                            aria-hidden="true"
-                                            style={{
-                                              width: '1px',
-                                              height: '32px',
-                                              background: 'var(--border-secondary-enable)',
-                                            }}
-                                          ></span>
-                                          <button
-                                            type="button"
-                                            data-sec="flux4"
-                                            onClick={v.dhX}
-                                            aria-label={`Masquer la rubrique ${s(v.dh?.f4?.name)}`}
-                                            style={{
-                                              width: '32px',
-                                              height: '32px',
-                                              border: '0',
-                                              padding: '0',
-                                              background: 'transparent',
-                                              color: 'var(--content-base-enable)',
-                                              display: 'flex',
-                                              alignItems: 'center',
-                                              justifyContent: 'center',
-                                              cursor: 'pointer',
-                                            }}
-                                          >
-                                            <DS.Glyph name="Close" size="18" />
-                                          </button>
-                                        </div>
-                                      </div>
-                                      <div
-                                        style={{
-                                          display: 'grid',
-                                          gridTemplateColumns: 'minmax(0,2.6fr) minmax(0,1fr)',
-                                          gap: '28px',
-                                          alignItems: 'start',
-                                        }}
-                                      >
-                                        {(v.dh?.f4?.lead || []).map((it20, i20) => (
-                                          <Fragment key={i20}>
-                                            <div
-                                              role="link"
-                                              tabIndex="0"
-                                              onClick={it20?.read}
-                                              aria-label={it20?.title}
-                                              style={{
-                                                display: 'flex',
-                                                flexDirection: 'column',
-                                                gap: '10px',
-                                                minWidth: '0',
-                                                cursor: 'pointer',
-                                              }}
-                                            >
-                                              <h3
-                                                style={{
-                                                  margin: '0',
-                                                  fontFamily: 'var(--font-heading)',
-                                                  fontWeight: '500',
-                                                  fontSize: 'var(--text-2xl-font-size)',
-                                                  lineHeight: '1.25',
-                                                  color: 'var(--content-base-enable)',
-                                                  textWrap: 'pretty',
-                                                }}
-                                              >
-                                                <span
-                                                  aria-hidden="true"
-                                                  style={{
-                                                    display: 'inline-flex',
-                                                    alignItems: 'center',
-                                                    justifyContent: 'center',
-                                                    verticalAlign: '-2px',
-                                                    width: '16px',
-                                                    height: '16px',
-                                                    marginRight: '6px',
-                                                    background: 'var(--background-premium-enable)',
-                                                    color: 'var(--content-static-light)',
-                                                    fontFamily: 'var(--font-heading)',
-                                                    fontSize: 'var(--text-xs-font-size)',
-                                                    fontWeight: '700',
-                                                    lineHeight: '1',
-                                                  }}
-                                                >
-                                                  {'T'}
-                                                </span>
-                                                {t(it20?.title)}
-                                              </h3>
-                                              {it20?.hasLoc ? (
-                                                <>
-                                                  <span
-                                                    style={{
-                                                      display: 'flex',
-                                                      alignItems: 'center',
-                                                      gap: '4px',
-                                                      fontFamily: 'var(--font-sans)',
-                                                      fontSize: 'var(--text-sm-font-size)',
-                                                      color: 'var(--content-secondary-enable)',
-                                                    }}
-                                                  >
-                                                    <DS.Glyph name="Pin" size="14" />
-                                                    {t(it20?.loc)}
-                                                  </span>
-                                                </>
-                                              ) : null}
-                                              <p
-                                                style={{
-                                                  margin: '0',
-                                                  fontFamily: 'var(--font-sans)',
-                                                  fontSize: 'var(--text-sm-font-size)',
-                                                  lineHeight: '1.55',
-                                                  color: 'var(--content-secondary-enable)',
-                                                }}
-                                              >
-                                                {t(it20?.chapo)}
-                                              </p>
-                                              <div
-                                                style={{
-                                                  display: 'flex',
-                                                  alignItems: 'center',
-                                                  gap: '8px',
-                                                  fontFamily: 'var(--font-sans)',
-                                                  fontSize: 'var(--text-sm-font-size)',
-                                                  color: 'var(--content-base-enable)',
-                                                }}
-                                              >
-                                                <span style={{ display: 'flex' }}>
-                                                  {(it20?.authors || []).map((au21, i21) => (
-                                                    <Fragment key={i21}>
-                                                      <span
-                                                        style={{
-                                                          width: '28px',
-                                                          height: '28px',
-                                                          marginRight: '-6px',
-                                                          borderRadius: '9999px',
-                                                          border: '2px solid var(--background-page-base)',
-                                                          background: 'var(--background-secondary-enable)',
-                                                          display: 'flex',
-                                                          alignItems: 'center',
-                                                          justifyContent: 'center',
-                                                          fontSize: 'var(--text-xs-font-size)',
-                                                          fontWeight: '600',
-                                                          color: 'var(--content-secondary-enable)',
-                                                        }}
-                                                      >
-                                                        {t(au21)}
-                                                      </span>
-                                                    </Fragment>
-                                                  ))}
-                                                </span>
-                                                <span style={{ marginLeft: '6px' }}>{t(it20?.byline)}</span>
-                                              </div>
-                                              <div
-                                                style={{
-                                                  display: 'flex',
-                                                  alignItems: 'center',
-                                                  justifyContent: 'space-between',
-                                                  gap: '8px',
-                                                }}
-                                              >
-                                                <span
-                                                  style={{
-                                                    fontFamily: 'var(--font-sans)',
-                                                    fontSize: 'var(--text-xs-font-size)',
-                                                    lineHeight: 'var(--text-xs-line-height)',
-                                                    color: 'var(--content-tertiary-enable)',
-                                                  }}
-                                                >
-                                                  {t(it20?.meta)}
-                                                </span>
-                                                <DS.CardActions show={v.cardShow} />
-                                              </div>
-                                              <div
-                                                style={{
-                                                  position: 'relative',
-                                                  width: '100%',
-                                                  aspectRatio: '16 / 9',
-                                                  overflow: 'hidden',
-                                                  background: 'var(--background-secondary-enable)',
-                                                }}
-                                              >
-                                                <img
-                                                  src={it20?.img}
-                                                  alt=""
-                                                  draggable="false"
-                                                  style={{
-                                                    position: 'absolute',
-                                                    inset: '0',
-                                                    width: '100%',
-                                                    height: '100%',
-                                                    objectFit: 'cover',
-                                                  }}
-                                                />
-                                              </div>
-                                            </div>
-                                          </Fragment>
-                                        ))}
-                                        <div>
-                                          {(v.dh?.f4?.side || []).map((it22, i22) => (
+                                          {(v.dh?.f3?.side || []).map((it22, i22) => (
                                             <Fragment key={i22}>
                                               <div
                                                 role="link"
@@ -3744,6 +3800,353 @@ export default function VideoPrototypeView(v) {
                                     </section>
                                   </>
                                 ) : null}
+                                {v.dh?.sh?.flux4 ? (
+                                  <>
+                                    <section data-dhsec="flux4">
+                                      <div
+                                        style={{
+                                          display: 'flex',
+                                          alignItems: 'center',
+                                          justifyContent: 'space-between',
+                                          gap: '16px',
+                                          marginBottom: '20px',
+                                          minHeight: '32px',
+                                        }}
+                                      >
+                                        <h2
+                                          style={{
+                                            margin: '0',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '12px',
+                                            fontFamily: 'var(--text-label-1-font-family)',
+                                            fontSize: 'var(--text-label-1-font-size)',
+                                            lineHeight: 'var(--text-label-1-line-height)',
+                                            fontWeight: '600',
+                                            letterSpacing: '.02em',
+                                            textTransform: 'uppercase',
+                                            color: 'var(--content-base-enable)',
+                                          }}
+                                        >
+                                          {t(v.dh?.f4?.name)}
+                                        </h2>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                                          <a
+                                            href="#"
+                                            onClick={v.noop}
+                                            style={{
+                                              fontFamily: 'var(--font-sans)',
+                                              fontSize: 'var(--text-sm-font-size)',
+                                              fontWeight: '600',
+                                              color: 'var(--content-primary-enable)',
+                                              textDecoration: 'underline',
+                                              textUnderlineOffset: '4px',
+                                            }}
+                                          >
+                                            {'Voir plus'}
+                                          </a>
+                                          <span
+                                            aria-hidden="true"
+                                            style={{
+                                              width: '1px',
+                                              height: '32px',
+                                              background: 'var(--border-secondary-enable)',
+                                            }}
+                                          ></span>
+                                          <button
+                                            type="button"
+                                            data-sec="flux4"
+                                            onClick={v.dhX}
+                                            aria-label={`Masquer la rubrique ${s(v.dh?.f4?.name)}`}
+                                            style={{
+                                              width: '32px',
+                                              height: '32px',
+                                              border: '0',
+                                              padding: '0',
+                                              background: 'transparent',
+                                              color: 'var(--content-base-enable)',
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'center',
+                                              cursor: 'pointer',
+                                            }}
+                                          >
+                                            <DS.Glyph name="Close" size="18" />
+                                          </button>
+                                        </div>
+                                      </div>
+                                      <div
+                                        style={{
+                                          display: 'grid',
+                                          gridTemplateColumns: 'minmax(0,2.6fr) minmax(0,1fr)',
+                                          gap: '28px',
+                                          alignItems: 'start',
+                                        }}
+                                      >
+                                        {(v.dh?.f4?.lead || []).map((it23, i23) => (
+                                          <Fragment key={i23}>
+                                            <div
+                                              role="link"
+                                              tabIndex="0"
+                                              onClick={it23?.read}
+                                              aria-label={it23?.title}
+                                              style={{
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                gap: '10px',
+                                                minWidth: '0',
+                                                cursor: 'pointer',
+                                              }}
+                                            >
+                                              <h3
+                                                style={{
+                                                  margin: '0',
+                                                  fontFamily: 'var(--font-heading)',
+                                                  fontWeight: '500',
+                                                  fontSize: 'var(--text-2xl-font-size)',
+                                                  lineHeight: '1.25',
+                                                  color: 'var(--content-base-enable)',
+                                                  textWrap: 'pretty',
+                                                }}
+                                              >
+                                                <span
+                                                  aria-hidden="true"
+                                                  style={{
+                                                    display: 'inline-flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                    verticalAlign: '-2px',
+                                                    width: '16px',
+                                                    height: '16px',
+                                                    marginRight: '6px',
+                                                    background: 'var(--background-premium-enable)',
+                                                    color: 'var(--content-static-light)',
+                                                    fontFamily: 'var(--font-heading)',
+                                                    fontSize: 'var(--text-xs-font-size)',
+                                                    fontWeight: '700',
+                                                    lineHeight: '1',
+                                                  }}
+                                                >
+                                                  {'T'}
+                                                </span>
+                                                {t(it23?.title)}
+                                              </h3>
+                                              {it23?.hasLoc ? (
+                                                <>
+                                                  <span
+                                                    style={{
+                                                      display: 'flex',
+                                                      alignItems: 'center',
+                                                      gap: '4px',
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-sm-font-size)',
+                                                      color: 'var(--content-secondary-enable)',
+                                                    }}
+                                                  >
+                                                    <DS.Glyph name="Pin" size="14" />
+                                                    {t(it23?.loc)}
+                                                  </span>
+                                                </>
+                                              ) : null}
+                                              <p
+                                                style={{
+                                                  margin: '0',
+                                                  fontFamily: 'var(--font-sans)',
+                                                  fontSize: 'var(--text-sm-font-size)',
+                                                  lineHeight: '1.55',
+                                                  color: 'var(--content-secondary-enable)',
+                                                }}
+                                              >
+                                                {t(it23?.chapo)}
+                                              </p>
+                                              <div
+                                                style={{
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  gap: '8px',
+                                                  fontFamily: 'var(--font-sans)',
+                                                  fontSize: 'var(--text-sm-font-size)',
+                                                  color: 'var(--content-base-enable)',
+                                                }}
+                                              >
+                                                <span style={{ display: 'flex' }}>
+                                                  {(it23?.authors || []).map((au24, i24) => (
+                                                    <Fragment key={i24}>
+                                                      <span
+                                                        style={{
+                                                          width: '28px',
+                                                          height: '28px',
+                                                          marginRight: '-6px',
+                                                          borderRadius: '9999px',
+                                                          border: '2px solid var(--background-page-base)',
+                                                          background: 'var(--background-secondary-enable)',
+                                                          display: 'flex',
+                                                          alignItems: 'center',
+                                                          justifyContent: 'center',
+                                                          fontSize: 'var(--text-xs-font-size)',
+                                                          fontWeight: '600',
+                                                          color: 'var(--content-secondary-enable)',
+                                                        }}
+                                                      >
+                                                        {t(au24)}
+                                                      </span>
+                                                    </Fragment>
+                                                  ))}
+                                                </span>
+                                                <span style={{ marginLeft: '6px' }}>{t(it23?.byline)}</span>
+                                              </div>
+                                              <div
+                                                style={{
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  justifyContent: 'space-between',
+                                                  gap: '8px',
+                                                }}
+                                              >
+                                                <span
+                                                  style={{
+                                                    fontFamily: 'var(--font-sans)',
+                                                    fontSize: 'var(--text-xs-font-size)',
+                                                    lineHeight: 'var(--text-xs-line-height)',
+                                                    color: 'var(--content-tertiary-enable)',
+                                                  }}
+                                                >
+                                                  {t(it23?.meta)}
+                                                </span>
+                                                <DS.CardActions show={v.cardShow} />
+                                              </div>
+                                              <div
+                                                style={{
+                                                  position: 'relative',
+                                                  width: '100%',
+                                                  aspectRatio: '16 / 9',
+                                                  overflow: 'hidden',
+                                                  background: 'var(--background-secondary-enable)',
+                                                }}
+                                              >
+                                                <img
+                                                  src={it23?.img}
+                                                  alt=""
+                                                  draggable="false"
+                                                  style={{
+                                                    position: 'absolute',
+                                                    inset: '0',
+                                                    width: '100%',
+                                                    height: '100%',
+                                                    objectFit: 'cover',
+                                                  }}
+                                                />
+                                              </div>
+                                            </div>
+                                          </Fragment>
+                                        ))}
+                                        <div>
+                                          {(v.dh?.f4?.side || []).map((it25, i25) => (
+                                            <Fragment key={i25}>
+                                              <div
+                                                role="link"
+                                                tabIndex="0"
+                                                onClick={it25?.read}
+                                                aria-label={it25?.title}
+                                                style={{
+                                                  display: 'flex',
+                                                  flexDirection: 'column',
+                                                  gap: '8px',
+                                                  paddingBottom: '16px',
+                                                  marginBottom: '16px',
+                                                  borderBottom: '1px solid var(--border-secondary-enable)',
+                                                  cursor: 'pointer',
+                                                }}
+                                              >
+                                                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                                                  <h3
+                                                    style={{
+                                                      margin: '0',
+                                                      fontFamily: 'var(--font-heading)',
+                                                      fontWeight: '500',
+                                                      fontSize: 'var(--text-sm-font-size)',
+                                                      lineHeight: '1.25',
+                                                      color: 'var(--content-base-enable)',
+                                                      textWrap: 'pretty',
+                                                      flex: '1',
+                                                      fontSize: 'var(--text-sm-font-size)',
+                                                    }}
+                                                  >
+                                                    <span
+                                                      aria-hidden="true"
+                                                      style={{
+                                                        display: 'inline-flex',
+                                                        alignItems: 'center',
+                                                        justifyContent: 'center',
+                                                        verticalAlign: '-2px',
+                                                        width: '16px',
+                                                        height: '16px',
+                                                        marginRight: '6px',
+                                                        background: 'var(--background-premium-enable)',
+                                                        color: 'var(--content-static-light)',
+                                                        fontFamily: 'var(--font-heading)',
+                                                        fontSize: 'var(--text-xs-font-size)',
+                                                        fontWeight: '700',
+                                                        lineHeight: '1',
+                                                      }}
+                                                    >
+                                                      {'T'}
+                                                    </span>
+                                                    {t(it25?.title)}
+                                                  </h3>
+                                                  <div style={{ flex: 'none', width: '96px' }}>
+                                                    <div
+                                                      style={{
+                                                        position: 'relative',
+                                                        width: '100%',
+                                                        aspectRatio: '4 / 3',
+                                                        overflow: 'hidden',
+                                                        background: 'var(--background-secondary-enable)',
+                                                      }}
+                                                    >
+                                                      <img
+                                                        src={it25?.img}
+                                                        alt=""
+                                                        draggable="false"
+                                                        style={{
+                                                          position: 'absolute',
+                                                          inset: '0',
+                                                          width: '100%',
+                                                          height: '100%',
+                                                          objectFit: 'cover',
+                                                        }}
+                                                      />
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                                <div
+                                                  style={{
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'space-between',
+                                                    gap: '8px',
+                                                  }}
+                                                >
+                                                  <span
+                                                    style={{
+                                                      fontFamily: 'var(--font-sans)',
+                                                      fontSize: 'var(--text-xs-font-size)',
+                                                      lineHeight: 'var(--text-xs-line-height)',
+                                                      color: 'var(--content-tertiary-enable)',
+                                                    }}
+                                                  >
+                                                    {t(it25?.meta)}
+                                                  </span>
+                                                  <DS.CardActions show={v.dh?.svOnly} />
+                                                </div>
+                                              </div>
+                                            </Fragment>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    </section>
+                                  </>
+                                ) : null}
                                 {v.dh?.sh?.mostread ? (
                                   <>
                                     <section data-dhsec="mostread">
@@ -3833,13 +4236,13 @@ export default function VideoPrototypeView(v) {
                                             margin: '-4px -4px 0',
                                           }}
                                         >
-                                          {(v.dh?.mostRead || []).map((it23, i23) => (
-                                            <Fragment key={i23}>
+                                          {(v.dh?.mostRead || []).map((it26, i26) => (
+                                            <Fragment key={i26}>
                                               <div
                                                 role="link"
                                                 tabIndex="0"
-                                                onClick={it23?.read}
-                                                aria-label={it23?.title}
+                                                onClick={it26?.read}
+                                                aria-label={it26?.title}
                                                 style={{
                                                   flex: '0 0 calc(25% - 11px)',
                                                   scrollSnapAlign: 'start',
@@ -3862,7 +4265,7 @@ export default function VideoPrototypeView(v) {
                                                     }}
                                                   >
                                                     <img
-                                                      src={it23?.img}
+                                                      src={it26?.img}
                                                       alt=""
                                                       draggable="false"
                                                       style={{
@@ -3888,7 +4291,7 @@ export default function VideoPrototypeView(v) {
                                                       textShadow: '0 2px 12px rgba(0,0,0,.35)',
                                                     }}
                                                   >
-                                                    {t(it23?.n)}
+                                                    {t(it26?.n)}
                                                   </span>
                                                 </div>
                                                 <div
@@ -3932,7 +4335,7 @@ export default function VideoPrototypeView(v) {
                                                     >
                                                       {'T'}
                                                     </span>
-                                                    {t(it23?.title)}
+                                                    {t(it26?.title)}
                                                   </h3>
                                                   <div
                                                     style={{
@@ -3950,7 +4353,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(it23?.meta)}
+                                                      {t(it26?.meta)}
                                                     </span>
                                                     <DS.CardActions show={v.cardShow} />
                                                   </div>
@@ -4085,12 +4488,12 @@ export default function VideoPrototypeView(v) {
                                             margin: '-4px -4px 0',
                                           }}
                                         >
-                                          {(v.dh?.chap || []).map((it24, i24) => (
-                                            <Fragment key={i24}>
+                                          {(v.dh?.chap || []).map((it27, i27) => (
+                                            <Fragment key={i27}>
                                               <div
                                                 role="link"
                                                 tabIndex="0"
-                                                aria-label={`Dessin de Chappatte : ${s(it24?.title)}`}
+                                                aria-label={`Dessin de Chappatte : ${s(it27?.title)}`}
                                                 style={{
                                                   flex: '0 0 66%',
                                                   scrollSnapAlign: 'start',
@@ -4111,7 +4514,7 @@ export default function VideoPrototypeView(v) {
                                                   }}
                                                 >
                                                   <img
-                                                    src={it24?.img}
+                                                    src={it27?.img}
                                                     alt=""
                                                     draggable="false"
                                                     style={{
@@ -4135,7 +4538,7 @@ export default function VideoPrototypeView(v) {
                                                     textWrap: 'pretty',
                                                   }}
                                                 >
-                                                  {t(it24?.title)}
+                                                  {t(it27?.title)}
                                                 </h3>
                                                 <span
                                                   style={{
@@ -4146,7 +4549,7 @@ export default function VideoPrototypeView(v) {
                                                   }}
                                                 >
                                                   {'© Chappatte dans Le Temps, Genève · '}
-                                                  {t(it24?.meta)}
+                                                  {t(it27?.meta)}
                                                 </span>
                                               </div>
                                             </Fragment>
@@ -4317,13 +4720,13 @@ export default function VideoPrototypeView(v) {
                                             margin: '-4px -4px 0',
                                           }}
                                         >
-                                          {(v.dh?.gal || []).map((it25, i25) => (
-                                            <Fragment key={i25}>
+                                          {(v.dh?.gal || []).map((it28, i28) => (
+                                            <Fragment key={i28}>
                                               <div
                                                 role="link"
                                                 tabIndex="0"
-                                                onClick={it25?.read}
-                                                aria-label={it25?.title}
+                                                onClick={it28?.read}
+                                                aria-label={it28?.title}
                                                 style={{
                                                   flex: '0 0 66%',
                                                   scrollSnapAlign: 'start',
@@ -4345,7 +4748,7 @@ export default function VideoPrototypeView(v) {
                                                     }}
                                                   >
                                                     <img
-                                                      src={it25?.img}
+                                                      src={it28?.img}
                                                       alt=""
                                                       draggable="false"
                                                       style={{
@@ -4376,7 +4779,7 @@ export default function VideoPrototypeView(v) {
                                                     }}
                                                   >
                                                     <DS.Glyph name="Image" size="14" />
-                                                    {t(it25?.count)}
+                                                    {t(it28?.count)}
                                                   </span>
                                                 </div>
                                                 <h3
@@ -4390,9 +4793,9 @@ export default function VideoPrototypeView(v) {
                                                     textWrap: 'pretty',
                                                   }}
                                                 >
-                                                  {t(it25?.title)}
+                                                  {t(it28?.title)}
                                                 </h3>
-                                                {it25?.hasLoc ? (
+                                                {it28?.hasLoc ? (
                                                   <>
                                                     <span
                                                       style={{
@@ -4405,7 +4808,7 @@ export default function VideoPrototypeView(v) {
                                                       }}
                                                     >
                                                       <DS.Glyph name="Pin" size="14" />
-                                                      {t(it25?.loc)}
+                                                      {t(it28?.loc)}
                                                     </span>
                                                   </>
                                                 ) : null}
@@ -4418,7 +4821,7 @@ export default function VideoPrototypeView(v) {
                                                     color: 'var(--content-secondary-enable)',
                                                   }}
                                                 >
-                                                  {t(it25?.chapo)}
+                                                  {t(it28?.chapo)}
                                                 </p>
                                               </div>
                                             </Fragment>
@@ -4574,8 +4977,8 @@ export default function VideoPrototypeView(v) {
                                           borderLeft: '6px solid var(--content-info)',
                                         }}
                                       >
-                                        {(v.dh?.part?.lead || []).map((it26, i26) => (
-                                          <Fragment key={i26}>
+                                        {(v.dh?.part?.lead || []).map((it29, i29) => (
+                                          <Fragment key={i29}>
                                             <div
                                               style={{
                                                 display: 'flex',
@@ -4586,8 +4989,8 @@ export default function VideoPrototypeView(v) {
                                               }}
                                               role="link"
                                               tabIndex="0"
-                                              onClick={it26?.read}
-                                              aria-label={it26?.title}
+                                              onClick={it29?.read}
+                                              aria-label={it29?.title}
                                             >
                                               <h3
                                                 style={{
@@ -4620,9 +5023,9 @@ export default function VideoPrototypeView(v) {
                                                 >
                                                   {'T'}
                                                 </span>
-                                                {t(it26?.title)}
+                                                {t(it29?.title)}
                                               </h3>
-                                              {it26?.hasLoc ? (
+                                              {it29?.hasLoc ? (
                                                 <>
                                                   <span
                                                     style={{
@@ -4635,7 +5038,7 @@ export default function VideoPrototypeView(v) {
                                                     }}
                                                   >
                                                     <DS.Glyph name="Pin" size="14" />
-                                                    {t(it26?.loc)}
+                                                    {t(it29?.loc)}
                                                   </span>
                                                 </>
                                               ) : null}
@@ -4652,7 +5055,7 @@ export default function VideoPrototypeView(v) {
                                                   overflow: 'hidden',
                                                 }}
                                               >
-                                                {t(it26?.chapo)}
+                                                {t(it29?.chapo)}
                                               </p>
                                               <div style={{ flex: '1' }}></div>
                                               <div
@@ -4671,12 +5074,12 @@ export default function VideoPrototypeView(v) {
                                                     color: 'var(--content-tertiary-enable)',
                                                   }}
                                                 >
-                                                  {t(it26?.meta)}
+                                                  {t(it29?.meta)}
                                                 </span>
                                                 <DS.CardActions show={v.dh?.svOnly} />
                                               </div>
                                             </div>
-                                            <div style={{ minWidth: '0', cursor: 'pointer' }} onClick={it26?.read}>
+                                            <div style={{ minWidth: '0', cursor: 'pointer' }} onClick={it29?.read}>
                                               <div
                                                 style={{
                                                   position: 'relative',
@@ -4687,7 +5090,7 @@ export default function VideoPrototypeView(v) {
                                                 }}
                                               >
                                                 <img
-                                                  src={it26?.img}
+                                                  src={it29?.img}
                                                   alt=""
                                                   draggable="false"
                                                   style={{
@@ -4703,13 +5106,13 @@ export default function VideoPrototypeView(v) {
                                           </Fragment>
                                         ))}
                                         <div>
-                                          {(v.dh?.part?.side || []).map((it27, i27) => (
-                                            <Fragment key={i27}>
+                                          {(v.dh?.part?.side || []).map((it30, i30) => (
+                                            <Fragment key={i30}>
                                               <div
                                                 role="link"
                                                 tabIndex="0"
-                                                onClick={it27?.read}
-                                                aria-label={it27?.title}
+                                                onClick={it30?.read}
+                                                aria-label={it30?.title}
                                                 style={{
                                                   display: 'flex',
                                                   flexDirection: 'column',
@@ -4754,7 +5157,7 @@ export default function VideoPrototypeView(v) {
                                                     >
                                                       {'T'}
                                                     </span>
-                                                    {t(it27?.title)}
+                                                    {t(it30?.title)}
                                                   </h3>
                                                   <div style={{ flex: 'none', width: '96px' }}>
                                                     <div
@@ -4767,7 +5170,7 @@ export default function VideoPrototypeView(v) {
                                                       }}
                                                     >
                                                       <img
-                                                        src={it27?.img}
+                                                        src={it30?.img}
                                                         alt=""
                                                         draggable="false"
                                                         style={{
@@ -4797,7 +5200,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it27?.meta)}
+                                                    {t(it30?.meta)}
                                                   </span>
                                                   <DS.CardActions show={v.dh?.svOnly} />
                                                 </div>
@@ -4837,7 +5240,7 @@ export default function VideoPrototypeView(v) {
                                 <section data-home-vids="1" style={{ width: '100%' }}>
                                   <DS.Carousel
                                     variant="videos"
-                                    title="En vidéos"
+                                    title="Vidéos de la semaine"
                                     items={v.homeVidItems}
                                     layout="desktop"
                                   />
@@ -4931,17 +5334,17 @@ export default function VideoPrototypeView(v) {
                                             margin: '-4px -4px 0',
                                           }}
                                         >
-                                          {(v.dh?.pods || []).map((it28, i28) => (
-                                            <Fragment key={i28}>
+                                          {(v.dh?.pods || []).map((it31, i31) => (
+                                            <Fragment key={i31}>
                                               <div
                                                 role="link"
                                                 tabIndex="0"
-                                                aria-label={`Écouter : ${s(it28?.title)}`}
+                                                aria-label={`Écouter : ${s(it31?.title)}`}
                                                 style={css(
-                                                  `flex: 0 0 calc(25% - 11px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 14px; min-height: 380px; background: ${s(it28?.bg)}; color: var(--content-static-light); cursor: pointer; min-width: 0;`,
+                                                  `flex: 0 0 calc(25% - 11px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 14px; min-height: 380px; background: ${s(it31?.bg)}; color: var(--content-static-light); cursor: pointer; min-width: 0;`,
                                                 )}
                                               >
-                                                {it28?.partner ? (
+                                                {it31?.partner ? (
                                                   <>
                                                     <span
                                                       style={{
@@ -4971,7 +5374,7 @@ export default function VideoPrototypeView(v) {
                                                     overflow: 'hidden',
                                                   }}
                                                 >
-                                                  {t(it28?.title)}
+                                                  {t(it31?.title)}
                                                 </span>
                                                 <span
                                                   style={{
@@ -4980,7 +5383,7 @@ export default function VideoPrototypeView(v) {
                                                     fontWeight: '600',
                                                   }}
                                                 >
-                                                  {t(it28?.series)}
+                                                  {t(it31?.series)}
                                                 </span>
                                                 <div
                                                   style={{
@@ -4991,7 +5394,7 @@ export default function VideoPrototypeView(v) {
                                                   }}
                                                 >
                                                   <img
-                                                    src={it28?.cover}
+                                                    src={it31?.cover}
                                                     alt=""
                                                     draggable="false"
                                                     style={{
@@ -5016,7 +5419,7 @@ export default function VideoPrototypeView(v) {
                                                       fontSize: 'var(--text-xs-font-size)',
                                                     }}
                                                   >
-                                                    {t(it28?.dur)}
+                                                    {t(it31?.dur)}
                                                   </span>
                                                   <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                                                     <DS.CardActions show={v.dh?.svPl} />
@@ -5156,8 +5559,8 @@ export default function VideoPrototypeView(v) {
                                           gap: '24px',
                                         }}
                                       >
-                                        {(v.dh?.events || []).map((it29, i29) => (
-                                          <Fragment key={i29}>
+                                        {(v.dh?.events || []).map((it32, i32) => (
+                                          <Fragment key={i32}>
                                             <div
                                               style={{
                                                 display: 'flex',
@@ -5177,7 +5580,7 @@ export default function VideoPrototypeView(v) {
                                                   }}
                                                 >
                                                   <img
-                                                    src={it29?.img}
+                                                    src={it32?.img}
                                                     alt=""
                                                     draggable="false"
                                                     style={{
@@ -5208,7 +5611,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-base-enable)',
                                                     }}
                                                   >
-                                                    {t(it29?.d)}
+                                                    {t(it32?.d)}
                                                   </div>
                                                   <div
                                                     style={{
@@ -5216,9 +5619,9 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-primary-enable)',
                                                     }}
                                                   >
-                                                    {t(it29?.m)}{' '}
+                                                    {t(it32?.m)}{' '}
                                                     <span style={{ color: 'var(--content-base-enable)' }}>
-                                                      {t(it29?.y)}
+                                                      {t(it32?.y)}
                                                     </span>
                                                   </div>
                                                 </div>
@@ -5233,7 +5636,7 @@ export default function VideoPrototypeView(v) {
                                                   color: 'var(--content-base-enable)',
                                                 }}
                                               >
-                                                {t(it29?.title)}
+                                                {t(it32?.title)}
                                               </h3>
                                               <span
                                                 style={{
@@ -5242,7 +5645,7 @@ export default function VideoPrototypeView(v) {
                                                   color: 'var(--content-base-enable)',
                                                 }}
                                               >
-                                                {t(it29?.sub)}
+                                                {t(it32?.sub)}
                                               </span>
                                               <span
                                                 style={{
@@ -5256,7 +5659,7 @@ export default function VideoPrototypeView(v) {
                                                 }}
                                               >
                                                 <DS.Glyph name="Pin" size="14" />
-                                                {t(it29?.place)}
+                                                {t(it32?.place)}
                                               </span>
                                               <button
                                                 type="button"
@@ -5328,8 +5731,8 @@ export default function VideoPrototypeView(v) {
                                           gap: '24px',
                                         }}
                                       >
-                                        {(v.dh?.dash || []).map((it30, i30) => (
-                                          <Fragment key={i30}>
+                                        {(v.dh?.dash || []).map((it33, i33) => (
+                                          <Fragment key={i33}>
                                             <a
                                               href="#"
                                               onClick={v.noop}
@@ -5356,8 +5759,8 @@ export default function VideoPrototypeView(v) {
                                                   fontWeight: '600',
                                                 }}
                                               >
-                                                <DS.Glyph name={it30?.ic} size="20" />
-                                                {t(it30?.title)}
+                                                <DS.Glyph name={it33?.ic} size="20" />
+                                                {t(it33?.title)}
                                               </span>
                                               <span
                                                 style={{
@@ -5368,7 +5771,7 @@ export default function VideoPrototypeView(v) {
                                                   color: 'var(--content-secondary-enable)',
                                                 }}
                                               >
-                                                {t(it30?.txt)}
+                                                {t(it33?.txt)}
                                               </span>
                                               <span
                                                 style={{
@@ -6064,6 +6467,7 @@ export default function VideoPrototypeView(v) {
                                 </div>
                                 <div
                                   className="lt-gifbox"
+                                  data-upause="1"
                                   style={{
                                     position: 'relative',
                                     flex: 'none',
@@ -6118,35 +6522,35 @@ export default function VideoPrototypeView(v) {
                                   scrollbarWidth: 'none',
                                 }}
                               >
-                                {(v.topApp || []).map((it31, i31) => (
-                                  <Fragment key={i31}>
+                                {(v.topApp || []).map((it34, i34) => (
+                                  <Fragment key={i34}>
                                     <div
                                       role="link"
                                       tabIndex="0"
-                                      onClick={it31?.read}
-                                      aria-label={it31?.title}
+                                      onClick={it34?.read}
+                                      aria-label={it34?.title}
                                       style={css(
                                         `flex: ${s(v.topFlex)}; scroll-snap-align: start; position: relative; min-height: 170px; padding: 14px 14px 8px; overflow: hidden; background: var(--background-base-enable); box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,.08)); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; cursor: pointer; min-width: 0;`,
                                       )}
                                     >
-                                      {it31?.isVid ? (
+                                      {it34?.isVid ? (
                                         <>
                                           <div style={{ position: 'absolute', inset: '0' }}>
                                             <DS.VideoCard
                                               mode="app"
                                               format="normal"
                                               fill={true}
-                                              title={it31?.title}
-                                              rubric={it31?.rub}
-                                              duration={it31?.dur}
-                                              still={it31?.img}
-                                              video={it31?.clip}
-                                              subtitles={it31?.subs}
+                                              title={it34?.title}
+                                              rubric={it34?.rub}
+                                              duration={it34?.dur}
+                                              still={it34?.img}
+                                              video={it34?.clip}
+                                              subtitles={it34?.subs}
                                             />
                                           </div>
                                         </>
                                       ) : null}
-                                      {it31?.notVid ? (
+                                      {it34?.notVid ? (
                                         <>
                                           <h3
                                             style={{
@@ -6159,14 +6563,14 @@ export default function VideoPrototypeView(v) {
                                               margin: '0',
                                             }}
                                           >
-                                            {it31?.live ? (
+                                            {it34?.live ? (
                                               <>
                                                 <span style={{ color: 'var(--content-primary-enable)' }}>
                                                   {'● En direct – '}
                                                 </span>
                                               </>
                                             ) : null}
-                                            {t(it31?.title)}
+                                            {t(it34?.title)}
                                           </h3>
                                           <div
                                             style={{
@@ -6184,7 +6588,7 @@ export default function VideoPrototypeView(v) {
                                                 color: 'var(--content-tertiary-enable)',
                                               }}
                                             >
-                                              {t(it31?.meta)}
+                                              {t(it34?.meta)}
                                             </span>
                                             <DS.CardActions show={v.svOnly} />
                                           </div>
@@ -6194,15 +6598,15 @@ export default function VideoPrototypeView(v) {
                                   </Fragment>
                                 ))}
                               </div>
-                              {(v.vb?.fort?.leads || []).map((vv32, i32) => (
-                                <Fragment key={i32}>
+                              {(v.vb?.fort?.leads || []).map((vv35, i35) => (
+                                <Fragment key={i35}>
                                   <div
                                     className="lt-lead"
-                                    data-gif={vv32?.key}
+                                    data-gif={vv35?.key}
                                     role="link"
                                     tabIndex="0"
-                                    onClick={vv32?.read}
-                                    aria-label={vv32?.vtitle}
+                                    onClick={vv35?.read}
+                                    aria-label={vv35?.vtitle}
                                     style={{
                                       display: 'flex',
                                       flexDirection: 'column',
@@ -6222,10 +6626,10 @@ export default function VideoPrototypeView(v) {
                                         background: 'var(--background-static-dark-raised)',
                                       }}
                                     >
-                                      <div className={`lt-mont ${s(vv32?.fx)}`}>
-                                        <img src={vv32?.s1} alt="" draggable="false" className="lt-m1" />
-                                        <img src={vv32?.s2} alt="" draggable="false" className="lt-m2" />
-                                        <img src={vv32?.s3} alt="" draggable="false" className="lt-m3" />
+                                      <div className={`lt-mont ${s(vv35?.fx)}`}>
+                                        <img src={vv35?.s1} alt="" draggable="false" className="lt-m1" />
+                                        <img src={vv35?.s2} alt="" draggable="false" className="lt-m2" />
+                                        <img src={vv35?.s3} alt="" draggable="false" className="lt-m3" />
                                         <span className="lt-fxl" aria-hidden="true"></span>
                                       </div>
                                     </div>
@@ -6240,7 +6644,7 @@ export default function VideoPrototypeView(v) {
                                         textWrap: 'pretty',
                                       }}
                                     >
-                                      {t(vv32?.vtitle)}
+                                      {t(vv35?.vtitle)}
                                     </h3>
                                     <div
                                       style={{
@@ -6258,7 +6662,7 @@ export default function VideoPrototypeView(v) {
                                           color: 'var(--content-tertiary-enable)',
                                         }}
                                       >
-                                        {t(vv32?.rt)}
+                                        {t(vv35?.rt)}
                                         {' min. de lecture'}
                                       </span>
                                       <DS.CardActions show={v.cardShow} />
@@ -6287,8 +6691,8 @@ export default function VideoPrototypeView(v) {
                                       columnGap: '32px',
                                     }}
                                   >
-                                    {(v.dh?.t_fort || []).map((it33, i33) => (
-                                      <Fragment key={i33}>
+                                    {(v.dh?.t_fort || []).map((it36, i36) => (
+                                      <Fragment key={i36}>
                                         <div
                                           style={{
                                             padding: '16px 0',
@@ -6296,11 +6700,11 @@ export default function VideoPrototypeView(v) {
                                           }}
                                         >
                                           <div
-                                            data-gif={it33?.key}
+                                            data-gif={it36?.key}
                                             role="link"
                                             tabIndex="0"
-                                            onClick={it33?.read}
-                                            aria-label={it33?.title}
+                                            onClick={it36?.read}
+                                            aria-label={it36?.title}
                                             style={{
                                               display: 'flex',
                                               gap: '14px',
@@ -6329,14 +6733,14 @@ export default function VideoPrototypeView(v) {
                                                   textWrap: 'pretty',
                                                 }}
                                               >
-                                                {it33?.live ? (
+                                                {it36?.live ? (
                                                   <>
                                                     <span style={{ color: 'var(--content-primary-enable)' }}>
                                                       {'● En direct – '}
                                                     </span>
                                                   </>
                                                 ) : null}
-                                                {t(it33?.title)}
+                                                {t(it36?.title)}
                                               </h3>
                                               <span
                                                 style={{
@@ -6346,7 +6750,7 @@ export default function VideoPrototypeView(v) {
                                                   color: 'var(--content-tertiary-enable)',
                                                 }}
                                               >
-                                                {t(it33?.meta)}
+                                                {t(it36?.meta)}
                                               </span>
                                             </div>
                                             <div
@@ -6360,7 +6764,7 @@ export default function VideoPrototypeView(v) {
                                               }}
                                             >
                                               <img
-                                                src={it33?.img}
+                                                src={it36?.img}
                                                 alt=""
                                                 draggable="false"
                                                 style={{
@@ -6381,14 +6785,14 @@ export default function VideoPrototypeView(v) {
                               ) : null}
                               <DS.Section variant="opinions" label="Chroniques" mobile={v.mob} />
                               <DS.Section variant="regions" mobile={v.mob} items={v.vb?.regions?.rest} />
-                              {(v.vb?.regions?.list || []).map((vv34, i34) => (
-                                <Fragment key={i34}>
+                              {(v.vb?.regions?.list || []).map((vv37, i37) => (
+                                <Fragment key={i37}>
                                   <div
-                                    data-gif={vv34?.key}
+                                    data-gif={vv37?.key}
                                     role="link"
                                     tabIndex="0"
-                                    onClick={vv34?.read}
-                                    aria-label={vv34?.vtitle}
+                                    onClick={vv37?.read}
+                                    aria-label={vv37?.vtitle}
                                     style={{
                                       display: 'flex',
                                       flexDirection: 'column',
@@ -6419,7 +6823,7 @@ export default function VideoPrototypeView(v) {
                                             textWrap: 'pretty',
                                           }}
                                         >
-                                          {t(vv34?.vtitle)}
+                                          {t(vv37?.vtitle)}
                                         </h3>
                                       </div>
                                       <div
@@ -6433,10 +6837,10 @@ export default function VideoPrototypeView(v) {
                                           background: 'var(--background-static-dark-raised)',
                                         }}
                                       >
-                                        <div className={`lt-mont ${s(vv34?.fx)}`}>
-                                          <img src={vv34?.s1} alt="" draggable="false" className="lt-m1" />
-                                          <img src={vv34?.s2} alt="" draggable="false" className="lt-m2" />
-                                          <img src={vv34?.s3} alt="" draggable="false" className="lt-m3" />
+                                        <div className={`lt-mont ${s(vv37?.fx)}`}>
+                                          <img src={vv37?.s1} alt="" draggable="false" className="lt-m1" />
+                                          <img src={vv37?.s2} alt="" draggable="false" className="lt-m2" />
+                                          <img src={vv37?.s3} alt="" draggable="false" className="lt-m3" />
                                           <span className="lt-fxl" aria-hidden="true"></span>
                                         </div>
                                       </div>
@@ -6457,7 +6861,7 @@ export default function VideoPrototypeView(v) {
                                           color: 'var(--content-tertiary-enable)',
                                         }}
                                       >
-                                        {t(vv34?.rt)}
+                                        {t(vv37?.rt)}
                                         {' min. de lecture'}
                                       </span>
                                       <DS.CardActions show={v.cardShow} />
@@ -6465,15 +6869,15 @@ export default function VideoPrototypeView(v) {
                                   </div>
                                 </Fragment>
                               ))}
-                              <DS.Section variant="suggestedRail" />
                               <section data-home-vids="1" style={{ width: '100%' }}>
                                 <DS.Carousel
                                   variant="videos"
-                                  title="Vidéos"
+                                  title="Vidéos de la semaine"
                                   items={v.homeVidItems}
                                   layout={v.vidLayout}
                                 />
                               </section>
+                              <DS.Section variant="suggestedRail" />
                               <section
                                 data-editors="1"
                                 onClick={v.editorsTap}
@@ -6490,15 +6894,15 @@ export default function VideoPrototypeView(v) {
                                     mobile={v.mob}
                                     items={v.vb?.dossier?.rest}
                                   />
-                                  {(v.vb?.dossier?.leads || []).map((vv35, i35) => (
-                                    <Fragment key={i35}>
+                                  {(v.vb?.dossier?.leads || []).map((vv38, i38) => (
+                                    <Fragment key={i38}>
                                       <div
                                         className="lt-lead"
-                                        data-gif={vv35?.key}
+                                        data-gif={vv38?.key}
                                         role="link"
                                         tabIndex="0"
-                                        onClick={vv35?.read}
-                                        aria-label={vv35?.vtitle}
+                                        onClick={vv38?.read}
+                                        aria-label={vv38?.vtitle}
                                         style={{
                                           display: 'flex',
                                           flexDirection: 'column',
@@ -6518,10 +6922,10 @@ export default function VideoPrototypeView(v) {
                                             background: 'var(--background-static-dark-raised)',
                                           }}
                                         >
-                                          <div className={`lt-mont ${s(vv35?.fx)}`}>
-                                            <img src={vv35?.s1} alt="" draggable="false" className="lt-m1" />
-                                            <img src={vv35?.s2} alt="" draggable="false" className="lt-m2" />
-                                            <img src={vv35?.s3} alt="" draggable="false" className="lt-m3" />
+                                          <div className={`lt-mont ${s(vv38?.fx)}`}>
+                                            <img src={vv38?.s1} alt="" draggable="false" className="lt-m1" />
+                                            <img src={vv38?.s2} alt="" draggable="false" className="lt-m2" />
+                                            <img src={vv38?.s3} alt="" draggable="false" className="lt-m3" />
                                             <span className="lt-fxl" aria-hidden="true"></span>
                                           </div>
                                         </div>
@@ -6536,7 +6940,7 @@ export default function VideoPrototypeView(v) {
                                             textWrap: 'pretty',
                                           }}
                                         >
-                                          {t(vv35?.vtitle)}
+                                          {t(vv38?.vtitle)}
                                         </h3>
                                         <div
                                           style={{
@@ -6554,7 +6958,7 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-tertiary-enable)',
                                             }}
                                           >
-                                            {t(vv35?.rt)}
+                                            {t(vv38?.rt)}
                                             {' min. de lecture'}
                                           </span>
                                           <DS.CardActions show={v.cardShow} />
@@ -6566,8 +6970,8 @@ export default function VideoPrototypeView(v) {
                               ) : null}
                               {v.tabHome ? (
                                 <>
-                                  {(v.dh?.t_dossier || []).map((sx36, i36) => (
-                                    <Fragment key={i36}>
+                                  {(v.dh?.t_dossier || []).map((sx39, i39) => (
+                                    <Fragment key={i39}>
                                       <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                         <DS.Title label="Guerre en Ukraine" linkLabel="Voir plus" showLink={v.yes} />
                                         <div
@@ -6579,14 +6983,14 @@ export default function VideoPrototypeView(v) {
                                           }}
                                         >
                                           <div>
-                                            {(sx36?.big || []).map((it37, i37) => (
-                                              <Fragment key={i37}>
+                                            {(sx39?.big || []).map((it40, i40) => (
+                                              <Fragment key={i40}>
                                                 <div
-                                                  data-gif={it37?.key}
+                                                  data-gif={it40?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it37?.read}
-                                                  aria-label={it37?.title}
+                                                  onClick={it40?.read}
+                                                  aria-label={it40?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -6596,29 +7000,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it37?.isVid ? (
+                                                  {it40?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it37?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it40?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it37?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it40?.fx)}`}>
                                                           <img
-                                                            src={it37?.s1}
+                                                            src={it40?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it37?.s2}
+                                                            src={it40?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it37?.s3}
+                                                            src={it40?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -6628,15 +7032,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it37?.isImg ? (
+                                                  {it40?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it37?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it40?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it37?.img}
+                                                          src={it40?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -6652,19 +7056,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it37?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it40?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it37?.live ? (
+                                                    {it40?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it37?.title)}
+                                                    {t(it40?.title)}
                                                   </h3>
-                                                  {it37?.hasChapo ? (
+                                                  {it40?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -6675,7 +7079,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it37?.chapo)}
+                                                        {t(it40?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -6687,7 +7091,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it37?.meta)}
+                                                    {t(it40?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
@@ -6702,14 +7106,14 @@ export default function VideoPrototypeView(v) {
                                               borderLeft: '1px solid var(--border-secondary-enable)',
                                             }}
                                           >
-                                            {(sx36?.side || []).map((it38, i38) => (
-                                              <Fragment key={i38}>
+                                            {(sx39?.side || []).map((it41, i41) => (
+                                              <Fragment key={i41}>
                                                 <div
-                                                  data-gif={it38?.key}
+                                                  data-gif={it41?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it38?.read}
-                                                  aria-label={it38?.title}
+                                                  onClick={it41?.read}
+                                                  aria-label={it41?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -6719,29 +7123,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it38?.isVid ? (
+                                                  {it41?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it38?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it41?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it38?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it41?.fx)}`}>
                                                           <img
-                                                            src={it38?.s1}
+                                                            src={it41?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it38?.s2}
+                                                            src={it41?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it38?.s3}
+                                                            src={it41?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -6751,15 +7155,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it38?.isImg ? (
+                                                  {it41?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it38?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it41?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it38?.img}
+                                                          src={it41?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -6775,19 +7179,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it38?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it41?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it38?.live ? (
+                                                    {it41?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it38?.title)}
+                                                    {t(it41?.title)}
                                                   </h3>
-                                                  {it38?.hasChapo ? (
+                                                  {it41?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -6798,7 +7202,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it38?.chapo)}
+                                                        {t(it41?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -6810,14 +7214,14 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it38?.meta)}
+                                                    {t(it41?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
                                             ))}
                                           </div>
                                         </div>
-                                        {sx36?.hasMore ? (
+                                        {sx39?.hasMore ? (
                                           <>
                                             <div
                                               style={{
@@ -6828,14 +7232,14 @@ export default function VideoPrototypeView(v) {
                                                 borderTop: '1px solid var(--border-secondary-enable)',
                                               }}
                                             >
-                                              {(sx36?.more || []).map((it39, i39) => (
-                                                <Fragment key={i39}>
+                                              {(sx39?.more || []).map((it42, i42) => (
+                                                <Fragment key={i42}>
                                                   <div
-                                                    data-gif={it39?.key}
+                                                    data-gif={it42?.key}
                                                     role="link"
                                                     tabIndex="0"
-                                                    onClick={it39?.read}
-                                                    aria-label={it39?.title}
+                                                    onClick={it42?.read}
+                                                    aria-label={it42?.title}
                                                     className=""
                                                     style={{
                                                       display: 'flex',
@@ -6845,29 +7249,29 @@ export default function VideoPrototypeView(v) {
                                                       minWidth: '0',
                                                     }}
                                                   >
-                                                    {it39?.isVid ? (
+                                                    {it42?.isVid ? (
                                                       <>
                                                         <div
                                                           className="lt-gifbox"
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it39?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it42?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                           )}
                                                         >
-                                                          <div className={`lt-mont ${s(it39?.fx)}`}>
+                                                          <div className={`lt-mont ${s(it42?.fx)}`}>
                                                             <img
-                                                              src={it39?.s1}
+                                                              src={it42?.s1}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m1"
                                                             />
                                                             <img
-                                                              src={it39?.s2}
+                                                              src={it42?.s2}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m2"
                                                             />
                                                             <img
-                                                              src={it39?.s3}
+                                                              src={it42?.s3}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m3"
@@ -6877,15 +7281,15 @@ export default function VideoPrototypeView(v) {
                                                         </div>
                                                       </>
                                                     ) : null}
-                                                    {it39?.isImg ? (
+                                                    {it42?.isImg ? (
                                                       <>
                                                         <div
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it39?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it42?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                           )}
                                                         >
                                                           <img
-                                                            src={it39?.img}
+                                                            src={it42?.img}
                                                             alt=""
                                                             draggable="false"
                                                             style={{
@@ -6901,19 +7305,19 @@ export default function VideoPrototypeView(v) {
                                                     ) : null}
                                                     <h3
                                                       style={css(
-                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it39?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it42?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                       )}
                                                     >
-                                                      {it39?.live ? (
+                                                      {it42?.live ? (
                                                         <>
                                                           <span style={{ color: 'var(--content-primary-enable)' }}>
                                                             {'● En direct – '}
                                                           </span>
                                                         </>
                                                       ) : null}
-                                                      {t(it39?.title)}
+                                                      {t(it42?.title)}
                                                     </h3>
-                                                    {it39?.hasChapo ? (
+                                                    {it42?.hasChapo ? (
                                                       <>
                                                         <p
                                                           style={{
@@ -6924,7 +7328,7 @@ export default function VideoPrototypeView(v) {
                                                             color: 'var(--content-secondary-enable)',
                                                           }}
                                                         >
-                                                          {t(it39?.chapo)}
+                                                          {t(it42?.chapo)}
                                                         </p>
                                                       </>
                                                     ) : null}
@@ -6936,7 +7340,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(it39?.meta)}
+                                                      {t(it42?.meta)}
                                                     </span>
                                                   </div>
                                                 </Fragment>
@@ -6954,15 +7358,15 @@ export default function VideoPrototypeView(v) {
                                 <>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                     <DS.Title label="Monde" linkLabel="Voir plus" showLink={v.yes} />
-                                    {(v.vb?.monde?.leads || []).map((vv40, i40) => (
-                                      <Fragment key={i40}>
+                                    {(v.vb?.monde?.leads || []).map((vv43, i43) => (
+                                      <Fragment key={i43}>
                                         <div
                                           className="lt-lead"
-                                          data-gif={vv40?.key}
+                                          data-gif={vv43?.key}
                                           role="link"
                                           tabIndex="0"
-                                          onClick={vv40?.read}
-                                          aria-label={vv40?.vtitle}
+                                          onClick={vv43?.read}
+                                          aria-label={vv43?.vtitle}
                                           style={{
                                             display: 'flex',
                                             flexDirection: 'column',
@@ -6982,10 +7386,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv40?.fx)}`}>
-                                              <img src={vv40?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv40?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv40?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv43?.fx)}`}>
+                                              <img src={vv43?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv43?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv43?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -7000,7 +7404,7 @@ export default function VideoPrototypeView(v) {
                                               textWrap: 'pretty',
                                             }}
                                           >
-                                            {t(vv40?.vtitle)}
+                                            {t(vv43?.vtitle)}
                                           </h3>
                                           <div
                                             style={{
@@ -7018,7 +7422,7 @@ export default function VideoPrototypeView(v) {
                                                 color: 'var(--content-tertiary-enable)',
                                               }}
                                             >
-                                              {t(vv40?.rt)}
+                                              {t(vv43?.rt)}
                                               {' min. de lecture'}
                                             </span>
                                             <DS.CardActions show={v.cardShow} />
@@ -7030,14 +7434,14 @@ export default function VideoPrototypeView(v) {
                                       <DS.Section variant="monde" mobile={v.mob} items={v.vb?.monde?.rest} />
                                     </div>
                                   </div>
-                                  {(v.vb?.monde?.list || []).map((vv41, i41) => (
-                                    <Fragment key={i41}>
+                                  {(v.vb?.monde?.list || []).map((vv44, i44) => (
+                                    <Fragment key={i44}>
                                       <div
-                                        data-gif={vv41?.key}
+                                        data-gif={vv44?.key}
                                         role="link"
                                         tabIndex="0"
-                                        onClick={vv41?.read}
-                                        aria-label={vv41?.vtitle}
+                                        onClick={vv44?.read}
+                                        aria-label={vv44?.vtitle}
                                         style={{
                                           display: 'flex',
                                           flexDirection: 'column',
@@ -7068,7 +7472,7 @@ export default function VideoPrototypeView(v) {
                                                 textWrap: 'pretty',
                                               }}
                                             >
-                                              {t(vv41?.vtitle)}
+                                              {t(vv44?.vtitle)}
                                             </h3>
                                           </div>
                                           <div
@@ -7082,10 +7486,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv41?.fx)}`}>
-                                              <img src={vv41?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv41?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv41?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv44?.fx)}`}>
+                                              <img src={vv44?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv44?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv44?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -7106,7 +7510,7 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-tertiary-enable)',
                                             }}
                                           >
-                                            {t(vv41?.rt)}
+                                            {t(vv44?.rt)}
                                             {' min. de lecture'}
                                           </span>
                                           <DS.CardActions show={v.cardShow} />
@@ -7118,8 +7522,8 @@ export default function VideoPrototypeView(v) {
                               ) : null}
                               {v.tabHome ? (
                                 <>
-                                  {(v.dh?.t_monde || []).map((sx42, i42) => (
-                                    <Fragment key={i42}>
+                                  {(v.dh?.t_monde || []).map((sx45, i45) => (
+                                    <Fragment key={i45}>
                                       <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                         <DS.Title label="Monde" linkLabel="Voir plus" showLink={v.yes} />
                                         <div
@@ -7131,14 +7535,14 @@ export default function VideoPrototypeView(v) {
                                           }}
                                         >
                                           <div>
-                                            {(sx42?.big || []).map((it43, i43) => (
-                                              <Fragment key={i43}>
+                                            {(sx45?.big || []).map((it46, i46) => (
+                                              <Fragment key={i46}>
                                                 <div
-                                                  data-gif={it43?.key}
+                                                  data-gif={it46?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it43?.read}
-                                                  aria-label={it43?.title}
+                                                  onClick={it46?.read}
+                                                  aria-label={it46?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -7148,29 +7552,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it43?.isVid ? (
+                                                  {it46?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it43?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it46?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it43?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it46?.fx)}`}>
                                                           <img
-                                                            src={it43?.s1}
+                                                            src={it46?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it43?.s2}
+                                                            src={it46?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it43?.s3}
+                                                            src={it46?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -7180,15 +7584,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it43?.isImg ? (
+                                                  {it46?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it43?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it46?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it43?.img}
+                                                          src={it46?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -7204,19 +7608,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it43?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it46?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it43?.live ? (
+                                                    {it46?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it43?.title)}
+                                                    {t(it46?.title)}
                                                   </h3>
-                                                  {it43?.hasChapo ? (
+                                                  {it46?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -7227,7 +7631,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it43?.chapo)}
+                                                        {t(it46?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -7239,7 +7643,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it43?.meta)}
+                                                    {t(it46?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
@@ -7254,14 +7658,14 @@ export default function VideoPrototypeView(v) {
                                               borderLeft: '1px solid var(--border-secondary-enable)',
                                             }}
                                           >
-                                            {(sx42?.side || []).map((it44, i44) => (
-                                              <Fragment key={i44}>
+                                            {(sx45?.side || []).map((it47, i47) => (
+                                              <Fragment key={i47}>
                                                 <div
-                                                  data-gif={it44?.key}
+                                                  data-gif={it47?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it44?.read}
-                                                  aria-label={it44?.title}
+                                                  onClick={it47?.read}
+                                                  aria-label={it47?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -7271,29 +7675,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it44?.isVid ? (
+                                                  {it47?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it44?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it47?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it44?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it47?.fx)}`}>
                                                           <img
-                                                            src={it44?.s1}
+                                                            src={it47?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it44?.s2}
+                                                            src={it47?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it44?.s3}
+                                                            src={it47?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -7303,15 +7707,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it44?.isImg ? (
+                                                  {it47?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it44?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it47?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it44?.img}
+                                                          src={it47?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -7327,19 +7731,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it44?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it47?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it44?.live ? (
+                                                    {it47?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it44?.title)}
+                                                    {t(it47?.title)}
                                                   </h3>
-                                                  {it44?.hasChapo ? (
+                                                  {it47?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -7350,7 +7754,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it44?.chapo)}
+                                                        {t(it47?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -7362,14 +7766,14 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it44?.meta)}
+                                                    {t(it47?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
                                             ))}
                                           </div>
                                         </div>
-                                        {sx42?.hasMore ? (
+                                        {sx45?.hasMore ? (
                                           <>
                                             <div
                                               style={{
@@ -7380,14 +7784,14 @@ export default function VideoPrototypeView(v) {
                                                 borderTop: '1px solid var(--border-secondary-enable)',
                                               }}
                                             >
-                                              {(sx42?.more || []).map((it45, i45) => (
-                                                <Fragment key={i45}>
+                                              {(sx45?.more || []).map((it48, i48) => (
+                                                <Fragment key={i48}>
                                                   <div
-                                                    data-gif={it45?.key}
+                                                    data-gif={it48?.key}
                                                     role="link"
                                                     tabIndex="0"
-                                                    onClick={it45?.read}
-                                                    aria-label={it45?.title}
+                                                    onClick={it48?.read}
+                                                    aria-label={it48?.title}
                                                     className=""
                                                     style={{
                                                       display: 'flex',
@@ -7397,29 +7801,29 @@ export default function VideoPrototypeView(v) {
                                                       minWidth: '0',
                                                     }}
                                                   >
-                                                    {it45?.isVid ? (
+                                                    {it48?.isVid ? (
                                                       <>
                                                         <div
                                                           className="lt-gifbox"
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it45?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it48?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                           )}
                                                         >
-                                                          <div className={`lt-mont ${s(it45?.fx)}`}>
+                                                          <div className={`lt-mont ${s(it48?.fx)}`}>
                                                             <img
-                                                              src={it45?.s1}
+                                                              src={it48?.s1}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m1"
                                                             />
                                                             <img
-                                                              src={it45?.s2}
+                                                              src={it48?.s2}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m2"
                                                             />
                                                             <img
-                                                              src={it45?.s3}
+                                                              src={it48?.s3}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m3"
@@ -7429,15 +7833,15 @@ export default function VideoPrototypeView(v) {
                                                         </div>
                                                       </>
                                                     ) : null}
-                                                    {it45?.isImg ? (
+                                                    {it48?.isImg ? (
                                                       <>
                                                         <div
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it45?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it48?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                           )}
                                                         >
                                                           <img
-                                                            src={it45?.img}
+                                                            src={it48?.img}
                                                             alt=""
                                                             draggable="false"
                                                             style={{
@@ -7453,19 +7857,19 @@ export default function VideoPrototypeView(v) {
                                                     ) : null}
                                                     <h3
                                                       style={css(
-                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it45?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it48?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                       )}
                                                     >
-                                                      {it45?.live ? (
+                                                      {it48?.live ? (
                                                         <>
                                                           <span style={{ color: 'var(--content-primary-enable)' }}>
                                                             {'● En direct – '}
                                                           </span>
                                                         </>
                                                       ) : null}
-                                                      {t(it45?.title)}
+                                                      {t(it48?.title)}
                                                     </h3>
-                                                    {it45?.hasChapo ? (
+                                                    {it48?.hasChapo ? (
                                                       <>
                                                         <p
                                                           style={{
@@ -7476,7 +7880,7 @@ export default function VideoPrototypeView(v) {
                                                             color: 'var(--content-secondary-enable)',
                                                           }}
                                                         >
-                                                          {t(it45?.chapo)}
+                                                          {t(it48?.chapo)}
                                                         </p>
                                                       </>
                                                     ) : null}
@@ -7488,7 +7892,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(it45?.meta)}
+                                                      {t(it48?.meta)}
                                                     </span>
                                                   </div>
                                                 </Fragment>
@@ -7505,15 +7909,15 @@ export default function VideoPrototypeView(v) {
                                 <>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                     <DS.Title label="Suisse" linkLabel="Voir plus" showLink={v.yes} />
-                                    {(v.vb?.suisse?.leads || []).map((vv46, i46) => (
-                                      <Fragment key={i46}>
+                                    {(v.vb?.suisse?.leads || []).map((vv49, i49) => (
+                                      <Fragment key={i49}>
                                         <div
                                           className="lt-lead"
-                                          data-gif={vv46?.key}
+                                          data-gif={vv49?.key}
                                           role="link"
                                           tabIndex="0"
-                                          onClick={vv46?.read}
-                                          aria-label={vv46?.vtitle}
+                                          onClick={vv49?.read}
+                                          aria-label={vv49?.vtitle}
                                           style={{
                                             display: 'flex',
                                             flexDirection: 'column',
@@ -7533,10 +7937,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv46?.fx)}`}>
-                                              <img src={vv46?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv46?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv46?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv49?.fx)}`}>
+                                              <img src={vv49?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv49?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv49?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -7551,7 +7955,7 @@ export default function VideoPrototypeView(v) {
                                               textWrap: 'pretty',
                                             }}
                                           >
-                                            {t(vv46?.vtitle)}
+                                            {t(vv49?.vtitle)}
                                           </h3>
                                           <div
                                             style={{
@@ -7569,7 +7973,7 @@ export default function VideoPrototypeView(v) {
                                                 color: 'var(--content-tertiary-enable)',
                                               }}
                                             >
-                                              {t(vv46?.rt)}
+                                              {t(vv49?.rt)}
                                               {' min. de lecture'}
                                             </span>
                                             <DS.CardActions show={v.cardShow} />
@@ -7581,14 +7985,14 @@ export default function VideoPrototypeView(v) {
                                       <DS.Section variant="suisse" mobile={v.mob} items={v.vb?.suisse?.rest} />
                                     </div>
                                   </div>
-                                  {(v.vb?.suisse?.list || []).map((vv47, i47) => (
-                                    <Fragment key={i47}>
+                                  {(v.vb?.suisse?.list || []).map((vv50, i50) => (
+                                    <Fragment key={i50}>
                                       <div
-                                        data-gif={vv47?.key}
+                                        data-gif={vv50?.key}
                                         role="link"
                                         tabIndex="0"
-                                        onClick={vv47?.read}
-                                        aria-label={vv47?.vtitle}
+                                        onClick={vv50?.read}
+                                        aria-label={vv50?.vtitle}
                                         style={{
                                           display: 'flex',
                                           flexDirection: 'column',
@@ -7619,7 +8023,7 @@ export default function VideoPrototypeView(v) {
                                                 textWrap: 'pretty',
                                               }}
                                             >
-                                              {t(vv47?.vtitle)}
+                                              {t(vv50?.vtitle)}
                                             </h3>
                                           </div>
                                           <div
@@ -7633,10 +8037,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv47?.fx)}`}>
-                                              <img src={vv47?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv47?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv47?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv50?.fx)}`}>
+                                              <img src={vv50?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv50?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv50?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -7657,7 +8061,7 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-tertiary-enable)',
                                             }}
                                           >
-                                            {t(vv47?.rt)}
+                                            {t(vv50?.rt)}
                                             {' min. de lecture'}
                                           </span>
                                           <DS.CardActions show={v.cardShow} />
@@ -7669,8 +8073,8 @@ export default function VideoPrototypeView(v) {
                               ) : null}
                               {v.tabHome ? (
                                 <>
-                                  {(v.dh?.t_suisse || []).map((sx48, i48) => (
-                                    <Fragment key={i48}>
+                                  {(v.dh?.t_suisse || []).map((sx51, i51) => (
+                                    <Fragment key={i51}>
                                       <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                         <DS.Title label="Suisse" linkLabel="Voir plus" showLink={v.yes} />
                                         <div
@@ -7682,14 +8086,14 @@ export default function VideoPrototypeView(v) {
                                           }}
                                         >
                                           <div>
-                                            {(sx48?.big || []).map((it49, i49) => (
-                                              <Fragment key={i49}>
+                                            {(sx51?.big || []).map((it52, i52) => (
+                                              <Fragment key={i52}>
                                                 <div
-                                                  data-gif={it49?.key}
+                                                  data-gif={it52?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it49?.read}
-                                                  aria-label={it49?.title}
+                                                  onClick={it52?.read}
+                                                  aria-label={it52?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -7699,29 +8103,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it49?.isVid ? (
+                                                  {it52?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it49?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it52?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it49?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it52?.fx)}`}>
                                                           <img
-                                                            src={it49?.s1}
+                                                            src={it52?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it49?.s2}
+                                                            src={it52?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it49?.s3}
+                                                            src={it52?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -7731,15 +8135,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it49?.isImg ? (
+                                                  {it52?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it49?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it52?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it49?.img}
+                                                          src={it52?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -7755,19 +8159,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it49?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it52?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it49?.live ? (
+                                                    {it52?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it49?.title)}
+                                                    {t(it52?.title)}
                                                   </h3>
-                                                  {it49?.hasChapo ? (
+                                                  {it52?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -7778,7 +8182,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it49?.chapo)}
+                                                        {t(it52?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -7790,7 +8194,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it49?.meta)}
+                                                    {t(it52?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
@@ -7805,14 +8209,14 @@ export default function VideoPrototypeView(v) {
                                               borderLeft: '1px solid var(--border-secondary-enable)',
                                             }}
                                           >
-                                            {(sx48?.side || []).map((it50, i50) => (
-                                              <Fragment key={i50}>
+                                            {(sx51?.side || []).map((it53, i53) => (
+                                              <Fragment key={i53}>
                                                 <div
-                                                  data-gif={it50?.key}
+                                                  data-gif={it53?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it50?.read}
-                                                  aria-label={it50?.title}
+                                                  onClick={it53?.read}
+                                                  aria-label={it53?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -7822,29 +8226,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it50?.isVid ? (
+                                                  {it53?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it50?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it53?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it50?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it53?.fx)}`}>
                                                           <img
-                                                            src={it50?.s1}
+                                                            src={it53?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it50?.s2}
+                                                            src={it53?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it50?.s3}
+                                                            src={it53?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -7854,15 +8258,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it50?.isImg ? (
+                                                  {it53?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it50?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it53?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it50?.img}
+                                                          src={it53?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -7878,19 +8282,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it50?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it53?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it50?.live ? (
+                                                    {it53?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it50?.title)}
+                                                    {t(it53?.title)}
                                                   </h3>
-                                                  {it50?.hasChapo ? (
+                                                  {it53?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -7901,7 +8305,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it50?.chapo)}
+                                                        {t(it53?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -7913,14 +8317,14 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it50?.meta)}
+                                                    {t(it53?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
                                             ))}
                                           </div>
                                         </div>
-                                        {sx48?.hasMore ? (
+                                        {sx51?.hasMore ? (
                                           <>
                                             <div
                                               style={{
@@ -7931,14 +8335,14 @@ export default function VideoPrototypeView(v) {
                                                 borderTop: '1px solid var(--border-secondary-enable)',
                                               }}
                                             >
-                                              {(sx48?.more || []).map((it51, i51) => (
-                                                <Fragment key={i51}>
+                                              {(sx51?.more || []).map((it54, i54) => (
+                                                <Fragment key={i54}>
                                                   <div
-                                                    data-gif={it51?.key}
+                                                    data-gif={it54?.key}
                                                     role="link"
                                                     tabIndex="0"
-                                                    onClick={it51?.read}
-                                                    aria-label={it51?.title}
+                                                    onClick={it54?.read}
+                                                    aria-label={it54?.title}
                                                     className=""
                                                     style={{
                                                       display: 'flex',
@@ -7948,29 +8352,29 @@ export default function VideoPrototypeView(v) {
                                                       minWidth: '0',
                                                     }}
                                                   >
-                                                    {it51?.isVid ? (
+                                                    {it54?.isVid ? (
                                                       <>
                                                         <div
                                                           className="lt-gifbox"
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it51?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it54?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                           )}
                                                         >
-                                                          <div className={`lt-mont ${s(it51?.fx)}`}>
+                                                          <div className={`lt-mont ${s(it54?.fx)}`}>
                                                             <img
-                                                              src={it51?.s1}
+                                                              src={it54?.s1}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m1"
                                                             />
                                                             <img
-                                                              src={it51?.s2}
+                                                              src={it54?.s2}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m2"
                                                             />
                                                             <img
-                                                              src={it51?.s3}
+                                                              src={it54?.s3}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m3"
@@ -7980,15 +8384,15 @@ export default function VideoPrototypeView(v) {
                                                         </div>
                                                       </>
                                                     ) : null}
-                                                    {it51?.isImg ? (
+                                                    {it54?.isImg ? (
                                                       <>
                                                         <div
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it51?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it54?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                           )}
                                                         >
                                                           <img
-                                                            src={it51?.img}
+                                                            src={it54?.img}
                                                             alt=""
                                                             draggable="false"
                                                             style={{
@@ -8004,19 +8408,19 @@ export default function VideoPrototypeView(v) {
                                                     ) : null}
                                                     <h3
                                                       style={css(
-                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it51?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it54?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                       )}
                                                     >
-                                                      {it51?.live ? (
+                                                      {it54?.live ? (
                                                         <>
                                                           <span style={{ color: 'var(--content-primary-enable)' }}>
                                                             {'● En direct – '}
                                                           </span>
                                                         </>
                                                       ) : null}
-                                                      {t(it51?.title)}
+                                                      {t(it54?.title)}
                                                     </h3>
-                                                    {it51?.hasChapo ? (
+                                                    {it54?.hasChapo ? (
                                                       <>
                                                         <p
                                                           style={{
@@ -8027,7 +8431,7 @@ export default function VideoPrototypeView(v) {
                                                             color: 'var(--content-secondary-enable)',
                                                           }}
                                                         >
-                                                          {t(it51?.chapo)}
+                                                          {t(it54?.chapo)}
                                                         </p>
                                                       </>
                                                     ) : null}
@@ -8039,7 +8443,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(it51?.meta)}
+                                                      {t(it54?.meta)}
                                                     </span>
                                                   </div>
                                                 </Fragment>
@@ -8056,15 +8460,15 @@ export default function VideoPrototypeView(v) {
                                 <>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                     <DS.Title label="Économie" linkLabel="Voir plus" showLink={v.yes} />
-                                    {(v.vb?.economie?.leads || []).map((vv52, i52) => (
-                                      <Fragment key={i52}>
+                                    {(v.vb?.economie?.leads || []).map((vv55, i55) => (
+                                      <Fragment key={i55}>
                                         <div
                                           className="lt-lead"
-                                          data-gif={vv52?.key}
+                                          data-gif={vv55?.key}
                                           role="link"
                                           tabIndex="0"
-                                          onClick={vv52?.read}
-                                          aria-label={vv52?.vtitle}
+                                          onClick={vv55?.read}
+                                          aria-label={vv55?.vtitle}
                                           style={{
                                             display: 'flex',
                                             flexDirection: 'column',
@@ -8084,10 +8488,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv52?.fx)}`}>
-                                              <img src={vv52?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv52?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv52?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv55?.fx)}`}>
+                                              <img src={vv55?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv55?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv55?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -8102,7 +8506,7 @@ export default function VideoPrototypeView(v) {
                                               textWrap: 'pretty',
                                             }}
                                           >
-                                            {t(vv52?.vtitle)}
+                                            {t(vv55?.vtitle)}
                                           </h3>
                                           <div
                                             style={{
@@ -8120,7 +8524,7 @@ export default function VideoPrototypeView(v) {
                                                 color: 'var(--content-tertiary-enable)',
                                               }}
                                             >
-                                              {t(vv52?.rt)}
+                                              {t(vv55?.rt)}
                                               {' min. de lecture'}
                                             </span>
                                             <DS.CardActions show={v.cardShow} />
@@ -8132,14 +8536,14 @@ export default function VideoPrototypeView(v) {
                                       <DS.Section variant="economie" mobile={v.mob} items={v.vb?.economie?.rest} />
                                     </div>
                                   </div>
-                                  {(v.vb?.economie?.list || []).map((vv53, i53) => (
-                                    <Fragment key={i53}>
+                                  {(v.vb?.economie?.list || []).map((vv56, i56) => (
+                                    <Fragment key={i56}>
                                       <div
-                                        data-gif={vv53?.key}
+                                        data-gif={vv56?.key}
                                         role="link"
                                         tabIndex="0"
-                                        onClick={vv53?.read}
-                                        aria-label={vv53?.vtitle}
+                                        onClick={vv56?.read}
+                                        aria-label={vv56?.vtitle}
                                         style={{
                                           display: 'flex',
                                           flexDirection: 'column',
@@ -8170,7 +8574,7 @@ export default function VideoPrototypeView(v) {
                                                 textWrap: 'pretty',
                                               }}
                                             >
-                                              {t(vv53?.vtitle)}
+                                              {t(vv56?.vtitle)}
                                             </h3>
                                           </div>
                                           <div
@@ -8184,10 +8588,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv53?.fx)}`}>
-                                              <img src={vv53?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv53?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv53?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv56?.fx)}`}>
+                                              <img src={vv56?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv56?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv56?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -8208,7 +8612,7 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-tertiary-enable)',
                                             }}
                                           >
-                                            {t(vv53?.rt)}
+                                            {t(vv56?.rt)}
                                             {' min. de lecture'}
                                           </span>
                                           <DS.CardActions show={v.cardShow} />
@@ -8220,8 +8624,8 @@ export default function VideoPrototypeView(v) {
                               ) : null}
                               {v.tabHome ? (
                                 <>
-                                  {(v.dh?.t_economie || []).map((sx54, i54) => (
-                                    <Fragment key={i54}>
+                                  {(v.dh?.t_economie || []).map((sx57, i57) => (
+                                    <Fragment key={i57}>
                                       <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                         <DS.Title label="Économie" linkLabel="Voir plus" showLink={v.yes} />
                                         <div
@@ -8233,14 +8637,14 @@ export default function VideoPrototypeView(v) {
                                           }}
                                         >
                                           <div>
-                                            {(sx54?.big || []).map((it55, i55) => (
-                                              <Fragment key={i55}>
+                                            {(sx57?.big || []).map((it58, i58) => (
+                                              <Fragment key={i58}>
                                                 <div
-                                                  data-gif={it55?.key}
+                                                  data-gif={it58?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it55?.read}
-                                                  aria-label={it55?.title}
+                                                  onClick={it58?.read}
+                                                  aria-label={it58?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -8250,29 +8654,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it55?.isVid ? (
+                                                  {it58?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it55?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it58?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it55?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it58?.fx)}`}>
                                                           <img
-                                                            src={it55?.s1}
+                                                            src={it58?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it55?.s2}
+                                                            src={it58?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it55?.s3}
+                                                            src={it58?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -8282,15 +8686,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it55?.isImg ? (
+                                                  {it58?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it55?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it58?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it55?.img}
+                                                          src={it58?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -8306,19 +8710,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it55?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it58?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it55?.live ? (
+                                                    {it58?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it55?.title)}
+                                                    {t(it58?.title)}
                                                   </h3>
-                                                  {it55?.hasChapo ? (
+                                                  {it58?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -8329,7 +8733,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it55?.chapo)}
+                                                        {t(it58?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -8341,7 +8745,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it55?.meta)}
+                                                    {t(it58?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
@@ -8356,14 +8760,14 @@ export default function VideoPrototypeView(v) {
                                               borderLeft: '1px solid var(--border-secondary-enable)',
                                             }}
                                           >
-                                            {(sx54?.side || []).map((it56, i56) => (
-                                              <Fragment key={i56}>
+                                            {(sx57?.side || []).map((it59, i59) => (
+                                              <Fragment key={i59}>
                                                 <div
-                                                  data-gif={it56?.key}
+                                                  data-gif={it59?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it56?.read}
-                                                  aria-label={it56?.title}
+                                                  onClick={it59?.read}
+                                                  aria-label={it59?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -8373,29 +8777,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it56?.isVid ? (
+                                                  {it59?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it56?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it59?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it56?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it59?.fx)}`}>
                                                           <img
-                                                            src={it56?.s1}
+                                                            src={it59?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it56?.s2}
+                                                            src={it59?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it56?.s3}
+                                                            src={it59?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -8405,15 +8809,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it56?.isImg ? (
+                                                  {it59?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it56?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it59?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it56?.img}
+                                                          src={it59?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -8429,19 +8833,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it56?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it59?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it56?.live ? (
+                                                    {it59?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it56?.title)}
+                                                    {t(it59?.title)}
                                                   </h3>
-                                                  {it56?.hasChapo ? (
+                                                  {it59?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -8452,7 +8856,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it56?.chapo)}
+                                                        {t(it59?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -8464,14 +8868,14 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it56?.meta)}
+                                                    {t(it59?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
                                             ))}
                                           </div>
                                         </div>
-                                        {sx54?.hasMore ? (
+                                        {sx57?.hasMore ? (
                                           <>
                                             <div
                                               style={{
@@ -8482,14 +8886,14 @@ export default function VideoPrototypeView(v) {
                                                 borderTop: '1px solid var(--border-secondary-enable)',
                                               }}
                                             >
-                                              {(sx54?.more || []).map((it57, i57) => (
-                                                <Fragment key={i57}>
+                                              {(sx57?.more || []).map((it60, i60) => (
+                                                <Fragment key={i60}>
                                                   <div
-                                                    data-gif={it57?.key}
+                                                    data-gif={it60?.key}
                                                     role="link"
                                                     tabIndex="0"
-                                                    onClick={it57?.read}
-                                                    aria-label={it57?.title}
+                                                    onClick={it60?.read}
+                                                    aria-label={it60?.title}
                                                     className=""
                                                     style={{
                                                       display: 'flex',
@@ -8499,29 +8903,29 @@ export default function VideoPrototypeView(v) {
                                                       minWidth: '0',
                                                     }}
                                                   >
-                                                    {it57?.isVid ? (
+                                                    {it60?.isVid ? (
                                                       <>
                                                         <div
                                                           className="lt-gifbox"
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it57?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it60?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                           )}
                                                         >
-                                                          <div className={`lt-mont ${s(it57?.fx)}`}>
+                                                          <div className={`lt-mont ${s(it60?.fx)}`}>
                                                             <img
-                                                              src={it57?.s1}
+                                                              src={it60?.s1}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m1"
                                                             />
                                                             <img
-                                                              src={it57?.s2}
+                                                              src={it60?.s2}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m2"
                                                             />
                                                             <img
-                                                              src={it57?.s3}
+                                                              src={it60?.s3}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m3"
@@ -8531,15 +8935,15 @@ export default function VideoPrototypeView(v) {
                                                         </div>
                                                       </>
                                                     ) : null}
-                                                    {it57?.isImg ? (
+                                                    {it60?.isImg ? (
                                                       <>
                                                         <div
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it57?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it60?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                           )}
                                                         >
                                                           <img
-                                                            src={it57?.img}
+                                                            src={it60?.img}
                                                             alt=""
                                                             draggable="false"
                                                             style={{
@@ -8555,19 +8959,19 @@ export default function VideoPrototypeView(v) {
                                                     ) : null}
                                                     <h3
                                                       style={css(
-                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it57?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it60?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                       )}
                                                     >
-                                                      {it57?.live ? (
+                                                      {it60?.live ? (
                                                         <>
                                                           <span style={{ color: 'var(--content-primary-enable)' }}>
                                                             {'● En direct – '}
                                                           </span>
                                                         </>
                                                       ) : null}
-                                                      {t(it57?.title)}
+                                                      {t(it60?.title)}
                                                     </h3>
-                                                    {it57?.hasChapo ? (
+                                                    {it60?.hasChapo ? (
                                                       <>
                                                         <p
                                                           style={{
@@ -8578,7 +8982,7 @@ export default function VideoPrototypeView(v) {
                                                             color: 'var(--content-secondary-enable)',
                                                           }}
                                                         >
-                                                          {t(it57?.chapo)}
+                                                          {t(it60?.chapo)}
                                                         </p>
                                                       </>
                                                     ) : null}
@@ -8590,7 +8994,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(it57?.meta)}
+                                                      {t(it60?.meta)}
                                                     </span>
                                                   </div>
                                                 </Fragment>
@@ -8608,15 +9012,15 @@ export default function VideoPrototypeView(v) {
                                 <>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                     <DS.Title label="Sciences" linkLabel="Voir plus" showLink={v.yes} />
-                                    {(v.vb?.sciences?.leads || []).map((vv58, i58) => (
-                                      <Fragment key={i58}>
+                                    {(v.vb?.sciences?.leads || []).map((vv61, i61) => (
+                                      <Fragment key={i61}>
                                         <div
                                           className="lt-lead"
-                                          data-gif={vv58?.key}
+                                          data-gif={vv61?.key}
                                           role="link"
                                           tabIndex="0"
-                                          onClick={vv58?.read}
-                                          aria-label={vv58?.vtitle}
+                                          onClick={vv61?.read}
+                                          aria-label={vv61?.vtitle}
                                           style={{
                                             display: 'flex',
                                             flexDirection: 'column',
@@ -8636,10 +9040,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv58?.fx)}`}>
-                                              <img src={vv58?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv58?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv58?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv61?.fx)}`}>
+                                              <img src={vv61?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv61?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv61?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -8654,7 +9058,7 @@ export default function VideoPrototypeView(v) {
                                               textWrap: 'pretty',
                                             }}
                                           >
-                                            {t(vv58?.vtitle)}
+                                            {t(vv61?.vtitle)}
                                           </h3>
                                           <div
                                             style={{
@@ -8672,7 +9076,7 @@ export default function VideoPrototypeView(v) {
                                                 color: 'var(--content-tertiary-enable)',
                                               }}
                                             >
-                                              {t(vv58?.rt)}
+                                              {t(vv61?.rt)}
                                               {' min. de lecture'}
                                             </span>
                                             <DS.CardActions show={v.cardShow} />
@@ -8684,14 +9088,14 @@ export default function VideoPrototypeView(v) {
                                       <DS.Section variant="sciences" mobile={v.mob} items={v.vb?.sciences?.rest} />
                                     </div>
                                   </div>
-                                  {(v.vb?.sciences?.list || []).map((vv59, i59) => (
-                                    <Fragment key={i59}>
+                                  {(v.vb?.sciences?.list || []).map((vv62, i62) => (
+                                    <Fragment key={i62}>
                                       <div
-                                        data-gif={vv59?.key}
+                                        data-gif={vv62?.key}
                                         role="link"
                                         tabIndex="0"
-                                        onClick={vv59?.read}
-                                        aria-label={vv59?.vtitle}
+                                        onClick={vv62?.read}
+                                        aria-label={vv62?.vtitle}
                                         style={{
                                           display: 'flex',
                                           flexDirection: 'column',
@@ -8722,7 +9126,7 @@ export default function VideoPrototypeView(v) {
                                                 textWrap: 'pretty',
                                               }}
                                             >
-                                              {t(vv59?.vtitle)}
+                                              {t(vv62?.vtitle)}
                                             </h3>
                                           </div>
                                           <div
@@ -8736,10 +9140,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv59?.fx)}`}>
-                                              <img src={vv59?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv59?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv59?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv62?.fx)}`}>
+                                              <img src={vv62?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv62?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv62?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -8760,7 +9164,7 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-tertiary-enable)',
                                             }}
                                           >
-                                            {t(vv59?.rt)}
+                                            {t(vv62?.rt)}
                                             {' min. de lecture'}
                                           </span>
                                           <DS.CardActions show={v.cardShow} />
@@ -8772,8 +9176,8 @@ export default function VideoPrototypeView(v) {
                               ) : null}
                               {v.tabHome ? (
                                 <>
-                                  {(v.dh?.t_sciences || []).map((sx60, i60) => (
-                                    <Fragment key={i60}>
+                                  {(v.dh?.t_sciences || []).map((sx63, i63) => (
+                                    <Fragment key={i63}>
                                       <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                         <DS.Title label="Sciences" linkLabel="Voir plus" showLink={v.yes} />
                                         <div
@@ -8785,14 +9189,14 @@ export default function VideoPrototypeView(v) {
                                           }}
                                         >
                                           <div>
-                                            {(sx60?.big || []).map((it61, i61) => (
-                                              <Fragment key={i61}>
+                                            {(sx63?.big || []).map((it64, i64) => (
+                                              <Fragment key={i64}>
                                                 <div
-                                                  data-gif={it61?.key}
+                                                  data-gif={it64?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it61?.read}
-                                                  aria-label={it61?.title}
+                                                  onClick={it64?.read}
+                                                  aria-label={it64?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -8802,29 +9206,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it61?.isVid ? (
+                                                  {it64?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it61?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it64?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it61?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it64?.fx)}`}>
                                                           <img
-                                                            src={it61?.s1}
+                                                            src={it64?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it61?.s2}
+                                                            src={it64?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it61?.s3}
+                                                            src={it64?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -8834,15 +9238,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it61?.isImg ? (
+                                                  {it64?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it61?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it64?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it61?.img}
+                                                          src={it64?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -8858,19 +9262,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it61?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it64?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it61?.live ? (
+                                                    {it64?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it61?.title)}
+                                                    {t(it64?.title)}
                                                   </h3>
-                                                  {it61?.hasChapo ? (
+                                                  {it64?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -8881,7 +9285,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it61?.chapo)}
+                                                        {t(it64?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -8893,7 +9297,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it61?.meta)}
+                                                    {t(it64?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
@@ -8908,14 +9312,14 @@ export default function VideoPrototypeView(v) {
                                               borderLeft: '1px solid var(--border-secondary-enable)',
                                             }}
                                           >
-                                            {(sx60?.side || []).map((it62, i62) => (
-                                              <Fragment key={i62}>
+                                            {(sx63?.side || []).map((it65, i65) => (
+                                              <Fragment key={i65}>
                                                 <div
-                                                  data-gif={it62?.key}
+                                                  data-gif={it65?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it62?.read}
-                                                  aria-label={it62?.title}
+                                                  onClick={it65?.read}
+                                                  aria-label={it65?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -8925,29 +9329,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it62?.isVid ? (
+                                                  {it65?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it62?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it65?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it62?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it65?.fx)}`}>
                                                           <img
-                                                            src={it62?.s1}
+                                                            src={it65?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it62?.s2}
+                                                            src={it65?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it62?.s3}
+                                                            src={it65?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -8957,15 +9361,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it62?.isImg ? (
+                                                  {it65?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it62?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it65?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it62?.img}
+                                                          src={it65?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -8981,19 +9385,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it62?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it65?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it62?.live ? (
+                                                    {it65?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it62?.title)}
+                                                    {t(it65?.title)}
                                                   </h3>
-                                                  {it62?.hasChapo ? (
+                                                  {it65?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -9004,7 +9408,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it62?.chapo)}
+                                                        {t(it65?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -9016,14 +9420,14 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it62?.meta)}
+                                                    {t(it65?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
                                             ))}
                                           </div>
                                         </div>
-                                        {sx60?.hasMore ? (
+                                        {sx63?.hasMore ? (
                                           <>
                                             <div
                                               style={{
@@ -9034,14 +9438,14 @@ export default function VideoPrototypeView(v) {
                                                 borderTop: '1px solid var(--border-secondary-enable)',
                                               }}
                                             >
-                                              {(sx60?.more || []).map((it63, i63) => (
-                                                <Fragment key={i63}>
+                                              {(sx63?.more || []).map((it66, i66) => (
+                                                <Fragment key={i66}>
                                                   <div
-                                                    data-gif={it63?.key}
+                                                    data-gif={it66?.key}
                                                     role="link"
                                                     tabIndex="0"
-                                                    onClick={it63?.read}
-                                                    aria-label={it63?.title}
+                                                    onClick={it66?.read}
+                                                    aria-label={it66?.title}
                                                     className=""
                                                     style={{
                                                       display: 'flex',
@@ -9051,29 +9455,29 @@ export default function VideoPrototypeView(v) {
                                                       minWidth: '0',
                                                     }}
                                                   >
-                                                    {it63?.isVid ? (
+                                                    {it66?.isVid ? (
                                                       <>
                                                         <div
                                                           className="lt-gifbox"
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it63?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it66?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                           )}
                                                         >
-                                                          <div className={`lt-mont ${s(it63?.fx)}`}>
+                                                          <div className={`lt-mont ${s(it66?.fx)}`}>
                                                             <img
-                                                              src={it63?.s1}
+                                                              src={it66?.s1}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m1"
                                                             />
                                                             <img
-                                                              src={it63?.s2}
+                                                              src={it66?.s2}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m2"
                                                             />
                                                             <img
-                                                              src={it63?.s3}
+                                                              src={it66?.s3}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m3"
@@ -9083,15 +9487,15 @@ export default function VideoPrototypeView(v) {
                                                         </div>
                                                       </>
                                                     ) : null}
-                                                    {it63?.isImg ? (
+                                                    {it66?.isImg ? (
                                                       <>
                                                         <div
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it63?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it66?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                           )}
                                                         >
                                                           <img
-                                                            src={it63?.img}
+                                                            src={it66?.img}
                                                             alt=""
                                                             draggable="false"
                                                             style={{
@@ -9107,19 +9511,19 @@ export default function VideoPrototypeView(v) {
                                                     ) : null}
                                                     <h3
                                                       style={css(
-                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it63?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it66?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                       )}
                                                     >
-                                                      {it63?.live ? (
+                                                      {it66?.live ? (
                                                         <>
                                                           <span style={{ color: 'var(--content-primary-enable)' }}>
                                                             {'● En direct – '}
                                                           </span>
                                                         </>
                                                       ) : null}
-                                                      {t(it63?.title)}
+                                                      {t(it66?.title)}
                                                     </h3>
-                                                    {it63?.hasChapo ? (
+                                                    {it66?.hasChapo ? (
                                                       <>
                                                         <p
                                                           style={{
@@ -9130,7 +9534,7 @@ export default function VideoPrototypeView(v) {
                                                             color: 'var(--content-secondary-enable)',
                                                           }}
                                                         >
-                                                          {t(it63?.chapo)}
+                                                          {t(it66?.chapo)}
                                                         </p>
                                                       </>
                                                     ) : null}
@@ -9142,7 +9546,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(it63?.meta)}
+                                                      {t(it66?.meta)}
                                                     </span>
                                                   </div>
                                                 </Fragment>
@@ -9159,15 +9563,15 @@ export default function VideoPrototypeView(v) {
                                 <>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                     <DS.Title label="Culture" linkLabel="Voir plus" showLink={v.yes} />
-                                    {(v.vb?.culture?.leads || []).map((vv64, i64) => (
-                                      <Fragment key={i64}>
+                                    {(v.vb?.culture?.leads || []).map((vv67, i67) => (
+                                      <Fragment key={i67}>
                                         <div
                                           className="lt-lead"
-                                          data-gif={vv64?.key}
+                                          data-gif={vv67?.key}
                                           role="link"
                                           tabIndex="0"
-                                          onClick={vv64?.read}
-                                          aria-label={vv64?.vtitle}
+                                          onClick={vv67?.read}
+                                          aria-label={vv67?.vtitle}
                                           style={{
                                             display: 'flex',
                                             flexDirection: 'column',
@@ -9187,10 +9591,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv64?.fx)}`}>
-                                              <img src={vv64?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv64?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv64?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv67?.fx)}`}>
+                                              <img src={vv67?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv67?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv67?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -9205,7 +9609,7 @@ export default function VideoPrototypeView(v) {
                                               textWrap: 'pretty',
                                             }}
                                           >
-                                            {t(vv64?.vtitle)}
+                                            {t(vv67?.vtitle)}
                                           </h3>
                                           <div
                                             style={{
@@ -9223,7 +9627,7 @@ export default function VideoPrototypeView(v) {
                                                 color: 'var(--content-tertiary-enable)',
                                               }}
                                             >
-                                              {t(vv64?.rt)}
+                                              {t(vv67?.rt)}
                                               {' min. de lecture'}
                                             </span>
                                             <DS.CardActions show={v.cardShow} />
@@ -9235,14 +9639,14 @@ export default function VideoPrototypeView(v) {
                                       <DS.Section variant="culture" mobile={v.mob} items={v.vb?.culture?.rest} />
                                     </div>
                                   </div>
-                                  {(v.vb?.culture?.list || []).map((vv65, i65) => (
-                                    <Fragment key={i65}>
+                                  {(v.vb?.culture?.list || []).map((vv68, i68) => (
+                                    <Fragment key={i68}>
                                       <div
-                                        data-gif={vv65?.key}
+                                        data-gif={vv68?.key}
                                         role="link"
                                         tabIndex="0"
-                                        onClick={vv65?.read}
-                                        aria-label={vv65?.vtitle}
+                                        onClick={vv68?.read}
+                                        aria-label={vv68?.vtitle}
                                         style={{
                                           display: 'flex',
                                           flexDirection: 'column',
@@ -9273,7 +9677,7 @@ export default function VideoPrototypeView(v) {
                                                 textWrap: 'pretty',
                                               }}
                                             >
-                                              {t(vv65?.vtitle)}
+                                              {t(vv68?.vtitle)}
                                             </h3>
                                           </div>
                                           <div
@@ -9287,10 +9691,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv65?.fx)}`}>
-                                              <img src={vv65?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv65?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv65?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv68?.fx)}`}>
+                                              <img src={vv68?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv68?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv68?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -9311,7 +9715,7 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-tertiary-enable)',
                                             }}
                                           >
-                                            {t(vv65?.rt)}
+                                            {t(vv68?.rt)}
                                             {' min. de lecture'}
                                           </span>
                                           <DS.CardActions show={v.cardShow} />
@@ -9323,8 +9727,8 @@ export default function VideoPrototypeView(v) {
                               ) : null}
                               {v.tabHome ? (
                                 <>
-                                  {(v.dh?.t_culture || []).map((sx66, i66) => (
-                                    <Fragment key={i66}>
+                                  {(v.dh?.t_culture || []).map((sx69, i69) => (
+                                    <Fragment key={i69}>
                                       <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                         <DS.Title label="Culture" linkLabel="Voir plus" showLink={v.yes} />
                                         <div
@@ -9336,14 +9740,14 @@ export default function VideoPrototypeView(v) {
                                           }}
                                         >
                                           <div>
-                                            {(sx66?.big || []).map((it67, i67) => (
-                                              <Fragment key={i67}>
+                                            {(sx69?.big || []).map((it70, i70) => (
+                                              <Fragment key={i70}>
                                                 <div
-                                                  data-gif={it67?.key}
+                                                  data-gif={it70?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it67?.read}
-                                                  aria-label={it67?.title}
+                                                  onClick={it70?.read}
+                                                  aria-label={it70?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -9353,29 +9757,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it67?.isVid ? (
+                                                  {it70?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it67?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it70?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it67?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it70?.fx)}`}>
                                                           <img
-                                                            src={it67?.s1}
+                                                            src={it70?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it67?.s2}
+                                                            src={it70?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it67?.s3}
+                                                            src={it70?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -9385,15 +9789,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it67?.isImg ? (
+                                                  {it70?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it67?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it70?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it67?.img}
+                                                          src={it70?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -9409,19 +9813,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it67?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it70?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it67?.live ? (
+                                                    {it70?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it67?.title)}
+                                                    {t(it70?.title)}
                                                   </h3>
-                                                  {it67?.hasChapo ? (
+                                                  {it70?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -9432,7 +9836,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it67?.chapo)}
+                                                        {t(it70?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -9444,7 +9848,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it67?.meta)}
+                                                    {t(it70?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
@@ -9459,14 +9863,14 @@ export default function VideoPrototypeView(v) {
                                               borderLeft: '1px solid var(--border-secondary-enable)',
                                             }}
                                           >
-                                            {(sx66?.side || []).map((it68, i68) => (
-                                              <Fragment key={i68}>
+                                            {(sx69?.side || []).map((it71, i71) => (
+                                              <Fragment key={i71}>
                                                 <div
-                                                  data-gif={it68?.key}
+                                                  data-gif={it71?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it68?.read}
-                                                  aria-label={it68?.title}
+                                                  onClick={it71?.read}
+                                                  aria-label={it71?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -9476,29 +9880,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it68?.isVid ? (
+                                                  {it71?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it68?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it71?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it68?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it71?.fx)}`}>
                                                           <img
-                                                            src={it68?.s1}
+                                                            src={it71?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it68?.s2}
+                                                            src={it71?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it68?.s3}
+                                                            src={it71?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -9508,15 +9912,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it68?.isImg ? (
+                                                  {it71?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it68?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it71?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it68?.img}
+                                                          src={it71?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -9532,19 +9936,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it68?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it71?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it68?.live ? (
+                                                    {it71?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it68?.title)}
+                                                    {t(it71?.title)}
                                                   </h3>
-                                                  {it68?.hasChapo ? (
+                                                  {it71?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -9555,7 +9959,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it68?.chapo)}
+                                                        {t(it71?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -9567,14 +9971,14 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it68?.meta)}
+                                                    {t(it71?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
                                             ))}
                                           </div>
                                         </div>
-                                        {sx66?.hasMore ? (
+                                        {sx69?.hasMore ? (
                                           <>
                                             <div
                                               style={{
@@ -9585,14 +9989,14 @@ export default function VideoPrototypeView(v) {
                                                 borderTop: '1px solid var(--border-secondary-enable)',
                                               }}
                                             >
-                                              {(sx66?.more || []).map((it69, i69) => (
-                                                <Fragment key={i69}>
+                                              {(sx69?.more || []).map((it72, i72) => (
+                                                <Fragment key={i72}>
                                                   <div
-                                                    data-gif={it69?.key}
+                                                    data-gif={it72?.key}
                                                     role="link"
                                                     tabIndex="0"
-                                                    onClick={it69?.read}
-                                                    aria-label={it69?.title}
+                                                    onClick={it72?.read}
+                                                    aria-label={it72?.title}
                                                     className=""
                                                     style={{
                                                       display: 'flex',
@@ -9602,29 +10006,29 @@ export default function VideoPrototypeView(v) {
                                                       minWidth: '0',
                                                     }}
                                                   >
-                                                    {it69?.isVid ? (
+                                                    {it72?.isVid ? (
                                                       <>
                                                         <div
                                                           className="lt-gifbox"
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it69?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it72?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                           )}
                                                         >
-                                                          <div className={`lt-mont ${s(it69?.fx)}`}>
+                                                          <div className={`lt-mont ${s(it72?.fx)}`}>
                                                             <img
-                                                              src={it69?.s1}
+                                                              src={it72?.s1}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m1"
                                                             />
                                                             <img
-                                                              src={it69?.s2}
+                                                              src={it72?.s2}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m2"
                                                             />
                                                             <img
-                                                              src={it69?.s3}
+                                                              src={it72?.s3}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m3"
@@ -9634,15 +10038,15 @@ export default function VideoPrototypeView(v) {
                                                         </div>
                                                       </>
                                                     ) : null}
-                                                    {it69?.isImg ? (
+                                                    {it72?.isImg ? (
                                                       <>
                                                         <div
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it69?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it72?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                           )}
                                                         >
                                                           <img
-                                                            src={it69?.img}
+                                                            src={it72?.img}
                                                             alt=""
                                                             draggable="false"
                                                             style={{
@@ -9658,19 +10062,19 @@ export default function VideoPrototypeView(v) {
                                                     ) : null}
                                                     <h3
                                                       style={css(
-                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it69?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it72?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                       )}
                                                     >
-                                                      {it69?.live ? (
+                                                      {it72?.live ? (
                                                         <>
                                                           <span style={{ color: 'var(--content-primary-enable)' }}>
                                                             {'● En direct – '}
                                                           </span>
                                                         </>
                                                       ) : null}
-                                                      {t(it69?.title)}
+                                                      {t(it72?.title)}
                                                     </h3>
-                                                    {it69?.hasChapo ? (
+                                                    {it72?.hasChapo ? (
                                                       <>
                                                         <p
                                                           style={{
@@ -9681,7 +10085,7 @@ export default function VideoPrototypeView(v) {
                                                             color: 'var(--content-secondary-enable)',
                                                           }}
                                                         >
-                                                          {t(it69?.chapo)}
+                                                          {t(it72?.chapo)}
                                                         </p>
                                                       </>
                                                     ) : null}
@@ -9693,7 +10097,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(it69?.meta)}
+                                                      {t(it72?.meta)}
                                                     </span>
                                                   </div>
                                                 </Fragment>
@@ -9711,15 +10115,15 @@ export default function VideoPrototypeView(v) {
                                 <>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                     <DS.Title label="Sport" linkLabel="Voir plus" showLink={v.yes} />
-                                    {(v.vb?.sport?.leads || []).map((vv70, i70) => (
-                                      <Fragment key={i70}>
+                                    {(v.vb?.sport?.leads || []).map((vv73, i73) => (
+                                      <Fragment key={i73}>
                                         <div
                                           className="lt-lead"
-                                          data-gif={vv70?.key}
+                                          data-gif={vv73?.key}
                                           role="link"
                                           tabIndex="0"
-                                          onClick={vv70?.read}
-                                          aria-label={vv70?.vtitle}
+                                          onClick={vv73?.read}
+                                          aria-label={vv73?.vtitle}
                                           style={{
                                             display: 'flex',
                                             flexDirection: 'column',
@@ -9739,10 +10143,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv70?.fx)}`}>
-                                              <img src={vv70?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv70?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv70?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv73?.fx)}`}>
+                                              <img src={vv73?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv73?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv73?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -9757,7 +10161,7 @@ export default function VideoPrototypeView(v) {
                                               textWrap: 'pretty',
                                             }}
                                           >
-                                            {t(vv70?.vtitle)}
+                                            {t(vv73?.vtitle)}
                                           </h3>
                                           <div
                                             style={{
@@ -9775,7 +10179,7 @@ export default function VideoPrototypeView(v) {
                                                 color: 'var(--content-tertiary-enable)',
                                               }}
                                             >
-                                              {t(vv70?.rt)}
+                                              {t(vv73?.rt)}
                                               {' min. de lecture'}
                                             </span>
                                             <DS.CardActions show={v.cardShow} />
@@ -9787,14 +10191,14 @@ export default function VideoPrototypeView(v) {
                                       <DS.Section variant="sport" mobile={v.mob} items={v.vb?.sport?.rest} />
                                     </div>
                                   </div>
-                                  {(v.vb?.sport?.list || []).map((vv71, i71) => (
-                                    <Fragment key={i71}>
+                                  {(v.vb?.sport?.list || []).map((vv74, i74) => (
+                                    <Fragment key={i74}>
                                       <div
-                                        data-gif={vv71?.key}
+                                        data-gif={vv74?.key}
                                         role="link"
                                         tabIndex="0"
-                                        onClick={vv71?.read}
-                                        aria-label={vv71?.vtitle}
+                                        onClick={vv74?.read}
+                                        aria-label={vv74?.vtitle}
                                         style={{
                                           display: 'flex',
                                           flexDirection: 'column',
@@ -9825,7 +10229,7 @@ export default function VideoPrototypeView(v) {
                                                 textWrap: 'pretty',
                                               }}
                                             >
-                                              {t(vv71?.vtitle)}
+                                              {t(vv74?.vtitle)}
                                             </h3>
                                           </div>
                                           <div
@@ -9839,10 +10243,10 @@ export default function VideoPrototypeView(v) {
                                               background: 'var(--background-static-dark-raised)',
                                             }}
                                           >
-                                            <div className={`lt-mont ${s(vv71?.fx)}`}>
-                                              <img src={vv71?.s1} alt="" draggable="false" className="lt-m1" />
-                                              <img src={vv71?.s2} alt="" draggable="false" className="lt-m2" />
-                                              <img src={vv71?.s3} alt="" draggable="false" className="lt-m3" />
+                                            <div className={`lt-mont ${s(vv74?.fx)}`}>
+                                              <img src={vv74?.s1} alt="" draggable="false" className="lt-m1" />
+                                              <img src={vv74?.s2} alt="" draggable="false" className="lt-m2" />
+                                              <img src={vv74?.s3} alt="" draggable="false" className="lt-m3" />
                                               <span className="lt-fxl" aria-hidden="true"></span>
                                             </div>
                                           </div>
@@ -9863,7 +10267,7 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-tertiary-enable)',
                                             }}
                                           >
-                                            {t(vv71?.rt)}
+                                            {t(vv74?.rt)}
                                             {' min. de lecture'}
                                           </span>
                                           <DS.CardActions show={v.cardShow} />
@@ -9875,8 +10279,8 @@ export default function VideoPrototypeView(v) {
                               ) : null}
                               {v.tabHome ? (
                                 <>
-                                  {(v.dh?.t_sport || []).map((sx72, i72) => (
-                                    <Fragment key={i72}>
+                                  {(v.dh?.t_sport || []).map((sx75, i75) => (
+                                    <Fragment key={i75}>
                                       <section style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                                         <DS.Title label="Sport" linkLabel="Voir plus" showLink={v.yes} />
                                         <div
@@ -9888,14 +10292,14 @@ export default function VideoPrototypeView(v) {
                                           }}
                                         >
                                           <div>
-                                            {(sx72?.big || []).map((it73, i73) => (
-                                              <Fragment key={i73}>
+                                            {(sx75?.big || []).map((it76, i76) => (
+                                              <Fragment key={i76}>
                                                 <div
-                                                  data-gif={it73?.key}
+                                                  data-gif={it76?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it73?.read}
-                                                  aria-label={it73?.title}
+                                                  onClick={it76?.read}
+                                                  aria-label={it76?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -9905,29 +10309,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it73?.isVid ? (
+                                                  {it76?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it73?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it76?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it73?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it76?.fx)}`}>
                                                           <img
-                                                            src={it73?.s1}
+                                                            src={it76?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it73?.s2}
+                                                            src={it76?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it73?.s3}
+                                                            src={it76?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -9937,15 +10341,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it73?.isImg ? (
+                                                  {it76?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it73?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it76?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it73?.img}
+                                                          src={it76?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -9961,19 +10365,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it73?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it76?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it73?.live ? (
+                                                    {it76?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it73?.title)}
+                                                    {t(it76?.title)}
                                                   </h3>
-                                                  {it73?.hasChapo ? (
+                                                  {it76?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -9984,7 +10388,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it73?.chapo)}
+                                                        {t(it76?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -9996,7 +10400,7 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it73?.meta)}
+                                                    {t(it76?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
@@ -10011,14 +10415,14 @@ export default function VideoPrototypeView(v) {
                                               borderLeft: '1px solid var(--border-secondary-enable)',
                                             }}
                                           >
-                                            {(sx72?.side || []).map((it74, i74) => (
-                                              <Fragment key={i74}>
+                                            {(sx75?.side || []).map((it77, i77) => (
+                                              <Fragment key={i77}>
                                                 <div
-                                                  data-gif={it74?.key}
+                                                  data-gif={it77?.key}
                                                   role="link"
                                                   tabIndex="0"
-                                                  onClick={it74?.read}
-                                                  aria-label={it74?.title}
+                                                  onClick={it77?.read}
+                                                  aria-label={it77?.title}
                                                   className=""
                                                   style={{
                                                     display: 'flex',
@@ -10028,29 +10432,29 @@ export default function VideoPrototypeView(v) {
                                                     minWidth: '0',
                                                   }}
                                                 >
-                                                  {it74?.isVid ? (
+                                                  {it77?.isVid ? (
                                                     <>
                                                       <div
                                                         className="lt-gifbox"
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it74?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it77?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                         )}
                                                       >
-                                                        <div className={`lt-mont ${s(it74?.fx)}`}>
+                                                        <div className={`lt-mont ${s(it77?.fx)}`}>
                                                           <img
-                                                            src={it74?.s1}
+                                                            src={it77?.s1}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m1"
                                                           />
                                                           <img
-                                                            src={it74?.s2}
+                                                            src={it77?.s2}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m2"
                                                           />
                                                           <img
-                                                            src={it74?.s3}
+                                                            src={it77?.s3}
                                                             alt=""
                                                             draggable="false"
                                                             className="lt-m3"
@@ -10060,15 +10464,15 @@ export default function VideoPrototypeView(v) {
                                                       </div>
                                                     </>
                                                   ) : null}
-                                                  {it74?.isImg ? (
+                                                  {it77?.isImg ? (
                                                     <>
                                                       <div
                                                         style={css(
-                                                          `position: relative; width: 100%; aspect-ratio: ${s(it74?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                          `position: relative; width: 100%; aspect-ratio: ${s(it77?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                         )}
                                                       >
                                                         <img
-                                                          src={it74?.img}
+                                                          src={it77?.img}
                                                           alt=""
                                                           draggable="false"
                                                           style={{
@@ -10084,19 +10488,19 @@ export default function VideoPrototypeView(v) {
                                                   ) : null}
                                                   <h3
                                                     style={css(
-                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it74?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                      `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it77?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                     )}
                                                   >
-                                                    {it74?.live ? (
+                                                    {it77?.live ? (
                                                       <>
                                                         <span style={{ color: 'var(--content-primary-enable)' }}>
                                                           {'● En direct – '}
                                                         </span>
                                                       </>
                                                     ) : null}
-                                                    {t(it74?.title)}
+                                                    {t(it77?.title)}
                                                   </h3>
-                                                  {it74?.hasChapo ? (
+                                                  {it77?.hasChapo ? (
                                                     <>
                                                       <p
                                                         style={{
@@ -10107,7 +10511,7 @@ export default function VideoPrototypeView(v) {
                                                           color: 'var(--content-secondary-enable)',
                                                         }}
                                                       >
-                                                        {t(it74?.chapo)}
+                                                        {t(it77?.chapo)}
                                                       </p>
                                                     </>
                                                   ) : null}
@@ -10119,14 +10523,14 @@ export default function VideoPrototypeView(v) {
                                                       color: 'var(--content-tertiary-enable)',
                                                     }}
                                                   >
-                                                    {t(it74?.meta)}
+                                                    {t(it77?.meta)}
                                                   </span>
                                                 </div>
                                               </Fragment>
                                             ))}
                                           </div>
                                         </div>
-                                        {sx72?.hasMore ? (
+                                        {sx75?.hasMore ? (
                                           <>
                                             <div
                                               style={{
@@ -10137,14 +10541,14 @@ export default function VideoPrototypeView(v) {
                                                 borderTop: '1px solid var(--border-secondary-enable)',
                                               }}
                                             >
-                                              {(sx72?.more || []).map((it75, i75) => (
-                                                <Fragment key={i75}>
+                                              {(sx75?.more || []).map((it78, i78) => (
+                                                <Fragment key={i78}>
                                                   <div
-                                                    data-gif={it75?.key}
+                                                    data-gif={it78?.key}
                                                     role="link"
                                                     tabIndex="0"
-                                                    onClick={it75?.read}
-                                                    aria-label={it75?.title}
+                                                    onClick={it78?.read}
+                                                    aria-label={it78?.title}
                                                     className=""
                                                     style={{
                                                       display: 'flex',
@@ -10154,29 +10558,29 @@ export default function VideoPrototypeView(v) {
                                                       minWidth: '0',
                                                     }}
                                                   >
-                                                    {it75?.isVid ? (
+                                                    {it78?.isVid ? (
                                                       <>
                                                         <div
                                                           className="lt-gifbox"
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it75?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it78?.ar)}; overflow: hidden; background: var(--background-static-dark-raised);`,
                                                           )}
                                                         >
-                                                          <div className={`lt-mont ${s(it75?.fx)}`}>
+                                                          <div className={`lt-mont ${s(it78?.fx)}`}>
                                                             <img
-                                                              src={it75?.s1}
+                                                              src={it78?.s1}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m1"
                                                             />
                                                             <img
-                                                              src={it75?.s2}
+                                                              src={it78?.s2}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m2"
                                                             />
                                                             <img
-                                                              src={it75?.s3}
+                                                              src={it78?.s3}
                                                               alt=""
                                                               draggable="false"
                                                               className="lt-m3"
@@ -10186,15 +10590,15 @@ export default function VideoPrototypeView(v) {
                                                         </div>
                                                       </>
                                                     ) : null}
-                                                    {it75?.isImg ? (
+                                                    {it78?.isImg ? (
                                                       <>
                                                         <div
                                                           style={css(
-                                                            `position: relative; width: 100%; aspect-ratio: ${s(it75?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
+                                                            `position: relative; width: 100%; aspect-ratio: ${s(it78?.ar)}; overflow: hidden; background: var(--background-secondary-enable);`,
                                                           )}
                                                         >
                                                           <img
-                                                            src={it75?.img}
+                                                            src={it78?.img}
                                                             alt=""
                                                             draggable="false"
                                                             style={{
@@ -10210,19 +10614,19 @@ export default function VideoPrototypeView(v) {
                                                     ) : null}
                                                     <h3
                                                       style={css(
-                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it75?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
+                                                        `margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: ${s(it78?.fs)}; line-height: 1.2; color: var(--content-base-enable); text-wrap: pretty;`,
                                                       )}
                                                     >
-                                                      {it75?.live ? (
+                                                      {it78?.live ? (
                                                         <>
                                                           <span style={{ color: 'var(--content-primary-enable)' }}>
                                                             {'● En direct – '}
                                                           </span>
                                                         </>
                                                       ) : null}
-                                                      {t(it75?.title)}
+                                                      {t(it78?.title)}
                                                     </h3>
-                                                    {it75?.hasChapo ? (
+                                                    {it78?.hasChapo ? (
                                                       <>
                                                         <p
                                                           style={{
@@ -10233,7 +10637,7 @@ export default function VideoPrototypeView(v) {
                                                             color: 'var(--content-secondary-enable)',
                                                           }}
                                                         >
-                                                          {t(it75?.chapo)}
+                                                          {t(it78?.chapo)}
                                                         </p>
                                                       </>
                                                     ) : null}
@@ -10245,7 +10649,7 @@ export default function VideoPrototypeView(v) {
                                                         color: 'var(--content-tertiary-enable)',
                                                       }}
                                                     >
-                                                      {t(it75?.meta)}
+                                                      {t(it78?.meta)}
                                                     </span>
                                                   </div>
                                                 </Fragment>
@@ -10260,36 +10664,36 @@ export default function VideoPrototypeView(v) {
                               ) : null}
                             </>
                           ) : null}
-                          {(v.ovs || []).map((o76, i76) => (
-                            <Fragment key={i76}>
+                          {(v.ovs || []).map((o79, i79) => (
+                            <Fragment key={i79}>
                               <div
                                 style={css(
-                                  `position: absolute; z-index: 2; left: ${s(o76?.x)}px; top: ${s(o76?.y)}px; width: ${s(o76?.w)}px; height: ${s(o76?.h)}px; overflow: hidden; border-radius: 2px; background: ${s(o76?.bg)}; pointer-events: ${s(o76?.pe)};`,
+                                  `position: absolute; z-index: 2; left: ${s(o79?.x)}px; top: ${s(o79?.y)}px; width: ${s(o79?.w)}px; height: ${s(o79?.h)}px; overflow: hidden; border-radius: 2px; background: ${s(o79?.bg)}; pointer-events: ${s(o79?.pe)};`,
                                 )}
                               >
-                                {o76?.full ? (
+                                {o79?.full ? (
                                   <>
                                     <div
                                       style={css(
-                                        `position: absolute; inset: 0; transform: ${s(o76?.shot)}; transform-origin: ${s(o76?.origin)};`,
+                                        `position: absolute; inset: 0; transform: ${s(o79?.shot)}; transform-origin: ${s(o79?.origin)};`,
                                       )}
                                     >
-                                      <div className={o76?.drift} style={{ position: 'absolute', inset: '0' }}>
+                                      <div className={o79?.drift} style={{ position: 'absolute', inset: '0' }}>
                                         <img
                                           data-ov="1"
-                                          src={o76?.img}
+                                          src={o79?.img}
                                           alt=""
                                           style={css(
-                                            `position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: ${s(o76?.grade)};`,
+                                            `position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: ${s(o79?.grade)};`,
                                           )}
                                         />
                                       </div>
                                     </div>
-                                    {o76?.playing ? (
+                                    {o79?.playing ? (
                                       <>
                                         <div
                                           aria-hidden="true"
-                                          className={o76?.cut}
+                                          className={o79?.cut}
                                           style={{
                                             position: 'absolute',
                                             inset: '0',
@@ -10309,8 +10713,8 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     ></div>
                                     <button
-                                      onClick={o76?.open}
-                                      aria-label={o76?.aria}
+                                      onClick={o79?.open}
+                                      aria-label={o79?.aria}
                                       style={{
                                         position: 'absolute',
                                         inset: '0',
@@ -10321,7 +10725,7 @@ export default function VideoPrototypeView(v) {
                                     ></button>
                                   </>
                                 ) : null}
-                                {o76?.vert ? (
+                                {o79?.vert ? (
                                   <>
                                     <div
                                       data-hvmedia="1"
@@ -10336,7 +10740,7 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     >
                                       <img
-                                        src={o76?.vposter}
+                                        src={o79?.vposter}
                                         alt=""
                                         draggable="false"
                                         style={{
@@ -10349,7 +10753,7 @@ export default function VideoPrototypeView(v) {
                                       />
                                       <video
                                         data-hv="top"
-                                        src={o76?.vclip}
+                                        src={o79?.vclip}
                                         muted
                                         loop
                                         playsInline
@@ -10373,7 +10777,7 @@ export default function VideoPrototypeView(v) {
                                           pointerEvents: 'none',
                                         }}
                                       ></div>
-                                      {o76?.showDur ? (
+                                      {o79?.showDur ? (
                                         <>
                                           <span
                                             style={{
@@ -10393,7 +10797,7 @@ export default function VideoPrototypeView(v) {
                                             }}
                                           >
                                             <DS.Glyph name="Play" size="16" />
-                                            {t(o76?.dur)}
+                                            {t(o79?.dur)}
                                           </span>
                                         </>
                                       ) : null}
@@ -10410,7 +10814,7 @@ export default function VideoPrototypeView(v) {
                                           pointerEvents: 'none',
                                         }}
                                       >
-                                        {o76?.playing ? (
+                                        {o79?.playing ? (
                                           <>
                                             <span
                                               style={{
@@ -10424,7 +10828,7 @@ export default function VideoPrototypeView(v) {
                                                 fontWeight: '500',
                                               }}
                                             >
-                                              {t(o76?.vsub)}
+                                              {t(o79?.vsub)}
                                             </span>
                                           </>
                                         ) : null}
@@ -10436,7 +10840,7 @@ export default function VideoPrototypeView(v) {
                                             letterSpacing: '.04em',
                                           }}
                                         >
-                                          {t(o76?.vrub)}
+                                          {t(o79?.vrub)}
                                         </span>
                                         <span
                                           style={{
@@ -10447,7 +10851,7 @@ export default function VideoPrototypeView(v) {
                                             textWrap: 'pretty',
                                           }}
                                         >
-                                          {t(o76?.vtitle)}
+                                          {t(o79?.vtitle)}
                                         </span>
                                       </div>
                                       <button
@@ -10533,15 +10937,15 @@ export default function VideoPrototypeView(v) {
                                     </div>
                                   </>
                                 ) : null}
-                                {o76?.topCard ? (
+                                {o79?.topCard ? (
                                   <>
                                     <div
-                                      onClick={o76?.open}
-                                      className={`lt-topvc ${s(o76?.vcCls)}`}
+                                      onClick={o79?.open}
+                                      className={`lt-topvc ${s(o79?.vcCls)}`}
                                       style={{ position: 'absolute', inset: '0', cursor: 'pointer' }}
                                     >
-                                      <DS.VideoCard title={o76?.vtitle} duration={o76?.dur} still={o76?.vstill} />
-                                      {o76?.preview ? (
+                                      <DS.VideoCard title={o79?.vtitle} duration={o79?.dur} still={o79?.vstill} />
+                                      {o79?.preview ? (
                                         <>
                                           <div
                                             data-theme="dark"
@@ -10553,7 +10957,7 @@ export default function VideoPrototypeView(v) {
                                               display: 'flex',
                                             }}
                                           >
-                                            <DS.Button variant="secondary" size="sm" onClick={o76?.open}>
+                                            <DS.Button variant="secondary" size="sm" onClick={o79?.open}>
                                               {'Lire l’article'}
                                             </DS.Button>
                                           </div>
@@ -10562,12 +10966,12 @@ export default function VideoPrototypeView(v) {
                                     </div>
                                   </>
                                 ) : null}
-                                {o76?.playing ? (
+                                {o79?.playing ? (
                                   <>
                                     <span
                                       aria-hidden="true"
                                       style={css(
-                                        `position: absolute; z-index: 2; right: ${s(o76?.eqR)}px; top: ${s(o76?.eqT)}px; height: 14px; display: flex; align-items: flex-end; gap: 2px; color: var(--content-static-light); pointer-events: none; filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--background-static-dark-raised) 60%, transparent));`,
+                                        `position: absolute; z-index: 2; right: ${s(o79?.eqR)}px; top: ${s(o79?.eqT)}px; height: 14px; display: flex; align-items: flex-end; gap: 2px; color: var(--content-static-light); pointer-events: none; filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--background-static-dark-raised) 60%, transparent));`,
                                       )}
                                     >
                                       <span className="lt-eq"></span>
@@ -10580,7 +10984,7 @@ export default function VideoPrototypeView(v) {
                                   onClick={v.toggleMute}
                                   aria-label={v.muteLabel}
                                   style={css(
-                                    `position: absolute; z-index: 2; pointer-events: auto; right: ${s(o76?.muteR)}px; top: ${s(o76?.muteT)}px; width: 44px; height: 44px; border: 0; border-radius: 9999px; background: transparent; color: var(--content-static-light); display: flex; align-items: center; justify-content: center; cursor: pointer;`,
+                                    `position: absolute; z-index: 2; pointer-events: auto; right: ${s(o79?.muteR)}px; top: ${s(o79?.muteT)}px; width: 44px; height: 44px; border: 0; border-radius: 9999px; background: transparent; color: var(--content-static-light); display: flex; align-items: center; justify-content: center; cursor: pointer;`,
                                   )}
                                 >
                                   {v.muted ? (
@@ -10594,9 +10998,9 @@ export default function VideoPrototypeView(v) {
                                     </>
                                   ) : null}
                                 </button>
-                                {o76?.playing ? (
+                                {o79?.playing ? (
                                   <>
-                                    {o76?.hasSub ? (
+                                    {o79?.hasSub ? (
                                       <>
                                         <span
                                           style={{
@@ -10615,13 +11019,13 @@ export default function VideoPrototypeView(v) {
                                             pointerEvents: 'none',
                                           }}
                                         >
-                                          {t(o76?.sub)}
+                                          {t(o79?.sub)}
                                         </span>
                                       </>
                                     ) : null}
                                   </>
                                 ) : null}
-                                {o76?.pill ? (
+                                {o79?.pill ? (
                                   <>
                                     <span
                                       style={{
@@ -10644,11 +11048,11 @@ export default function VideoPrototypeView(v) {
                                     >
                                       <DS.Glyph name="Play" size="16" />
                                       {'Regarder · '}
-                                      {t(o76?.dur)}
+                                      {t(o79?.dur)}
                                     </span>
                                   </>
                                 ) : null}
-                                {o76?.pausedPill ? (
+                                {o79?.pausedPill ? (
                                   <>
                                     <span
                                       style={{
@@ -10669,7 +11073,7 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     >
                                       <DS.Glyph name="Play" size="16" />
-                                      {t(o76?.dur)}
+                                      {t(o79?.dur)}
                                     </span>
                                   </>
                                 ) : null}
@@ -10770,14 +11174,15 @@ export default function VideoPrototypeView(v) {
                                         `position: absolute; top: 5px; height: 52px; left: ${s(v.pillL)}; width: ${s(v.pillWc)}; border-radius: 26px; pointer-events: none; background: color-mix(in srgb, var(--content-base-enable) 7%, transparent); transition: left .42s cubic-bezier(.22,1.5,.36,1), width .42s cubic-bezier(.22,1.5,.36,1);`,
                                       )}
                                     ></div>
-                                    {(v.iosTabs || []).map((t77, i77) => (
-                                      <Fragment key={i77}>
+                                    {(v.iosTabs || []).map((t80, i80) => (
+                                      <Fragment key={i80}>
                                         <button
-                                          onClick={t77?.go}
-                                          aria-current={t77?.current}
+                                          onClick={t80?.go}
+                                          aria-current={t80?.current}
                                           style={{
                                             position: 'relative',
                                             flex: '1',
+                                            minWidth: '0',
                                             border: '0',
                                             background: 'transparent',
                                             cursor: 'pointer',
@@ -10785,17 +11190,17 @@ export default function VideoPrototypeView(v) {
                                             flexDirection: 'column',
                                             alignItems: 'center',
                                             gap: '3px',
-                                            padding: '0',
+                                            padding: '0 2px',
                                             color: 'var(--content-base-enable)',
                                             fontFamily: 'var(--font-sans)',
                                           }}
                                         >
                                           <span style={{ position: 'relative', display: 'flex' }}>
-                                            <DS.Glyph name={t77?.icon} size="24" />
-                                            {t77?.hasBadge ? (
+                                            <DS.Glyph name={t80?.icon} size="24" />
+                                            {t80?.hasBadge ? (
                                               <>
                                                 <span
-                                                  aria-label={t77?.badgeAria}
+                                                  aria-label={t80?.badgeAria}
                                                   style={{
                                                     position: 'absolute',
                                                     top: '-4px',
@@ -10818,17 +11223,17 @@ export default function VideoPrototypeView(v) {
                                                     justifyContent: 'center',
                                                   }}
                                                 >
-                                                  {t(t77?.badge)}
+                                                  {t(t80?.badge)}
                                                 </span>
                                               </>
                                             ) : null}
                                           </span>
                                           <span
                                             style={css(
-                                              `font-size: var(--text-xs-font-size); line-height: 1.1; font-weight: ${s(t77?.weight)};`,
+                                              `font-size: var(--text-xs-font-size); line-height: 1.1; font-weight: ${s(t80?.weight)}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;`,
                                             )}
                                           >
-                                            {t(t77?.label)}
+                                            {t(t80?.label)}
                                           </span>
                                         </button>
                                       </Fragment>
@@ -11023,7 +11428,11 @@ export default function VideoPrototypeView(v) {
                                   {t(v.art?.chapo)}
                                 </p>
                               </div>
-                              <figure style={{ width: '100%', maxWidth: '780px', margin: '8px auto 0' }}>
+                              <figure
+                                style={css(
+                                  `width: 100%; max-width: 780px; margin: 8px auto 0; display: ${s(v.artFigD)};`,
+                                )}
+                              >
                                 <div
                                   style={{
                                     position: 'relative',
@@ -11042,6 +11451,7 @@ export default function VideoPrototypeView(v) {
                                         <video
                                           data-artv="1"
                                           src={v.artGv}
+                                          poster={v.artPoster}
                                           muted
                                           loop
                                           playsInline
@@ -11243,14 +11653,14 @@ export default function VideoPrototypeView(v) {
                                   color: 'var(--content-base-enable)',
                                 }}
                               >
-                                {(v.artBlocks || []).map((b78, i78) => (
-                                  <Fragment key={i78}>
-                                    {b78?.isP ? (
+                                {(v.artBlocks || []).map((b81, i81) => (
+                                  <Fragment key={i81}>
+                                    {b81?.isP ? (
                                       <>
-                                        <p style={{ margin: '0 0 20px' }}>{t(b78?.text)}</p>
+                                        <p style={{ margin: '0 0 20px' }}>{t(b81?.text)}</p>
                                       </>
                                     ) : null}
-                                    {b78?.isH ? (
+                                    {b81?.isH ? (
                                       <>
                                         <h2
                                           style={{
@@ -11261,11 +11671,11 @@ export default function VideoPrototypeView(v) {
                                             fontWeight: '600',
                                           }}
                                         >
-                                          {t(b78?.text)}
+                                          {t(b81?.text)}
                                         </h2>
                                       </>
                                     ) : null}
-                                    {b78?.isPub ? (
+                                    {b81?.isPub ? (
                                       <>
                                         <div style={{ margin: '8px 0 28px' }}>
                                           <div
@@ -11312,7 +11722,7 @@ export default function VideoPrototypeView(v) {
                                         </div>
                                       </>
                                     ) : null}
-                                    {b78?.isLire ? (
+                                    {b81?.isLire ? (
                                       <>
                                         <p
                                           style={{
@@ -11332,12 +11742,12 @@ export default function VideoPrototypeView(v) {
                                               textUnderlineOffset: '3px',
                                             }}
                                           >
-                                            {t(b78?.text)}
+                                            {t(b81?.text)}
                                           </a>
                                         </p>
                                       </>
                                     ) : null}
-                                    {b78?.isVoir ? (
+                                    {b81?.isVoir ? (
                                       <>
                                         <aside
                                           aria-label="Contenu associé : vidéo"
@@ -11363,20 +11773,20 @@ export default function VideoPrototypeView(v) {
                                           </span>
                                           <div
                                             style={css(
-                                              `position: relative; width: 100%; max-width: ${s(b78?.voir?.mw)}; aspect-ratio: ${s(b78?.voir?.ar)};`,
+                                              `position: relative; width: 100%; max-width: ${s(b81?.voir?.mw)}; aspect-ratio: ${s(b81?.voir?.ar)};`,
                                             )}
                                           >
                                             <DS.VideoCard
                                               mode="app"
-                                              format={b78?.voir?.vfmt}
+                                              format={b81?.voir?.vfmt}
                                               fill={true}
-                                              onClick={b78?.voir?.watch}
-                                              title={b78?.voir?.title}
-                                              rubric={b78?.voir?.vrub}
-                                              duration={b78?.voir?.dur}
-                                              still={b78?.voir?.vstill}
-                                              video={b78?.voir?.vclip}
-                                              subtitles={b78?.voir?.vsubs}
+                                              onClick={b81?.voir?.watch}
+                                              title={b81?.voir?.title}
+                                              rubric={b81?.voir?.vrub}
+                                              duration={b81?.voir?.dur}
+                                              still={b81?.voir?.vstill}
+                                              video={b81?.voir?.vclip}
+                                              subtitles={b81?.voir?.vsubs}
                                             />
                                           </div>
                                         </aside>
@@ -11499,12 +11909,12 @@ export default function VideoPrototypeView(v) {
                                         gap: '24px 16px',
                                       }}
                                     >
-                                      {(v.artNext || []).map((it79, i79) => (
-                                        <Fragment key={i79}>
+                                      {(v.artNext || []).map((it82, i82) => (
+                                        <Fragment key={i82}>
                                           <div
                                             role="link"
                                             tabIndex="0"
-                                            onClick={it79?.read}
+                                            onClick={it82?.read}
                                             style={{
                                               display: 'flex',
                                               flexDirection: 'column',
@@ -11523,7 +11933,7 @@ export default function VideoPrototypeView(v) {
                                               }}
                                             >
                                               <img
-                                                src={it79?.img}
+                                                src={it82?.img}
                                                 alt=""
                                                 draggable="false"
                                                 style={{
@@ -11546,7 +11956,7 @@ export default function VideoPrototypeView(v) {
                                                 textWrap: 'pretty',
                                               }}
                                             >
-                                              {t(it79?.title)}
+                                              {t(it82?.title)}
                                             </h3>
                                             <span
                                               style={{
@@ -11555,7 +11965,7 @@ export default function VideoPrototypeView(v) {
                                                 color: 'var(--content-tertiary-enable)',
                                               }}
                                             >
-                                              {t(it79?.meta)}
+                                              {t(it82?.meta)}
                                             </span>
                                           </div>
                                         </Fragment>
@@ -11587,14 +11997,14 @@ export default function VideoPrototypeView(v) {
                                         scrollbarWidth: 'none',
                                       }}
                                     >
-                                      {(v.avVids || []).map((av80, i80) => (
-                                        <Fragment key={i80}>
+                                      {(v.avVids || []).map((av83, i83) => (
+                                        <Fragment key={i83}>
                                           <div
                                             role="link"
                                             tabIndex="0"
-                                            data-avi={av80?.i}
-                                            onClick={av80?.open}
-                                            aria-label={av80?.aria}
+                                            data-avi={av83?.i}
+                                            onClick={av83?.open}
+                                            aria-label={av83?.aria}
                                             style={{
                                               flex: '0 0 calc(33.333% - 7px)',
                                               scrollSnapAlign: 'start',
@@ -11613,7 +12023,7 @@ export default function VideoPrototypeView(v) {
                                               }}
                                             >
                                               <img
-                                                src={av80?.poster}
+                                                src={av83?.poster}
                                                 alt=""
                                                 draggable="false"
                                                 style={{
@@ -11624,11 +12034,11 @@ export default function VideoPrototypeView(v) {
                                                   objectFit: 'cover',
                                                 }}
                                               />
-                                              {av80?.hasClip ? (
+                                              {av83?.hasClip ? (
                                                 <>
                                                   <video
-                                                    data-av={av80?.i}
-                                                    src={av80?.clip}
+                                                    data-av={av83?.i}
+                                                    src={av83?.clip}
                                                     muted
                                                     loop
                                                     playsInline
@@ -11654,7 +12064,7 @@ export default function VideoPrototypeView(v) {
                                                   pointerEvents: 'none',
                                                 }}
                                               ></div>
-                                              {av80?.bigPlay ? (
+                                              {av83?.bigPlay ? (
                                                 <>
                                                   <span
                                                     aria-hidden="true"
@@ -11682,11 +12092,11 @@ export default function VideoPrototypeView(v) {
                                                     }}
                                                   >
                                                     <DS.Glyph name="Play" size="24" />
-                                                    {t(av80?.dur)}
+                                                    {t(av83?.dur)}
                                                   </span>
                                                 </>
                                               ) : null}
-                                              {av80?.smallDur ? (
+                                              {av83?.smallDur ? (
                                                 <>
                                                   <span
                                                     style={{
@@ -11706,7 +12116,7 @@ export default function VideoPrototypeView(v) {
                                                     }}
                                                   >
                                                     <DS.Glyph name="Play" size="16" />
-                                                    {t(av80?.dur)}
+                                                    {t(av83?.dur)}
                                                   </span>
                                                 </>
                                               ) : null}
@@ -11723,7 +12133,7 @@ export default function VideoPrototypeView(v) {
                                                   pointerEvents: 'none',
                                                 }}
                                               >
-                                                {av80?.subOn ? (
+                                                {av83?.subOn ? (
                                                   <>
                                                     <span
                                                       style={{
@@ -11737,11 +12147,11 @@ export default function VideoPrototypeView(v) {
                                                         fontWeight: '500',
                                                       }}
                                                     >
-                                                      {t(av80?.sub)}
+                                                      {t(av83?.sub)}
                                                     </span>
                                                   </>
                                                 ) : null}
-                                                {av80?.showTitle ? (
+                                                {av83?.showTitle ? (
                                                   <>
                                                     <span
                                                       style={{
@@ -11753,7 +12163,7 @@ export default function VideoPrototypeView(v) {
                                                       }}
                                                     >
                                                       {'Vidéo · '}
-                                                      {t(av80?.rub)}
+                                                      {t(av83?.rub)}
                                                     </span>
                                                     <span
                                                       style={{
@@ -11764,7 +12174,7 @@ export default function VideoPrototypeView(v) {
                                                         textWrap: 'pretty',
                                                       }}
                                                     >
-                                                      {t(av80?.title)}
+                                                      {t(av83?.title)}
                                                     </span>
                                                   </>
                                                 ) : null}
@@ -11893,12 +12303,12 @@ export default function VideoPrototypeView(v) {
                                     <DS.Title label="Articles les plus lus" linkLabel="Voir plus" showLink={v.no} />
                                   </div>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                                    {(v.dh?.plus || []).map((pl81, i81) => (
-                                      <Fragment key={i81}>
+                                    {(v.dh?.plus || []).map((pl84, i84) => (
+                                      <Fragment key={i84}>
                                         <div
                                           role="link"
                                           tabIndex="0"
-                                          onClick={pl81?.read}
+                                          onClick={pl84?.read}
                                           style={{
                                             display: 'flex',
                                             gap: '12px',
@@ -11919,7 +12329,7 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-base-enable)',
                                             }}
                                           >
-                                            {t(pl81?.n)}
+                                            {t(pl84?.n)}
                                           </span>
                                           <span
                                             style={{
@@ -11929,7 +12339,7 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-base-enable)',
                                             }}
                                           >
-                                            {t(pl81?.title)}
+                                            {t(pl84?.title)}
                                           </span>
                                         </div>
                                       </Fragment>
@@ -12001,7 +12411,7 @@ export default function VideoPrototypeView(v) {
                                 >
                                   {t(v.art?.title)}
                                 </h1>
-                                <figure style={css(`margin: ${s(v.artFigM)};`)}>
+                                <figure style={css(`margin: ${s(v.artFigM)}; display: ${s(v.artFigD)};`)}>
                                   <div
                                     style={{
                                       position: 'relative',
@@ -12020,6 +12430,7 @@ export default function VideoPrototypeView(v) {
                                           <video
                                             data-artv="1"
                                             src={v.artGv}
+                                            poster={v.artPoster}
                                             muted
                                             loop
                                             playsInline
@@ -12097,14 +12508,14 @@ export default function VideoPrototypeView(v) {
                                     `flex: 1; min-width: 0; max-width: ${s(v.artCol)}; padding: ${s(v.artBodyPad)}; font-family: var(--font-serif); font-size: ${s(v.artBodyFs)}; line-height: 1.6; color: var(--content-base-enable);`,
                                   )}
                                 >
-                                  {(v.artBlocks || []).map((b82, i82) => (
-                                    <Fragment key={i82}>
-                                      {b82?.isP ? (
+                                  {(v.artBlocks || []).map((b85, i85) => (
+                                    <Fragment key={i85}>
+                                      {b85?.isP ? (
                                         <>
-                                          <p style={{ margin: '0 0 20px' }}>{t(b82?.text)}</p>
+                                          <p style={{ margin: '0 0 20px' }}>{t(b85?.text)}</p>
                                         </>
                                       ) : null}
-                                      {b82?.isH ? (
+                                      {b85?.isH ? (
                                         <>
                                           <h2
                                             style={{
@@ -12116,11 +12527,11 @@ export default function VideoPrototypeView(v) {
                                               color: 'var(--content-base-enable)',
                                             }}
                                           >
-                                            {t(b82?.text)}
+                                            {t(b85?.text)}
                                           </h2>
                                         </>
                                       ) : null}
-                                      {b82?.isPub ? (
+                                      {b85?.isPub ? (
                                         <>
                                           <div
                                             style={css(
@@ -12131,7 +12542,7 @@ export default function VideoPrototypeView(v) {
                                           </div>
                                         </>
                                       ) : null}
-                                      {b82?.isLire ? (
+                                      {b85?.isLire ? (
                                         <>
                                           <p
                                             style={{
@@ -12154,12 +12565,12 @@ export default function VideoPrototypeView(v) {
                                                 textUnderlineOffset: '3px',
                                               }}
                                             >
-                                              {t(b82?.text)}
+                                              {t(b85?.text)}
                                             </a>
                                           </p>
                                         </>
                                       ) : null}
-                                      {b82?.isVoir ? (
+                                      {b85?.isVoir ? (
                                         <>
                                           <aside
                                             aria-label="Contenu associé : vidéo"
@@ -12185,20 +12596,20 @@ export default function VideoPrototypeView(v) {
                                             </span>
                                             <div
                                               style={css(
-                                                `position: relative; width: 100%; max-width: ${s(b82?.voir?.mw)}; aspect-ratio: ${s(b82?.voir?.ar)};`,
+                                                `position: relative; width: 100%; max-width: ${s(b85?.voir?.mw)}; aspect-ratio: ${s(b85?.voir?.ar)};`,
                                               )}
                                             >
                                               <DS.VideoCard
                                                 mode="app"
-                                                format={b82?.voir?.vfmt}
+                                                format={b85?.voir?.vfmt}
                                                 fill={true}
-                                                onClick={b82?.voir?.watch}
-                                                title={b82?.voir?.title}
-                                                rubric={b82?.voir?.vrub}
-                                                duration={b82?.voir?.dur}
-                                                still={b82?.voir?.vstill}
-                                                video={b82?.voir?.vclip}
-                                                subtitles={b82?.voir?.vsubs}
+                                                onClick={b85?.voir?.watch}
+                                                title={b85?.voir?.title}
+                                                rubric={b85?.voir?.vrub}
+                                                duration={b85?.voir?.dur}
+                                                still={b85?.voir?.vstill}
+                                                video={b85?.voir?.vclip}
+                                                subtitles={b85?.voir?.vsubs}
                                               />
                                             </div>
                                           </aside>
@@ -12225,12 +12636,12 @@ export default function VideoPrototypeView(v) {
                                           <DS.Title label="Les plus lus" linkLabel="Voir plus" showLink={v.no} />
                                         </div>
                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                                          {(v.dh?.plus || []).map((pl83, i83) => (
-                                            <Fragment key={i83}>
+                                          {(v.dh?.plus || []).map((pl86, i86) => (
+                                            <Fragment key={i86}>
                                               <div
                                                 role="link"
                                                 tabIndex="0"
-                                                onClick={pl83?.read}
+                                                onClick={pl86?.read}
                                                 style={{
                                                   display: 'flex',
                                                   gap: '12px',
@@ -12251,7 +12662,7 @@ export default function VideoPrototypeView(v) {
                                                     color: 'var(--content-base-enable)',
                                                   }}
                                                 >
-                                                  {t(pl83?.n)}
+                                                  {t(pl86?.n)}
                                                 </span>
                                                 <span
                                                   style={{
@@ -12261,7 +12672,7 @@ export default function VideoPrototypeView(v) {
                                                     color: 'var(--content-base-enable)',
                                                   }}
                                                 >
-                                                  {t(pl83?.title)}
+                                                  {t(pl86?.title)}
                                                 </span>
                                               </div>
                                             </Fragment>
@@ -12401,18 +12812,18 @@ export default function VideoPrototypeView(v) {
                                 userSelect: 'none',
                               }}
                             >
-                              {(v.mosCats || []).map((mc84, i84) => (
-                                <Fragment key={i84}>
+                              {(v.mosCats || []).map((mc87, i87) => (
+                                <Fragment key={i87}>
                                   <button
                                     role="tab"
-                                    aria-selected={mc84?.on}
-                                    aria-disabled={mc84?.dis}
-                                    onClick={mc84?.pick}
+                                    aria-selected={mc87?.on}
+                                    aria-disabled={mc87?.dis}
+                                    onClick={mc87?.pick}
                                     style={css(
-                                      `opacity: ${s(mc84?.op)}; flex: none; height: 34px; padding: 0 14px; border-radius: 9999px; border: 1px solid ${s(mc84?.bd)}; background: ${s(mc84?.bg)}; color: ${s(mc84?.fg)}; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 600; white-space: nowrap; cursor: ${s(mc84?.cur)};`,
+                                      `opacity: ${s(mc87?.op)}; flex: none; height: 34px; padding: 0 14px; border-radius: 9999px; border: 1px solid ${s(mc87?.bd)}; background: ${s(mc87?.bg)}; color: ${s(mc87?.fg)}; font-family: var(--font-sans); font-size: var(--text-sm-font-size); font-weight: 600; white-space: nowrap; cursor: ${s(mc87?.cur)};`,
                                     )}
                                   >
-                                    {t(mc84?.name)}
+                                    {t(mc87?.name)}
                                   </button>
                                 </Fragment>
                               ))}
@@ -12463,54 +12874,54 @@ export default function VideoPrototypeView(v) {
                                 gap: '48px',
                               }}
                             >
-                              {(v.mosSecs || []).map((ms85, i85) => (
-                                <Fragment key={i85}>
+                              {(v.mosSecs || []).map((ms88, i88) => (
+                                <Fragment key={i88}>
                                   <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                                    <DS.Title label={ms85?.name} linkLabel="Voir plus" showLink={v.yes} />
+                                    <DS.Title label={ms88?.name} linkLabel="Voir plus" showLink={v.yes} />
                                     <div
                                       style={css(
-                                        `display: grid; grid-template-columns: repeat(${s(ms85?.cols)}, minmax(0, 1fr)); gap: 20px 16px;`,
+                                        `display: grid; grid-template-columns: repeat(${s(ms88?.cols)}, minmax(0, 1fr)); gap: 20px 16px;`,
                                       )}
                                     >
-                                      {(ms85?.tiles || []).map((mt86, i86) => (
-                                        <Fragment key={i86}>
-                                          {mt86?.isEv ? (
+                                      {(ms88?.tiles || []).map((mt89, i89) => (
+                                        <Fragment key={i89}>
+                                          {mt89?.isEv ? (
                                             <>
                                               <div
                                                 data-mostile="1"
-                                                onClick={mt86?.open}
+                                                onClick={mt89?.open}
                                                 style={{ minWidth: '0', cursor: 'pointer' }}
                                               >
                                                 <DS.VideoCard
                                                   mode="desktop"
                                                   format="normal"
-                                                  type={mt86?.vType}
-                                                  tag={mt86?.vTag}
-                                                  title={mt86?.vTitle}
-                                                  meta={mt86?.vMeta}
-                                                  duration={mt86?.dur}
-                                                  still={mt86?.vStill}
-                                                  video={mt86?.vClip}
+                                                  type={mt89?.vType}
+                                                  tag={mt89?.vTag}
+                                                  title={mt89?.vTitle}
+                                                  meta={mt89?.vMeta}
+                                                  duration={mt89?.dur}
+                                                  still={mt89?.vStill}
+                                                  video={mt89?.vClip}
                                                 />
                                               </div>
                                             </>
                                           ) : null}
-                                          {mt86?.notEv ? (
+                                          {mt89?.notEv ? (
                                             <>
                                               <button
                                                 data-mostile="1"
-                                                data-fake={mt86?.fake}
-                                                onClick={mt86?.open}
-                                                aria-label={mt86?.aria}
+                                                data-fake={mt89?.fake}
+                                                onClick={mt89?.open}
+                                                aria-label={mt89?.aria}
                                                 style={css(
-                                                  `position: relative; display: block; aspect-ratio: ${s(mt86?.ar)}; padding: 0; border: 0; box-shadow: ${s(mt86?.bd)}; border-radius: 6px; overflow: hidden; background: var(--background-static-dark-raised); cursor: ${s(mt86?.cur)}; text-align: left;`,
+                                                  `position: relative; display: block; aspect-ratio: ${s(mt89?.ar)}; padding: 0; border: 0; box-shadow: ${s(mt89?.bd)}; border-radius: 6px; overflow: hidden; background: var(--background-static-dark-raised); cursor: ${s(mt89?.cur)}; text-align: left;`,
                                                 )}
                                               >
                                                 <img
-                                                  src={mt86?.img}
+                                                  src={mt89?.img}
                                                   alt=""
                                                   draggable="false"
-                                                  className={mt86?.kb}
+                                                  className={mt89?.kb}
                                                   style={{
                                                     position: 'absolute',
                                                     inset: '0',
@@ -12519,11 +12930,11 @@ export default function VideoPrototypeView(v) {
                                                     objectFit: 'cover',
                                                   }}
                                                 />
-                                                {mt86?.hasClip ? (
+                                                {mt89?.hasClip ? (
                                                   <>
                                                     <video
                                                       data-mosv="1"
-                                                      src={mt86?.clip}
+                                                      src={mt89?.clip}
                                                       muted
                                                       loop
                                                       playsInline
@@ -12544,7 +12955,7 @@ export default function VideoPrototypeView(v) {
                                                 <span
                                                   aria-hidden="true"
                                                   style={css(
-                                                    `position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%); opacity: ${s(mt86?.grad)};`,
+                                                    `position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%); opacity: ${s(mt89?.grad)};`,
                                                   )}
                                                 ></span>
                                                 <span
@@ -12566,7 +12977,7 @@ export default function VideoPrototypeView(v) {
                                                   }}
                                                 >
                                                   <DS.Glyph name="Play" size="16" />
-                                                  {t(mt86?.dur)}
+                                                  {t(mt89?.dur)}
                                                 </span>
                                                 <span
                                                   style={{
@@ -12585,7 +12996,7 @@ export default function VideoPrototypeView(v) {
                                                     overflow: 'hidden',
                                                   }}
                                                 >
-                                                  {t(mt86?.title)}
+                                                  {t(mt89?.title)}
                                                   <span
                                                     style={{
                                                       display: 'block',
@@ -12596,17 +13007,17 @@ export default function VideoPrototypeView(v) {
                                                       opacity: '.8',
                                                     }}
                                                   >
-                                                    {t(mt86?.meta)}
+                                                    {t(mt89?.meta)}
                                                   </span>
                                                 </span>
-                                                {mt86?.hasBadge ? (
+                                                {mt89?.hasBadge ? (
                                                   <>
                                                     <span
                                                       style={css(
-                                                        `position: absolute; right: 8px; top: 8px; height: 24px; padding: 0 8px; border-radius: 4px; background: ${s(mt86?.badgeBg)}; color: var(--content-static-light); font-family: var(--font-sans); font-size: var(--text-xs-font-size); font-weight: 600; letter-spacing: .04em; display: flex; align-items: center;`,
+                                                        `position: absolute; right: 8px; top: 8px; height: 24px; padding: 0 8px; border-radius: 4px; background: ${s(mt89?.badgeBg)}; color: var(--content-static-light); font-family: var(--font-sans); font-size: var(--text-xs-font-size); font-weight: 600; letter-spacing: .04em; display: flex; align-items: center;`,
                                                       )}
                                                     >
-                                                      {t(mt86?.badge)}
+                                                      {t(mt89?.badge)}
                                                     </span>
                                                   </>
                                                 ) : null}
@@ -12630,12 +13041,12 @@ export default function VideoPrototypeView(v) {
                                 `max-width: ${s(v.mosMax)}; margin: 0 auto; display: grid; grid-template-columns: ${s(v.mosCols)}; gap: ${s(v.mosGap)};`,
                               )}
                             >
-                              {(v.mosTiles || []).map((mt87, i87) => (
-                                <Fragment key={i87}>
+                              {(v.mosTiles || []).map((mt90, i90) => (
+                                <Fragment key={i90}>
                                   <button
                                     data-mostile="1"
-                                    onClick={mt87?.open}
-                                    aria-label={mt87?.aria}
+                                    onClick={mt90?.open}
+                                    aria-label={mt90?.aria}
                                     style={{
                                       position: 'relative',
                                       display: 'block',
@@ -12650,10 +13061,10 @@ export default function VideoPrototypeView(v) {
                                     }}
                                   >
                                     <img
-                                      src={mt87?.img}
+                                      src={mt90?.img}
                                       alt=""
                                       draggable="false"
-                                      className={mt87?.kb}
+                                      className={mt90?.kb}
                                       style={{
                                         position: 'absolute',
                                         inset: '0',
@@ -12662,11 +13073,11 @@ export default function VideoPrototypeView(v) {
                                         objectFit: 'cover',
                                       }}
                                     />
-                                    {mt87?.hasClip ? (
+                                    {mt90?.hasClip ? (
                                       <>
                                         <video
                                           data-mosv="1"
-                                          src={mt87?.clip}
+                                          src={mt90?.clip}
                                           muted
                                           loop
                                           playsInline
@@ -12712,7 +13123,7 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     >
                                       <DS.Glyph name="Play" size="16" />
-                                      {t(mt87?.dur)}
+                                      {t(mt90?.dur)}
                                     </span>
                                     <span
                                       style={{
@@ -12731,7 +13142,7 @@ export default function VideoPrototypeView(v) {
                                         overflow: 'hidden',
                                       }}
                                     >
-                                      {t(mt87?.title)}
+                                      {t(mt90?.title)}
                                       <span
                                         style={{
                                           display: 'block',
@@ -12742,7 +13153,7 @@ export default function VideoPrototypeView(v) {
                                           opacity: '.8',
                                         }}
                                       >
-                                        {t(mt87?.meta)}
+                                        {t(mt90?.meta)}
                                       </span>
                                     </span>
                                   </button>
@@ -12840,8 +13251,8 @@ export default function VideoPrototypeView(v) {
                                 </button>
                               </div>
                               <div style={{ display: 'flex', gap: '6px' }}>
-                                {(v.revSegs || []).map((sg88, i88) => (
-                                  <Fragment key={i88}>
+                                {(v.revSegs || []).map((sg91, i91) => (
+                                  <Fragment key={i91}>
                                     <span
                                       style={{
                                         flex: '1',
@@ -12852,18 +13263,18 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     >
                                       <span
-                                        className={sg88?.cls}
+                                        className={sg91?.cls}
                                         style={css(
-                                          `display: block; height: 4px; width: ${s(sg88?.w)}; background: var(--content-static-light);`,
+                                          `display: block; height: 4px; width: ${s(sg91?.w)}; background: var(--content-static-light);`,
                                         )}
                                       ></span>
                                     </span>
                                   </Fragment>
                                 ))}
                               </div>
-                              {(v.revItems || []).map((ri89, i89) => (
-                                <Fragment key={i89}>
-                                  {ri89?.on ? (
+                              {(v.revItems || []).map((ri92, i92) => (
+                                <Fragment key={i92}>
+                                  {ri92?.on ? (
                                     <>
                                       <div
                                         style={{
@@ -12884,10 +13295,10 @@ export default function VideoPrototypeView(v) {
                                             cursor: 'pointer',
                                           }}
                                         >
-                                          <div className={`lt-mont ${s(ri89?.fx)}`}>
-                                            <img src={ri89?.s1} alt="" className="lt-m1" />
-                                            <img src={ri89?.s2} alt="" className="lt-m2" />
-                                            <img src={ri89?.s3} alt="" className="lt-m3" />
+                                          <div className={`lt-mont ${s(ri92?.fx)}`}>
+                                            <img src={ri92?.s1} alt="" className="lt-m1" />
+                                            <img src={ri92?.s2} alt="" className="lt-m2" />
+                                            <img src={ri92?.s3} alt="" className="lt-m3" />
                                             <span className="lt-fxl" aria-hidden="true"></span>
                                           </div>
                                         </div>
@@ -12914,9 +13325,9 @@ export default function VideoPrototypeView(v) {
                                               alignItems: 'center',
                                             }}
                                           >
-                                            {t(ri89?.n)}
+                                            {t(ri92?.n)}
                                             {' · '}
-                                            {t(ri89?.rub)}
+                                            {t(ri92?.rub)}
                                           </span>
                                           <span
                                             style={{
@@ -12927,7 +13338,7 @@ export default function VideoPrototypeView(v) {
                                               textWrap: 'pretty',
                                             }}
                                           >
-                                            {t(ri89?.title)}
+                                            {t(ri92?.title)}
                                           </span>
                                           <span
                                             style={{
@@ -12936,12 +13347,12 @@ export default function VideoPrototypeView(v) {
                                               opacity: '.9',
                                             }}
                                           >
-                                            {t(ri89?.text)}
+                                            {t(ri92?.text)}
                                           </span>
                                           <span style={{ flex: '1' }}></span>
                                           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                                             <span className="lt-lightbtn" style={{ display: 'flex' }}>
-                                              <DS.Button variant="secondary" size="sm" onClick={ri89?.read}>
+                                              <DS.Button variant="secondary" size="sm" onClick={ri92?.read}>
                                                 {'Lire l’article'}
                                               </DS.Button>
                                             </span>
@@ -12999,22 +13410,22 @@ export default function VideoPrototypeView(v) {
                                   gap: '12px',
                                 }}
                               >
-                                {(v.revItems || []).map((ri90, i90) => (
-                                  <Fragment key={i90}>
+                                {(v.revItems || []).map((ri93, i93) => (
+                                  <Fragment key={i93}>
                                     <button
-                                      onClick={ri90?.go}
-                                      aria-current={ri90?.cur}
+                                      onClick={ri93?.go}
+                                      aria-current={ri93?.cur}
                                       style={css(
-                                        `display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--content-static-light); font-family: var(--font-sans); text-align: left; cursor: pointer; opacity: ${s(ri90?.op)};`,
+                                        `display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--content-static-light); font-family: var(--font-sans); text-align: left; cursor: pointer; opacity: ${s(ri93?.op)};`,
                                       )}
                                     >
                                       <span
                                         style={css(
-                                          `position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; outline: 2px solid ${s(ri90?.ring)}; outline-offset: 2px;`,
+                                          `position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; outline: 2px solid ${s(ri93?.ring)}; outline-offset: 2px;`,
                                         )}
                                       >
                                         <img
-                                          src={ri90?.s1}
+                                          src={ri93?.s1}
                                           alt=""
                                           style={{
                                             position: 'absolute',
@@ -13033,9 +13444,9 @@ export default function VideoPrototypeView(v) {
                                           opacity: '.75',
                                         }}
                                       >
-                                        {t(ri90?.n)}
+                                        {t(ri93?.n)}
                                         {' · '}
-                                        {t(ri90?.rub)}
+                                        {t(ri93?.rub)}
                                       </span>
                                       <span
                                         style={{
@@ -13044,7 +13455,7 @@ export default function VideoPrototypeView(v) {
                                           lineHeight: '1.3',
                                         }}
                                       >
-                                        {t(ri90?.title)}
+                                        {t(ri93?.title)}
                                       </span>
                                     </button>
                                   </Fragment>
@@ -13056,15 +13467,15 @@ export default function VideoPrototypeView(v) {
                       ) : null}
                       {v.notDesk ? (
                         <>
-                          {(v.revItems || []).map((ri91, i91) => (
-                            <Fragment key={i91}>
-                              {ri91?.on ? (
+                          {(v.revItems || []).map((ri94, i94) => (
+                            <Fragment key={i94}>
+                              {ri94?.on ? (
                                 <>
                                   <div className="lt-in" style={{ position: 'absolute', inset: '0' }}>
-                                    <div className={`lt-mont ${s(ri91?.fx)}`}>
-                                      <img src={ri91?.s1} alt="" className="lt-m1" />
-                                      <img src={ri91?.s2} alt="" className="lt-m2" />
-                                      <img src={ri91?.s3} alt="" className="lt-m3" />
+                                    <div className={`lt-mont ${s(ri94?.fx)}`}>
+                                      <img src={ri94?.s1} alt="" className="lt-m1" />
+                                      <img src={ri94?.s2} alt="" className="lt-m2" />
+                                      <img src={ri94?.s3} alt="" className="lt-m3" />
                                       <span className="lt-fxl" aria-hidden="true"></span>
                                     </div>
                                     <span
@@ -13102,9 +13513,9 @@ export default function VideoPrototypeView(v) {
                                           alignItems: 'center',
                                         }}
                                       >
-                                        {t(ri91?.n)}
+                                        {t(ri94?.n)}
                                         {' · '}
-                                        {t(ri91?.rub)}
+                                        {t(ri94?.rub)}
                                       </span>
                                       <span
                                         style={{
@@ -13115,7 +13526,7 @@ export default function VideoPrototypeView(v) {
                                           textWrap: 'pretty',
                                         }}
                                       >
-                                        {t(ri91?.title)}
+                                        {t(ri94?.title)}
                                       </span>
                                       <span
                                         style={{
@@ -13125,10 +13536,10 @@ export default function VideoPrototypeView(v) {
                                           opacity: '.92',
                                         }}
                                       >
-                                        {t(ri91?.text)}
+                                        {t(ri94?.text)}
                                       </span>
                                       <div data-theme="dark" style={{ display: 'flex', paddingTop: '4px' }}>
-                                        <DS.Button variant="secondary" size="sm" onClick={ri91?.read}>
+                                        <DS.Button variant="secondary" size="sm" onClick={ri94?.read}>
                                           {'Lire l’article'}
                                         </DS.Button>
                                       </div>
@@ -13178,8 +13589,8 @@ export default function VideoPrototypeView(v) {
                             }}
                           >
                             <div style={{ display: 'flex', gap: '4px' }}>
-                              {(v.revSegs || []).map((sg92, i92) => (
-                                <Fragment key={i92}>
+                              {(v.revSegs || []).map((sg95, i95) => (
+                                <Fragment key={i95}>
                                   <span
                                     style={{
                                       flex: '1',
@@ -13190,9 +13601,9 @@ export default function VideoPrototypeView(v) {
                                     }}
                                   >
                                     <span
-                                      className={sg92?.cls}
+                                      className={sg95?.cls}
                                       style={css(
-                                        `display: block; height: 3px; width: ${s(sg92?.w)}; background: var(--content-static-light);`,
+                                        `display: block; height: 3px; width: ${s(sg95?.w)}; background: var(--content-static-light);`,
                                       )}
                                     ></span>
                                   </span>
@@ -13261,43 +13672,43 @@ export default function VideoPrototypeView(v) {
                           `position: absolute; inset: 0; transform: translateY(${s(v.stackY)}); transition: transform .38s cubic-bezier(.2,.8,.2,1);`,
                         )}
                       >
-                        {(v.slides || []).map((v93, i93) => (
-                          <Fragment key={i93}>
+                        {(v.slides || []).map((v96, i96) => (
+                          <Fragment key={i96}>
                             <div data-slide="1" style={{ position: 'relative', height: '100%', overflow: 'hidden' }}>
-                              {v93?.tall ? (
+                              {v96?.tall ? (
                                 <>
                                   <img
-                                    src={v93?.img}
+                                    src={v96?.img}
                                     alt=""
                                     draggable="false"
-                                    className={`${s(v93?.kb)} lt-media`}
+                                    className={`${s(v96?.kb)} lt-media`}
                                     style={css(
                                       `position: absolute; top: 0; bottom: 0; left: ${s(v.mediaL)}; width: ${s(v.mediaW)}; height: 100%; object-fit: cover;`,
                                     )}
                                   />
                                 </>
                               ) : null}
-                              {v93?.isGta ? (
+                              {v96?.isGta ? (
                                 <>
                                   <video
                                     data-short="1"
                                     className="lt-media"
-                                    data-on={v93?.onStr}
-                                    src={v93?.clipV}
+                                    data-on={v96?.onStr}
+                                    src={v96?.clipV}
                                     loop
                                     playsInline
                                     muted
                                     preload="metadata"
                                     style={css(
-                                      `position: absolute; top: 0; bottom: 0; left: ${s(v.mediaL)}; width: ${s(v.mediaW)}; height: 100%; object-fit: ${s(v93?.clipFit)}; background: var(--background-static-dark-raised);`,
+                                      `position: absolute; top: 0; bottom: 0; left: ${s(v.mediaL)}; width: ${s(v.mediaW)}; height: 100%; object-fit: ${s(v96?.clipFit)}; background: var(--background-static-dark-raised);`,
                                     )}
                                   ></video>
                                 </>
                               ) : null}
-                              {v93?.wide ? (
+                              {v96?.wide ? (
                                 <>
                                   <img
-                                    src={v93?.img}
+                                    src={v96?.img}
                                     alt=""
                                     draggable="false"
                                     style={{
@@ -13321,16 +13732,16 @@ export default function VideoPrototypeView(v) {
                                     }}
                                   >
                                     <img
-                                      src={v93?.img}
+                                      src={v96?.img}
                                       alt=""
                                       draggable="false"
-                                      className={v93?.kb}
+                                      className={v96?.kb}
                                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                     />
                                   </div>
                                 </>
                               ) : null}
-                              {v93?.sprite ? (
+                              {v96?.sprite ? (
                                 <>
                                   <div
                                     aria-hidden="true"
@@ -13347,11 +13758,11 @@ export default function VideoPrototypeView(v) {
                                     }}
                                   >
                                     <img
-                                      src={v93?.img}
+                                      src={v96?.img}
                                       alt=""
                                       draggable="false"
                                       style={css(
-                                        `position: absolute; width: 800%; height: 800%; max-width: none; left: ${s(v93?.sx)}; top: ${s(v93?.sy)};`,
+                                        `position: absolute; width: 800%; height: 800%; max-width: none; left: ${s(v96?.sx)}; top: ${s(v96?.sy)};`,
                                       )}
                                     />
                                   </div>
@@ -13366,20 +13777,20 @@ export default function VideoPrototypeView(v) {
                                       overflow: 'hidden',
                                     }}
                                   >
-                                    <div className={v93?.kb} style={{ position: 'absolute', inset: '0' }}>
+                                    <div className={v96?.kb} style={{ position: 'absolute', inset: '0' }}>
                                       <img
-                                        src={v93?.img}
+                                        src={v96?.img}
                                         alt=""
                                         draggable="false"
                                         style={css(
-                                          `position: absolute; width: 800%; height: 800%; max-width: none; left: ${s(v93?.sx)}; top: ${s(v93?.sy)};`,
+                                          `position: absolute; width: 800%; height: 800%; max-width: none; left: ${s(v96?.sx)}; top: ${s(v96?.sy)};`,
                                         )}
                                       />
                                     </div>
                                   </div>
                                 </>
                               ) : null}
-                              {v93?.adOn ? (
+                              {v96?.adOn ? (
                                 <>
                                   <div
                                     role="region"
@@ -13406,7 +13817,7 @@ export default function VideoPrototypeView(v) {
                                   </div>
                                 </>
                               ) : null}
-                              {v93?.adOn ? (
+                              {v96?.adOn ? (
                                 <>
                                   <div
                                     style={{
@@ -13496,7 +13907,7 @@ export default function VideoPrototypeView(v) {
                                     'linear-gradient(180deg, color-mix(in srgb, var(--background-static-dark-raised) 60%, transparent) 0%, transparent 22%, transparent 48%, color-mix(in srgb, var(--background-static-dark-raised) 90%, transparent) 100%)',
                                 }}
                               ></div>
-                              {v93?.active ? (
+                              {v96?.active ? (
                                 <>
                                   <div
                                     data-scrub="1"
@@ -13527,7 +13938,7 @@ export default function VideoPrototypeView(v) {
                                   </div>
                                 </>
                               ) : null}
-                              {v93?.subOn ? (
+                              {v96?.subOn ? (
                                 <>
                                   {v.subWide ? (
                                     <>
@@ -13550,7 +13961,7 @@ export default function VideoPrototypeView(v) {
                                             WebkitBoxDecorationBreak: 'clone',
                                           }}
                                         >
-                                          {t(v93?.sub)}
+                                          {t(v96?.sub)}
                                         </span>
                                       </span>
                                     </>
@@ -13563,7 +13974,7 @@ export default function VideoPrototypeView(v) {
                                   `position: absolute; left: ${s(v.rtextL)}; right: ${s(v.textR)}; transition: left .25s ease; max-width: ${s(v.textMax)}; bottom: ${s(v.textBottom)}px; display: flex; flex-direction: column; gap: 10px;`,
                                 )}
                               >
-                                {v93?.subIn ? (
+                                {v96?.subIn ? (
                                   <>
                                     <span
                                       style={{
@@ -13577,11 +13988,11 @@ export default function VideoPrototypeView(v) {
                                         fontWeight: '500',
                                       }}
                                     >
-                                      {t(v93?.sub)}
+                                      {t(v96?.sub)}
                                     </span>
                                   </>
                                 ) : null}
-                                {v93?.hasSponsor ? (
+                                {v96?.hasSponsor ? (
                                   <>
                                     <span
                                       style={{
@@ -13593,7 +14004,7 @@ export default function VideoPrototypeView(v) {
                                       }}
                                     >
                                       {'ⓘ '}
-                                      {t(v93?.sponsor)}
+                                      {t(v96?.sponsor)}
                                     </span>
                                   </>
                                 ) : null}
@@ -13606,7 +14017,7 @@ export default function VideoPrototypeView(v) {
                                     paddingTop: '4px',
                                   }}
                                 >
-                                  {v93?.hasLong ? (
+                                  {v96?.hasLong ? (
                                     <>
                                       <span
                                         style={{
@@ -13616,34 +14027,34 @@ export default function VideoPrototypeView(v) {
                                         }}
                                       >
                                         {'Ce court est tiré du grand format « '}
-                                        {t(v93?.longTitle)}
+                                        {t(v96?.longTitle)}
                                         {' » · '}
-                                        {t(v93?.longDur)}
+                                        {t(v96?.longDur)}
                                       </span>
                                     </>
                                   ) : null}
                                   <div data-theme="dark" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                                    {v93?.hasHoriz ? (
+                                    {v96?.hasHoriz ? (
                                       <>
-                                        <DS.Button variant="filled" size="sm" onClick={v93?.openHoriz}>
+                                        <DS.Button variant="filled" size="sm" onClick={v96?.openHoriz}>
                                           {'Voir la vidéo · '}
-                                          {t(v93?.horizDur)}
+                                          {t(v96?.horizDur)}
                                         </DS.Button>
                                       </>
                                     ) : null}
-                                    {v93?.hasLong ? (
+                                    {v96?.hasLong ? (
                                       <>
                                         <span className="lt-lightbtn" style={{ display: 'flex' }}>
-                                          <DS.Button variant="secondary" size="sm" onClick={v93?.openLong}>
+                                          <DS.Button variant="secondary" size="sm" onClick={v96?.openLong}>
                                             {'Grand format'}
                                           </DS.Button>
                                         </span>
                                       </>
                                     ) : null}
-                                    {v93?.hasArt ? (
+                                    {v96?.hasArt ? (
                                       <>
                                         <span className="lt-lightbtn" style={{ display: 'flex' }}>
-                                          <DS.Button variant="secondary" size="sm" onClick={v93?.readArt}>
+                                          <DS.Button variant="secondary" size="sm" onClick={v96?.readArt}>
                                             {'Lire l’article'}
                                           </DS.Button>
                                         </span>
@@ -14108,9 +14519,9 @@ export default function VideoPrototypeView(v) {
                                 maskImage: 'linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent)',
                               }}
                             >
-                              {(v.cats || []).map((c94, i94) => (
-                                <Fragment key={i94}>
-                                  {c94?.newDay ? (
+                              {(v.cats || []).map((c97, i97) => (
+                                <Fragment key={i97}>
+                                  {c97?.newDay ? (
                                     <>
                                       <span
                                         style={{
@@ -14126,15 +14537,15 @@ export default function VideoPrototypeView(v) {
                                           opacity: '.7',
                                         }}
                                       >
-                                        {t(c94?.dayLabel)}
+                                        {t(c97?.dayLabel)}
                                       </span>
                                     </>
                                   ) : null}
                                   <button
-                                    onClick={c94?.pick}
-                                    aria-label={c94?.aria}
-                                    aria-current={c94?.current}
-                                    title={c94?.name}
+                                    onClick={c97?.pick}
+                                    aria-label={c97?.aria}
+                                    aria-current={c97?.current}
+                                    title={c97?.name}
                                     style={{
                                       flex: 'none',
                                       display: 'flex',
@@ -14151,12 +14562,12 @@ export default function VideoPrototypeView(v) {
                                   >
                                     <span
                                       style={css(
-                                        `flex: none; display: block; width: ${s(c94?.tw)}; height: ${s(c94?.th)}; border-radius: 2px; background: ${s(c94?.tc)}; transition: height .2s ease;`,
+                                        `flex: none; display: block; width: ${s(c97?.tw)}; height: ${s(c97?.th)}; border-radius: 2px; background: ${s(c97?.tc)}; transition: height .2s ease;`,
                                       )}
                                     ></span>
                                     <span
                                       style={css(
-                                        `font-size: ${s(c94?.fs)}; line-height: 1.3; font-weight: ${s(c94?.fw)}; color: ${s(c94?.fg)}; background: ${s(c94?.bg)}; border-radius: 11px; padding: ${s(c94?.pad)}; transition: all .2s ease; min-width: 0;`,
+                                        `font-size: ${s(c97?.fs)}; line-height: 1.3; font-weight: ${s(c97?.fw)}; color: ${s(c97?.fg)}; background: ${s(c97?.bg)}; border-radius: 11px; padding: ${s(c97?.pad)}; transition: all .2s ease; min-width: 0;`,
                                       )}
                                     >
                                       <span
@@ -14169,7 +14580,7 @@ export default function VideoPrototypeView(v) {
                                           textWrap: 'pretty',
                                         }}
                                       >
-                                        {t(c94?.name)}
+                                        {t(c97?.name)}
                                       </span>
                                     </span>
                                   </button>
@@ -14416,14 +14827,14 @@ export default function VideoPrototypeView(v) {
                         >
                           {'Chapitres'}
                         </h2>
-                        {(v.longChaps || []).map((ch95, i95) => (
-                          <Fragment key={i95}>
+                        {(v.longChaps || []).map((ch98, i98) => (
+                          <Fragment key={i98}>
                             <button
-                              onClick={ch95?.go}
-                              aria-label={ch95?.aria}
-                              aria-current={ch95?.on}
+                              onClick={ch98?.go}
+                              aria-label={ch98?.aria}
+                              aria-current={ch98?.on}
                               style={css(
-                                `width: 100%; text-align: left; background: transparent; border: 0; font-family: var(--font-sans); display: flex; gap: 12px; align-items: center; padding: 12px 0 12px 10px; border-bottom: 1px solid var(--border-secondary-enable); border-left: 2px solid ${s(ch95?.mark)}; font-size: var(--text-sm-font-size); line-height: var(--text-sm-line-height); text-decoration: none; color: ${s(ch95?.col)}; font-weight: ${s(ch95?.weight)}; cursor: pointer;`,
+                                `width: 100%; text-align: left; background: transparent; border: 0; font-family: var(--font-sans); display: flex; gap: 12px; align-items: center; padding: 12px 0 12px 10px; border-bottom: 1px solid var(--border-secondary-enable); border-left: 2px solid ${s(ch98?.mark)}; font-size: var(--text-sm-font-size); line-height: var(--text-sm-line-height); text-decoration: none; color: ${s(ch98?.col)}; font-weight: ${s(ch98?.weight)}; cursor: pointer;`,
                               )}
                             >
                               <span
@@ -14433,10 +14844,10 @@ export default function VideoPrototypeView(v) {
                                   fontVariantNumeric: 'tabular-nums',
                                 }}
                               >
-                                {t(ch95?.t)}
+                                {t(ch98?.t)}
                               </span>
-                              <span style={{ flex: '1' }}>{t(ch95?.label)}</span>
-                              <DS.Glyph name={ch95?.icon} size="16" />
+                              <span style={{ flex: '1' }}>{t(ch98?.label)}</span>
+                              <DS.Glyph name={ch98?.icon} size="16" />
                             </button>
                           </Fragment>
                         ))}
@@ -14990,9 +15401,9 @@ export default function VideoPrototypeView(v) {
                                 maskImage: 'linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent)',
                               }}
                             >
-                              {(v.cats || []).map((c96, i96) => (
-                                <Fragment key={i96}>
-                                  {c96?.newDay ? (
+                              {(v.cats || []).map((c99, i99) => (
+                                <Fragment key={i99}>
+                                  {c99?.newDay ? (
                                     <>
                                       <span
                                         style={{
@@ -15008,15 +15419,15 @@ export default function VideoPrototypeView(v) {
                                           opacity: '.7',
                                         }}
                                       >
-                                        {t(c96?.dayLabel)}
+                                        {t(c99?.dayLabel)}
                                       </span>
                                     </>
                                   ) : null}
                                   <button
-                                    onClick={c96?.pick}
-                                    aria-label={c96?.aria}
-                                    aria-current={c96?.current}
-                                    title={c96?.name}
+                                    onClick={c99?.pick}
+                                    aria-label={c99?.aria}
+                                    aria-current={c99?.current}
+                                    title={c99?.name}
                                     style={{
                                       flex: 'none',
                                       display: 'flex',
@@ -15033,12 +15444,12 @@ export default function VideoPrototypeView(v) {
                                   >
                                     <span
                                       style={css(
-                                        `flex: none; display: block; width: ${s(c96?.tw)}; height: ${s(c96?.th)}; border-radius: 2px; background: ${s(c96?.tc)}; transition: height .2s ease;`,
+                                        `flex: none; display: block; width: ${s(c99?.tw)}; height: ${s(c99?.th)}; border-radius: 2px; background: ${s(c99?.tc)}; transition: height .2s ease;`,
                                       )}
                                     ></span>
                                     <span
                                       style={css(
-                                        `font-size: ${s(c96?.fs)}; line-height: 1.3; font-weight: ${s(c96?.fw)}; color: ${s(c96?.fg)}; background: ${s(c96?.bg)}; border-radius: 11px; padding: ${s(c96?.pad)}; transition: all .2s ease; min-width: 0;`,
+                                        `font-size: ${s(c99?.fs)}; line-height: 1.3; font-weight: ${s(c99?.fw)}; color: ${s(c99?.fg)}; background: ${s(c99?.bg)}; border-radius: 11px; padding: ${s(c99?.pad)}; transition: all .2s ease; min-width: 0;`,
                                       )}
                                     >
                                       <span
@@ -15051,7 +15462,7 @@ export default function VideoPrototypeView(v) {
                                           textWrap: 'pretty',
                                         }}
                                       >
-                                        {t(c96?.name)}
+                                        {t(c99?.name)}
                                       </span>
                                     </span>
                                   </button>
@@ -15643,9 +16054,9 @@ export default function VideoPrototypeView(v) {
                                 maskImage: 'linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent)',
                               }}
                             >
-                              {(v.cats || []).map((c97, i97) => (
-                                <Fragment key={i97}>
-                                  {c97?.newDay ? (
+                              {(v.cats || []).map((c100, i100) => (
+                                <Fragment key={i100}>
+                                  {c100?.newDay ? (
                                     <>
                                       <span
                                         style={{
@@ -15661,15 +16072,15 @@ export default function VideoPrototypeView(v) {
                                           opacity: '.7',
                                         }}
                                       >
-                                        {t(c97?.dayLabel)}
+                                        {t(c100?.dayLabel)}
                                       </span>
                                     </>
                                   ) : null}
                                   <button
-                                    onClick={c97?.pick}
-                                    aria-label={c97?.aria}
-                                    aria-current={c97?.current}
-                                    title={c97?.name}
+                                    onClick={c100?.pick}
+                                    aria-label={c100?.aria}
+                                    aria-current={c100?.current}
+                                    title={c100?.name}
                                     style={{
                                       flex: 'none',
                                       display: 'flex',
@@ -15686,12 +16097,12 @@ export default function VideoPrototypeView(v) {
                                   >
                                     <span
                                       style={css(
-                                        `flex: none; display: block; width: ${s(c97?.tw)}; height: ${s(c97?.th)}; border-radius: 2px; background: ${s(c97?.tc)}; transition: height .2s ease;`,
+                                        `flex: none; display: block; width: ${s(c100?.tw)}; height: ${s(c100?.th)}; border-radius: 2px; background: ${s(c100?.tc)}; transition: height .2s ease;`,
                                       )}
                                     ></span>
                                     <span
                                       style={css(
-                                        `font-size: ${s(c97?.fs)}; line-height: 1.3; font-weight: ${s(c97?.fw)}; color: ${s(c97?.fg)}; background: ${s(c97?.bg)}; border-radius: 11px; padding: ${s(c97?.pad)}; transition: all .2s ease; min-width: 0;`,
+                                        `font-size: ${s(c100?.fs)}; line-height: 1.3; font-weight: ${s(c100?.fw)}; color: ${s(c100?.fg)}; background: ${s(c100?.bg)}; border-radius: 11px; padding: ${s(c100?.pad)}; transition: all .2s ease; min-width: 0;`,
                                       )}
                                     >
                                       <span
@@ -15704,7 +16115,7 @@ export default function VideoPrototypeView(v) {
                                           textWrap: 'pretty',
                                         }}
                                       >
-                                        {t(c97?.name)}
+                                        {t(c100?.name)}
                                       </span>
                                     </span>
                                   </button>
@@ -16132,14 +16543,14 @@ export default function VideoPrototypeView(v) {
                             >
                               {t(v.longCurCh)}
                             </span>
-                            {(v.longChaps || []).map((ch98, i98) => (
-                              <Fragment key={i98}>
+                            {(v.longChaps || []).map((ch101, i101) => (
+                              <Fragment key={i101}>
                                 <button
-                                  onClick={ch98?.go}
-                                  aria-label={ch98?.aria}
-                                  title={ch98?.label}
+                                  onClick={ch101?.go}
+                                  aria-label={ch101?.aria}
+                                  title={ch101?.label}
                                   style={css(
-                                    `flex: ${s(ch98?.grow)} 1 0; height: 24px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; cursor: pointer;`,
+                                    `flex: ${s(ch101?.grow)} 1 0; height: 24px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; cursor: pointer;`,
                                   )}
                                 >
                                   <span
@@ -16154,7 +16565,7 @@ export default function VideoPrototypeView(v) {
                                   >
                                     <span
                                       style={css(
-                                        `display: block; height: 100%; width: ${s(ch98?.fill)}; background: var(--content-static-light);`,
+                                        `display: block; height: 100%; width: ${s(ch101?.fill)}; background: var(--content-static-light);`,
                                       )}
                                     ></span>
                                   </span>
@@ -16291,14 +16702,14 @@ export default function VideoPrototypeView(v) {
                                   {t(v.long?.total)}
                                 </span>
                               </div>
-                              {(v.longChaps || []).map((ch99, i99) => (
-                                <Fragment key={i99}>
+                              {(v.longChaps || []).map((ch102, i102) => (
+                                <Fragment key={i102}>
                                   <button
-                                    onClick={ch99?.go}
-                                    aria-label={ch99?.aria}
-                                    aria-current={ch99?.on}
+                                    onClick={ch102?.go}
+                                    aria-label={ch102?.aria}
+                                    aria-current={ch102?.on}
                                     style={css(
-                                      `width: 100%; display: flex; gap: 12px; align-items: center; padding: 12px 16px; border: 0; border-left: 3px solid ${s(ch99?.mark)}; background: ${s(ch99?.bgD)}; color: var(--content-static-light); font-family: var(--font-sans); text-align: left; cursor: pointer;`,
+                                      `width: 100%; display: flex; gap: 12px; align-items: center; padding: 12px 16px; border: 0; border-left: 3px solid ${s(ch102?.mark)}; background: ${s(ch102?.bgD)}; color: var(--content-static-light); font-family: var(--font-sans); text-align: left; cursor: pointer;`,
                                     )}
                                   >
                                     <span
@@ -16309,16 +16720,16 @@ export default function VideoPrototypeView(v) {
                                         fontVariantNumeric: 'tabular-nums',
                                       }}
                                     >
-                                      {t(ch99?.t)}
+                                      {t(ch102?.t)}
                                     </span>
                                     <span
                                       style={css(
-                                        `flex: 1; font-size: var(--text-sm-font-size); line-height: var(--text-sm-line-height); font-weight: ${s(ch99?.weight)};`,
+                                        `flex: 1; font-size: var(--text-sm-font-size); line-height: var(--text-sm-line-height); font-weight: ${s(ch102?.weight)};`,
                                       )}
                                     >
-                                      {t(ch99?.label)}
+                                      {t(ch102?.label)}
                                     </span>
-                                    <DS.Glyph name={ch99?.icon} size="16" />
+                                    <DS.Glyph name={ch102?.icon} size="16" />
                                   </button>
                                 </Fragment>
                               ))}
@@ -16382,8 +16793,8 @@ export default function VideoPrototypeView(v) {
                       >
                         {'Classées par format'}
                       </p>
-                      {(v.catalog || []).map((sec100, i100) => (
-                        <Fragment key={i100}>
+                      {(v.catalog || []).map((sec103, i103) => (
+                        <Fragment key={i103}>
                           <section
                             style={{ display: 'flex', flexDirection: 'column', gap: '12px', padding: '16px 0 8px' }}
                           >
@@ -16405,7 +16816,7 @@ export default function VideoPrototypeView(v) {
                                   fontWeight: '500',
                                 }}
                               >
-                                {t(sec100?.name)}
+                                {t(sec103?.name)}
                               </h2>
                               <span
                                 style={{
@@ -16414,7 +16825,7 @@ export default function VideoPrototypeView(v) {
                                   color: 'var(--content-secondary-enable)',
                                 }}
                               >
-                                {t(sec100?.hint)}
+                                {t(sec103?.hint)}
                               </span>
                             </div>
                             <div
@@ -16426,21 +16837,21 @@ export default function VideoPrototypeView(v) {
                                 scrollbarWidth: 'none',
                               }}
                             >
-                              {(sec100?.items || []).map((it101, i101) => (
-                                <Fragment key={i101}>
+                              {(sec103?.items || []).map((it104, i104) => (
+                                <Fragment key={i104}>
                                   <button
-                                    onClick={it101?.open}
+                                    onClick={it104?.open}
                                     style={css(
-                                      `flex: none; width: ${s(sec100?.w)}px; padding: 0; border: 0; background: transparent; text-align: left; display: flex; flex-direction: column; gap: 6px; cursor: pointer; color: var(--content-base-enable);`,
+                                      `flex: none; width: ${s(sec103?.w)}px; padding: 0; border: 0; background: transparent; text-align: left; display: flex; flex-direction: column; gap: 6px; cursor: pointer; color: var(--content-base-enable);`,
                                     )}
                                   >
                                     <span
                                       style={css(
-                                        `position: relative; display: block; width: ${s(sec100?.w)}px; height: ${s(sec100?.h)}px; border-radius: 6px; overflow: hidden;`,
+                                        `position: relative; display: block; width: ${s(sec103?.w)}px; height: ${s(sec103?.h)}px; border-radius: 6px; overflow: hidden;`,
                                       )}
                                     >
                                       <img
-                                        src={it101?.img}
+                                        src={it104?.img}
                                         alt=""
                                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                       />
@@ -16463,7 +16874,7 @@ export default function VideoPrototypeView(v) {
                                         }}
                                       >
                                         <DS.Glyph name="Play" size="14" />
-                                        {t(it101?.dur)}
+                                        {t(it104?.dur)}
                                       </span>
                                     </span>
                                     <span
@@ -16474,7 +16885,7 @@ export default function VideoPrototypeView(v) {
                                         fontWeight: '500',
                                       }}
                                     >
-                                      {t(it101?.title)}
+                                      {t(it104?.title)}
                                     </span>
                                   </button>
                                 </Fragment>
@@ -16509,6 +16920,99 @@ export default function VideoPrototypeView(v) {
                           filter: 'blur(2px) brightness(.8)',
                         }}
                       />
+                      {v.sbOn ? (
+                        <>
+                          <div
+                            style={{
+                              position: 'absolute',
+                              inset: '0',
+                              padding: '70px 22px 0',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              fontFamily: 'var(--font-sans)',
+                            }}
+                          >
+                            <div
+                              style={css(
+                                `display: grid; grid-template-columns: repeat(${s(v.sbCols)}, 1fr); row-gap: 26px; column-gap: 12px;`,
+                              )}
+                            >
+                              {(v.sbApps || []).map((ap105, i105) => (
+                                <Fragment key={i105}>
+                                  <button
+                                    onClick={ap105?.go}
+                                    aria-label={ap105?.label}
+                                    style={css(
+                                      `border: 0; padding: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: ${s(ap105?.cursor)}; color: var(--content-static-light); font-family: var(--font-sans);`,
+                                    )}
+                                  >
+                                    <span
+                                      style={css(
+                                        `width: 62px; height: 62px; border-radius: 15px; background: ${s(ap105?.bg)}; color: ${s(ap105?.fg)}; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 34px; font-weight: 700; box-shadow: 0 2px 8px color-mix(in srgb, var(--background-static-dark-raised) 25%, transparent);`,
+                                      )}
+                                    >
+                                      {ap105?.isLT ? <>{'T'}</> : null}
+                                      {ap105?.isGlyph ? (
+                                        <>
+                                          <DS.Glyph name={ap105?.icon} size="28" />
+                                        </>
+                                      ) : null}
+                                    </span>
+                                    <span
+                                      style={{
+                                        fontSize: '12px',
+                                        lineHeight: '14px',
+                                        fontWeight: '500',
+                                        textShadow:
+                                          '0 1px 2px color-mix(in srgb, var(--background-static-dark-raised) 60%, transparent)',
+                                      }}
+                                    >
+                                      {t(ap105?.label)}
+                                    </span>
+                                  </button>
+                                </Fragment>
+                              ))}
+                            </div>
+                            <div
+                              style={{
+                                margin: 'auto -8px 18px',
+                                padding: '14px 12px',
+                                borderRadius: '32px',
+                                background: 'color-mix(in srgb, var(--content-static-light) 25%, transparent)',
+                                backdropFilter: 'blur(24px)',
+                                WebkitBackdropFilter: 'blur(24px)',
+                                display: 'flex',
+                                justifyContent: 'space-around',
+                              }}
+                            >
+                              {(v.sbDock || []).map((ap106, i106) => (
+                                <Fragment key={i106}>
+                                  <button
+                                    onClick={ap106?.go}
+                                    aria-label={ap106?.label}
+                                    style={css(
+                                      `border: 0; padding: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: ${s(ap106?.cursor)}; color: var(--content-static-light); font-family: var(--font-sans);`,
+                                    )}
+                                  >
+                                    <span
+                                      style={css(
+                                        `width: 62px; height: 62px; border-radius: 15px; background: ${s(ap106?.bg)}; color: ${s(ap106?.fg)}; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 34px; font-weight: 700; box-shadow: 0 2px 8px color-mix(in srgb, var(--background-static-dark-raised) 25%, transparent);`,
+                                      )}
+                                    >
+                                      {ap106?.isLT ? <>{'T'}</> : null}
+                                      {ap106?.isGlyph ? (
+                                        <>
+                                          <DS.Glyph name={ap106?.icon} size="28" />
+                                        </>
+                                      ) : null}
+                                    </span>
+                                  </button>
+                                </Fragment>
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      ) : null}
                       {v.iosLock ? (
                         <>
                           <div
@@ -16722,24 +17226,10 @@ export default function VideoPrototypeView(v) {
                             onPointerUp={v.pu?.up}
                             onPointerLeave={v.pu?.cancel}
                             aria-label="Notification vidéo du Temps. Touchez pour ouvrir, appui long pour voir la vidéo"
-                            style={{
-                              position: 'absolute',
-                              left: '10px',
-                              right: '10px',
-                              top: '300px',
-                              padding: '14px',
-                              borderRadius: '24px',
-                              background: 'var(--background-overlay-white)',
-                              backdropFilter: 'blur(24px)',
-                              WebkitBackdropFilter: 'blur(24px)',
-                              display: 'flex',
-                              flexDirection: 'column',
-                              gap: '8px',
-                              cursor: 'pointer',
-                              color: 'var(--content-base-enable)',
-                              fontFamily: 'var(--font-sans)',
-                              userSelect: 'none',
-                            }}
+                            className={v.pu?.cardCls}
+                            style={css(
+                              `position: absolute; left: 10px; right: 10px; top: ${s(v.pu?.cardTop)}; padding: 14px; border-radius: 24px; background: var(--background-overlay-white); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); display: flex; flex-direction: column; gap: 8px; cursor: pointer; color: var(--content-base-enable); font-family: var(--font-sans); user-select: none;`,
+                            )}
                           >
                             <span style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%' }}>
                               <span
@@ -16837,17 +17327,9 @@ export default function VideoPrototypeView(v) {
                             </span>
                           </div>
                           <span
-                            style={{
-                              position: 'absolute',
-                              left: '24px',
-                              right: '24px',
-                              bottom: '40px',
-                              textAlign: 'center',
-                              fontSize: 'var(--text-sm-font-size)',
-                              lineHeight: 'var(--text-sm-line-height)',
-                              fontWeight: '500',
-                              color: 'var(--content-static-light)',
-                            }}
+                            style={css(
+                              `position: absolute; left: 24px; right: 24px; bottom: 40px; text-align: center; font-size: var(--text-sm-font-size); line-height: var(--text-sm-line-height); font-weight: 500; color: var(--content-static-light); display: ${s(v.pu?.hintD)};`,
+                            )}
                           >
                             {'Appui long : la vidéo se lance dans la notification'}
                             <br />
@@ -17450,11 +17932,11 @@ export default function VideoPrototypeView(v) {
                     }}
                   >
                     <div style={{ display: 'flex', padding: '2px 0' }}>
-                      {(v.tabs || []).map((t102, i102) => (
-                        <Fragment key={i102}>
+                      {(v.tabs || []).map((t107, i107) => (
+                        <Fragment key={i107}>
                           <button
-                            onClick={t102?.go}
-                            aria-current={t102?.current}
+                            onClick={t107?.go}
+                            aria-current={t107?.current}
                             style={{
                               flex: '1',
                               border: '0',
@@ -17469,8 +17951,8 @@ export default function VideoPrototypeView(v) {
                               fontFamily: 'var(--font-sans)',
                             }}
                           >
-                            <span style={css(t102?.pill)}>
-                              {t102?.isVideo ? (
+                            <span style={css(t107?.pill)}>
+                              {t107?.isVideo ? (
                                 <>
                                   <svg
                                     aria-hidden="true"
@@ -17483,13 +17965,13 @@ export default function VideoPrototypeView(v) {
                                   </svg>
                                 </>
                               ) : null}
-                              {t102?.isGlyph ? (
+                              {t107?.isGlyph ? (
                                 <>
-                                  <DS.Glyph name={t102?.icon} size="24" />
+                                  <DS.Glyph name={t107?.icon} size="24" />
                                 </>
                               ) : null}
                             </span>
-                            <span style={css(t102?.labelStyle)}>{t(t102?.label)}</span>
+                            <span style={css(t107?.labelStyle)}>{t(t107?.label)}</span>
                           </button>
                         </Fragment>
                       ))}
