@@ -1,8 +1,8 @@
 /* Uses the Le Temps design-system tokens (tokens.css). */
 .lt-itmenu {
   position: fixed;
-  bottom: 12px;
-  right: 12px;
+  bottom: 16px;
+  left: 16px;
   z-index: 10000;
   font-family: var(--font-sans);
   color: var(--content-base-enable);
@@ -34,7 +34,7 @@
 .lt-itmenu-panel {
   position: absolute;
   bottom: 44px;
-  right: 0;
+  left: 0;
   width: min(380px, calc(100vw - 24px));
   max-height: calc(100vh - 72px);
   overflow: auto;
@@ -110,4 +110,9 @@
 }
 .lt-itmenu-intro a {
   color: inherit;
+}
+
+/* Masqué en mode test, visible en « Voir tout » */
+body:has([data-lt-test="1"]) .lt-itmenu {
+  display: none;
 }

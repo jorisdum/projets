@@ -3584,6 +3584,11 @@ export default class VideoPrototype extends DCLogic {
   // Navigation personnalisable (DS NavCustomizer) : rubriques du menu du haut, raccourcis du menu du bas.
   // Mode test utilisateur : écran de démarrage, écran d’accueil du téléphone, retour avec 0, 1 ou 2 nouvelles vidéos, panneau animateur.
   // Cadence de retour → ce qu’on dit au retour et le nombre de nouvelles vidéos (4 vidéos publiées par semaine).
+  awayWhen() {
+    const c = VideoPrototype.CAD[+(this.state.tCfg || {}).cadI || 0] || ['', '« Plus tard… »'];
+    const w = c[1].replace(/[«»…]/g, '').trim();
+    return w.charAt(0).toLowerCase() + w.slice(1);
+  }
   static CAD = [
     ['Plusieurs fois par jour', '« Quelques heures plus tard… »', 0],
     ['1 fois par jour', '« Le lendemain… »', 1],
@@ -9235,6 +9240,7 @@ export default class VideoPrototype extends DCLogic {
             (n > 1 ? ' nouvelles vidéos' : ' nouvelle vidéo'),
           awayBtnsOn: T && !s.startScr && !s.tCompact && !s.tApplied,
           restartOn: T && !s.startScr && !s.tCompact,
+          testAttr: T ? '1' : '0',
           seeAllOn: T && !s.tCompact,
           seeAll: () => this.quitTest(),
           restartTest: () => this.restartTest(),
@@ -9256,16 +9262,25 @@ export default class VideoPrototype extends DCLogic {
                 !away,
                 !away,
               ),
-              B('Revenir dans l’app', () => this.openFromHome(), away, away),
+              B('Revenir ' + this.awayWhen() + ' dans l’app', () => this.openFromHome(), away, away),
             ].map((b, k) =>
               k === 1 && !(app && (t.dev || 'phone') !== 'desktop')
-                ? Object.assign(b, { label: 'Revenir sur le site' })
+                ? Object.assign(b, { label: 'Revenir ' + this.awayWhen() + ' sur le site' })
                 : b,
             );
           })(),
+          awayWhenCap: (() => {
+            const w = this.awayWhen();
+            return w.charAt(0).toUpperCase() + w.slice(1) + '…';
+          })(),
           awayHint:
             s.homeScr || s.webAway
-              ? 'Dites la phrase de retour choisie au démarrage, puis touchez « Revenir ».'
+              ? 'Dites « ' +
+                (() => {
+                  const w = this.awayWhen();
+                  return w.charAt(0).toUpperCase() + w.slice(1);
+                })() +
+                '… », puis touchez « Revenir ».'
               : 'La personne quitte l’app comme si elle fermait son téléphone.',
           navD: T ? 'none' : 'flex',
           rcolD: T && s.tCompact ? 'none' : 'flex',

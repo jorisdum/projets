@@ -9,6 +9,7 @@ export default function VideoPrototypeView(v) {
     <>
       <div
         data-ltroot="1"
+        data-lt-test={v.testAttr}
         data-w={v.rootW}
         data-h={v.rootH}
         style={css(
@@ -868,7 +869,7 @@ export default function VideoPrototypeView(v) {
                         fontWeight: '500',
                       }}
                     >
-                      {'Plus tard…'}
+                      {t(v.awayWhenCap)}
                     </span>
                     <span
                       style={{
