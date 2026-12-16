@@ -809,9 +809,8 @@ export default function VideoPrototypeView(v) {
               ) : null}
               {v.homeBarOn ? (
                 <>
-                  <button
-                    onClick={v.goPhoneHome}
-                    aria-label="Quitter l’app (écran d’accueil du téléphone)"
+                  <div
+                    aria-hidden="true"
                     style={{
                       position: 'absolute',
                       zIndex: '95',
@@ -823,7 +822,7 @@ export default function VideoPrototypeView(v) {
                       border: '0',
                       padding: '0',
                       background: 'transparent',
-                      cursor: 'pointer',
+                      pointerEvents: 'none',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -839,7 +838,7 @@ export default function VideoPrototypeView(v) {
                         mixBlendMode: 'difference',
                       }}
                     ></span>
-                  </button>
+                  </div>
                 </>
               ) : null}
               {v.webAwayOn ? (
@@ -891,6 +890,7 @@ export default function VideoPrototypeView(v) {
                   rubrics={v.navRub}
                   shortcuts={v.navSc}
                   layout={v.navLayout}
+                  web={v.navWeb}
                   contained={true}
                 />
               </div>
@@ -1935,6 +1935,7 @@ export default function VideoPrototypeView(v) {
                                                   mode="app"
                                                   format="normal"
                                                   fill={true}
+                                                  hoverPlay={true}
                                                   title={it11?.title}
                                                   rubric={it11?.rub}
                                                   duration={it11?.dur}
@@ -2695,6 +2696,14 @@ export default function VideoPrototypeView(v) {
                                       </div>
                                     </aside>
                                   </div>
+                                </section>
+                                <section data-home-vids="1" style={{ width: '100%' }}>
+                                  <DS.Carousel
+                                    variant="videos"
+                                    title="Vidéos de la semaine"
+                                    items={v.homeVidItems}
+                                    layout="desktop"
+                                  />
                                 </section>
                                 {v.dh?.sh?.regions ? (
                                   <>
@@ -5238,14 +5247,6 @@ export default function VideoPrototypeView(v) {
                                     </section>
                                   </>
                                 ) : null}
-                                <section data-home-vids="1" style={{ width: '100%' }}>
-                                  <DS.Carousel
-                                    variant="videos"
-                                    title="Vidéos de la semaine"
-                                    items={v.homeVidItems}
-                                    layout="desktop"
-                                  />
-                                </section>
                                 {v.dh?.sh?.pods ? (
                                   <>
                                     <section data-dhsec="pods">
@@ -6511,6 +6512,7 @@ export default function VideoPrototypeView(v) {
                               <div
                                 data-topapp="1"
                                 data-hdrag="1"
+                                onScroll={v.topScroll}
                                 style={{
                                   position: 'relative',
                                   margin: '0 -16px',
@@ -6526,6 +6528,7 @@ export default function VideoPrototypeView(v) {
                                 {(v.topApp || []).map((it34, i34) => (
                                   <Fragment key={i34}>
                                     <div
+                                      data-topcard="1"
                                       role="link"
                                       tabIndex="0"
                                       onClick={it34?.read}
@@ -6541,6 +6544,7 @@ export default function VideoPrototypeView(v) {
                                               mode="app"
                                               format="normal"
                                               fill={true}
+                                              playWhenVisible={true}
                                               title={it34?.title}
                                               rubric={it34?.rub}
                                               duration={it34?.dur}
@@ -6878,7 +6882,7 @@ export default function VideoPrototypeView(v) {
                                   layout={v.vidLayout}
                                 />
                               </section>
-                              <DS.Section variant="suggestedRail" />
+                              <DS.Section variant="suggestedRail" rule={true} />
                               <section
                                 data-editors="1"
                                 onClick={v.editorsTap}
@@ -11781,6 +11785,7 @@ export default function VideoPrototypeView(v) {
                                               mode="app"
                                               format={b81?.voir?.vfmt}
                                               fill={true}
+                                              hoverPlay={v.isDeskDev}
                                               onClick={b81?.voir?.watch}
                                               title={b81?.voir?.title}
                                               rubric={b81?.voir?.vrub}
@@ -12348,14 +12353,12 @@ export default function VideoPrototypeView(v) {
                                   </div>
                                 </aside>
                               </div>
-                              <section
-                                data-artrecirc="1"
-                                style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '32px' }}
-                              >
+                              <section data-artrecirc="1" style={{ marginTop: '24px', display: 'block' }}>
                                 <DS.CarouselRecirculation
                                   title="Pour vous"
                                   variant="dark"
                                   layout="grid"
+                                  bleed={true}
                                   items={v.pourVous}
                                   onSelect={v.recOpen}
                                 />
@@ -12363,6 +12366,7 @@ export default function VideoPrototypeView(v) {
                                   title="Lire aussi"
                                   variant="partner"
                                   layout="grid"
+                                  bleed={true}
                                   items={v.partenaires}
                                   onSelect={v.recOpen}
                                 />
@@ -12604,6 +12608,7 @@ export default function VideoPrototypeView(v) {
                                                 mode="app"
                                                 format={b85?.voir?.vfmt}
                                                 fill={true}
+                                                hoverPlay={v.isDeskDev}
                                                 onClick={b85?.voir?.watch}
                                                 title={b85?.voir?.title}
                                                 rubric={b85?.voir?.vrub}
@@ -14038,7 +14043,8 @@ export default function VideoPrototypeView(v) {
                                     {v96?.hasHoriz ? (
                                       <>
                                         <DS.Button variant="filled" size="sm" onClick={v96?.openHoriz}>
-                                          {'Voir la vidéo · '}
+                                          {t(v96?.horizLabel)}
+                                          {' · '}
                                           {t(v96?.horizDur)}
                                         </DS.Button>
                                       </>
@@ -15183,7 +15189,8 @@ export default function VideoPrototypeView(v) {
                         {v.hz?.hasShort ? (
                           <>
                             <DS.Button variant="filled" size="sm" onClick={v.backToShort}>
-                              {'Voir le format court · '}
+                              {t(v.hz?.shortLabel)}
+                              {' · '}
                               {t(v.hz?.shortDur)}
                             </DS.Button>
                           </>
@@ -15772,7 +15779,8 @@ export default function VideoPrototypeView(v) {
                         {v.hz?.hasShort ? (
                           <>
                             <DS.Button variant="filled" size="sm" onClick={v.backToShort}>
-                              {'Voir le format court · '}
+                              {t(v.hz?.shortLabel)}
+                              {' · '}
                               {t(v.hz?.shortDur)}
                             </DS.Button>
                           </>

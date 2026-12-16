@@ -93,7 +93,7 @@ export const ITERATIONS: Iteration[] = [
   },
   {
     n: 4,
-    date: '14 décembre 2026',
+    date: '16 décembre 2026',
     ds: 'bundle-it4.js',
     load: {
       iphone: it4Video,
@@ -153,6 +153,14 @@ export const ITERATIONS: Iteration[] = [
           'Simulation d’un retour : la personne quitte l’app (ou le site), l’animateur dit la phrase de retour liée à la fréquence choisie (« Quelques heures plus tard… », « Le lendemain… », « Une semaine plus tard… »…), puis elle revient et trouve les nouvelles vidéos (sur la base de 4 vidéos publiées par semaine).',
           'Panneau animateur (appui long de 2 s) : nombre de nouvelles vidéos au retour, envoyer la notification, appliquer le retour, revenir aux réglages, recommencer ou quitter le test.',
           '« Voir tout » quitte le mode test et rouvre le prototype complet ; « Mode test (usager) » dans le menu de démo y revient. Le lien avec « ?test=0 » ouvre directement le prototype complet.',
+        ],
+      },
+      {
+        screen: 'Lecteur vidéo — formats (16 décembre)',
+        items: [
+          'Sélecteur de format du lecteur : « Version courte » / « Version longue » / « Grand format » ; quand les deux versions ont la même durée, il devient « Vertical » / « Horizontal ».',
+          'Dans le lecteur horizontal, un bouton « Voir la version courte » (ou « Voir en vertical ») indique la durée de la version courte.',
+          'Deux webinaires Prévoyance au catalogue : « Pour une prévoyance apaisée » et « Prévoyance professionnelle : vous avez aussi un rôle à jouer ».',
         ],
       },
       {

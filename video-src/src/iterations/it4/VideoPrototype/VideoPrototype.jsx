@@ -1168,6 +1168,7 @@ export default class VideoPrototype extends DCLogic {
       key,
       sdur: SDUR[key],
       typo: true,
+      sameLen: key === 'india',
     }));
     const fmtT = (s) => {
       const m = Math.floor(s / 60),
@@ -1360,15 +1361,18 @@ export default class VideoPrototype extends DCLogic {
       if (cl)
         cl.items = [
           {
-            img: 'media/ea06113096ca3afcf6bfaa6044c46482.jpg',
+            img: 'media/40248f1297428e70cdc6e9c3d7dd6527.jpg',
+            typo: true,
             thumb: 'media/d83496fe0e560d57f7ccf3d649ec3111.jpg',
             himg: 'media/d83496fe0e560d57f7ccf3d649ec3111.jpg',
             drawn: false,
             tag1: 'Little Sister',
             tag2: 'Intelligence artificielle',
             th: 'Meta et les agents IA',
+            sameLen: true,
             title: 'Pourquoi Meta se lance dans les agents IA',
             dur: '2:46',
+            sdur: '2:42',
             views: '4,2 k',
             ago: 'il y a 2 j',
             prog: 0,
@@ -1386,13 +1390,15 @@ export default class VideoPrototype extends DCLogic {
             rub: 'LITTLE SISTER',
           },
           {
-            img: 'media/e40092ea45868645e17e1f916da23990.jpg',
+            img: 'media/510fc50454ad12cfc617ca3ae0a047d9.jpg',
+            typo: true,
             thumb: 'media/28cf2125fe82dac8115a8be931eff894.jpg',
             himg: 'media/28cf2125fe82dac8115a8be931eff894.jpg',
             drawn: false,
             tag1: 'Little Sister',
             tag2: 'Données',
             th: 'Pokémon GO et l’IA',
+            sameLen: true,
             title: 'Pokémon GO : nos parties ont-elles servi à entraîner une IA ?',
             dur: '2:33',
             views: '3,1 k',
@@ -1661,6 +1667,18 @@ export default class VideoPrototype extends DCLogic {
             badge: 'WEBINAIRE',
           },
         ]);
+      }
+      {
+        /* Meta et Pokémon GO aussi dans « Nos dernières vidéos », juste après l’Estonie */ const cl3 = CATS.find(
+          (c) => c.name === 'Little Sister',
+        );
+        if (cl3) {
+          const extra = cl3.items.filter((x) => x.sameLen).map((x) => Object.assign({}, x));
+          const L = CATS[0].items.slice();
+          const at = L.findIndex((x) => x.key === 'india') + 1;
+          L.splice(at > 0 ? at : L.length, 0, ...extra);
+          CATS[0].items = L;
+        }
       }
       CATS.forEach((c) => {
         c.live = c.id === 'latest' || ['Actualité', 'Décryptages', 'Little Sister'].indexOf(c.name) >= 0;
@@ -2068,7 +2086,7 @@ export default class VideoPrototype extends DCLogic {
         const land = window.innerWidth > window.innerHeight;
         if (land !== !!this.state.landscape) patch.landscape = land;
       }
-      if (Object.keys(patch).length) this.setState(patch);
+      if (Object.keys(patch).length) this.setState(patch, () => this.syncOrientFormat());
     };
     window.addEventListener('resize', this.onTestResize);
     setTimeout(this.onTestResize, 0);
@@ -2406,8 +2424,11 @@ export default class VideoPrototype extends DCLogic {
         const sc = findSc(t);
         const hs = t.closest('[data-hdrag]');
         if (!sc && !hs) return;
+        const tapStop = !!(sc && sc._gl && performance.now() - sc._gl < 150);
         if (sc && sc._raf) cancelAnimationFrame(sc._raf);
+        if (sc) sc._gl = 0;
         d = {
+          tapStop,
           sc,
           hs,
           ax: null,
@@ -2424,9 +2445,13 @@ export default class VideoPrototype extends DCLogic {
       };
       this.dsMove = (e) => {
         if (!d) return;
+        if (e.pointerType === 'mouse' && e.buttons === 0) {
+          this.dsUp();
+          return;
+        }
         const dy = e.clientY - d.y,
           dx = e.clientX - d.x;
-        if (!d.ax && Math.max(Math.abs(dx), Math.abs(dy)) > 4) {
+        if (!d.ax && Math.max(Math.abs(dx), Math.abs(dy)) > 8) {
           d.ax = d.hs && Math.abs(dx) > Math.abs(dy) ? 'x' : d.sc ? 'y' : null;
           if (!d.ax) {
             d = null;
@@ -2464,6 +2489,16 @@ export default class VideoPrototype extends DCLogic {
         if (!d) return;
         const x = d;
         d = null;
+        if (x.tapStop && !x.moved) {
+          const sw0 = (ev) => {
+            ev.stopPropagation();
+            ev.preventDefault();
+            window.removeEventListener('click', sw0, true);
+          };
+          window.addEventListener('click', sw0, true);
+          setTimeout(() => window.removeEventListener('click', sw0, true), 300);
+          return;
+        }
         if (x.moved) {
           const sw = (ev) => {
             ev.stopPropagation();
@@ -2506,7 +2541,10 @@ export default class VideoPrototype extends DCLogic {
               last = now;
               x.sc.scrollTop -= v * dt;
               v *= Math.pow(0.996, dt);
-              if (Math.abs(v) > 0.03) x.sc._raf = requestAnimationFrame(step);
+              if (Math.abs(v) > 0.03) {
+                x.sc._gl = performance.now();
+                x.sc._raf = requestAnimationFrame(step);
+              } else x.sc._gl = 0;
             };
             x.sc._raf = requestAnimationFrame(step);
           }
@@ -2516,6 +2554,53 @@ export default class VideoPrototype extends DCLogic {
       window.addEventListener('pointermove', this.dsMove, true);
       window.addEventListener('pointerup', this.dsUp, true);
       window.addEventListener('pointercancel', this.dsUp, true);
+      // Garde-fou clic / défilement : un appui pendant lequel la page a défilé (ou qui arrête un défilement en cours) n'ouvre rien.
+      {
+        const g = { on: false, x: 0, y: 0, dist: 0, scrolled: false, momentum: false, armed: false };
+        let lastSc = 0,
+          lastEl = null;
+        const holds = (el, t) => !!(el && t && el.contains && el.contains(t));
+        this.tgDown = (e) => {
+          const now = performance.now();
+          g.on = true;
+          g.armed = true;
+          g.x = e.clientX;
+          g.y = e.clientY;
+          g.dist = 0;
+          g.scrolled = false;
+          g.t = e.target;
+          g.momentum = now - lastSc < 140 && holds(lastEl, e.target);
+        };
+        this.tgMove = (e) => {
+          if (g.on) g.dist = Math.max(g.dist, Math.hypot(e.clientX - g.x, e.clientY - g.y));
+        };
+        this.tgUp = (e) => {
+          if (!g.on) return;
+          g.on = false;
+          g.dist = Math.max(g.dist, Math.hypot(e.clientX - g.x, e.clientY - g.y));
+        };
+        this.tgScroll = (e) => {
+          const el = e.target === document ? document.documentElement : e.target;
+          if (!el || !el.contains) return;
+          lastSc = performance.now();
+          lastEl = el;
+          if (g.on && holds(el, g.t)) g.scrolled = true;
+        };
+        this.tgClick = (e) => {
+          if (!g.armed) return;
+          g.armed = false;
+          if (g.scrolled || g.momentum || g.dist > 10) {
+            e.stopPropagation();
+            e.preventDefault();
+          }
+        };
+        window.addEventListener('pointerdown', this.tgDown, true);
+        window.addEventListener('pointermove', this.tgMove, true);
+        window.addEventListener('pointerup', this.tgUp, true);
+        window.addEventListener('pointercancel', this.tgUp, true);
+        document.addEventListener('scroll', this.tgScroll, true);
+        window.addEventListener('click', this.tgClick, true);
+      }
     }
 
     this.timer = setInterval(() => {
@@ -2580,7 +2665,9 @@ export default class VideoPrototype extends DCLogic {
       const t = e.target;
       if (!feed || !t || !feed.contains(t) || this.state.screen !== 'home') return;
       {
-        const ti = feed.querySelector('img[src="media/9bc7727cf744200f7dd64635cc6d0bab.jpg"]');
+        const ti = feed.querySelector(
+          '[data-topapp] img[src="media/2d91147b4a35e2a3dbfe79694594ef32.jpg"], img[src="media/9bc7727cf744200f7dd64635cc6d0bab.jpg"]',
+        );
         let c = ti;
         while (c && c.parentElement && !(c.parentElement.style && c.parentElement.style.overflowX === 'auto'))
           c = c.parentElement;
@@ -2590,16 +2677,18 @@ export default class VideoPrototype extends DCLogic {
             const tb = t.closest('button');
             if (tb && tb.getAttribute('aria-label') === 'Enregistrer') return;
             e.preventDefault();
-            const it = this.d().CATS[0].items;
+            const C0 = this.d().CATS[0];
+            const di = C0.items.findIndex((x) => x.key === 'diet');
+            if (di < 0) {
+              const dv = (C0.allItems || []).find((x) => x.key === 'diet');
+              if (dv) {
+                this.setState({ leadItem: dv });
+                this.openReader(-1, false);
+              }
+              return;
+            }
             this.setState({ cat: 'latest' });
-            this.openReader(
-              Math.max(
-                0,
-                it.findIndex((x) => x.key === 'diet'),
-              ),
-              false,
-              'page',
-            );
+            this.openReader(di, false, 'page');
             return;
           }
         }
@@ -3384,7 +3473,11 @@ export default class VideoPrototype extends DCLogic {
   }
   openReader(idx, fromTab, list, keepOrient) {
     const fromCat = list === 'page';
-    setTimeout(() => this.watched(), 0);
+    setTimeout(() => {
+      this.watched();
+      this.syncOrientFormat();
+      this.deskDefaultFormat();
+    }, 0);
     this.go({
       rBack: false,
       artIn: false,
@@ -3736,6 +3829,15 @@ export default class VideoPrototype extends DCLogic {
   }
   // Le cadre suit la fenêtre : après chaque rendu (rotation, changement d’appareil, mode test), on recalcule le zoom et la taille si besoin.
   componentDidUpdate() {
+    {
+      const s = this.state;
+      const sig = [!!s.landscape, s.screen, s.idx, s.lead, s.cat].join('|');
+      if (this._orSig !== sig) {
+        const was = this._orSig;
+        this._orSig = sig;
+        if (was !== undefined) this.syncOrientFormat();
+      }
+    }
     const r = document.querySelector('[data-ltroot]');
     if (!r) return;
     const w = +r.getAttribute('data-w') || 1180,
@@ -3747,6 +3849,40 @@ export default class VideoPrototype extends DCLogic {
       H = Math.max(h, Math.floor(window.innerHeight / z)) + 'px';
     if (r.style.width !== W) r.style.width = W;
     if (r.style.height !== H) r.style.height = H;
+  }
+  // Vidéos de même durée en vertical et en horizontal : le format suit l’orientation du téléphone
+  static isSameLen(v) {
+    if (!v) return false;
+    if (v.sameLen) return true;
+    if (['india', 'muse', 'pogo'].indexOf(v.key) >= 0) return true;
+    const t = String(v.title || '').toLowerCase();
+    return /estonie|meta se lance|pok[eé]mon go/.test(t);
+  }
+  deskDefaultFormat() {
+    if (this.curDev() !== 'desktop') return;
+    const s = this.state;
+    const v = this.curVid();
+    if (!v || !v.clipH || !v.clipV || !VideoPrototype.isSameLen(v) || s.screen !== 'reader') return;
+    this.setState({ screen: 'horiz', hzIn: false, hzCtrl: false, hzDir: null, adShow: null }, () => this.watched());
+  }
+  curVid() {
+    const s = this.state;
+    const { VIDEOS, CATS } = this.d();
+    const CAT = CATS.find((c) => c.id === s.cat) || CATS[0];
+    const L = (
+      s.lead === -1 && s.leadItem ? [s.leadItem] : s.lead != null && s.lead >= 0 ? [VIDEOS[s.lead]] : []
+    ).concat(CAT.items);
+    return L[s.idx] || L[0];
+  }
+  syncOrientFormat() {
+    if (this.curDev() === 'desktop') return;
+    const s = this.state;
+    const v = this.curVid();
+    if (!v || !v.sameLen) return;
+    if (s.landscape && s.screen === 'reader' && v.clipH)
+      this.setState({ screen: 'horiz', hzIn: false, hzCtrl: false, hzDir: null, adShow: null }, () => this.watched());
+    else if (!s.landscape && s.screen === 'horiz' && v.clipV)
+      this.setState({ screen: 'reader', rBack: true, adShow: null });
   }
   navRubrics() {
     const NS = window.LeTempsDesignSystem_96fa2c || {};
@@ -8159,7 +8295,11 @@ export default class VideoPrototype extends DCLogic {
               ? { screen: 'horiz', hzIn: false, hzCtrl: false }
               : {},
         ),
-        () => this.watched(),
+        () => {
+          this.watched();
+          this.syncOrientFormat();
+          this.deskDefaultFormat();
+        },
       );
     }
   }
@@ -8306,19 +8446,11 @@ export default class VideoPrototype extends DCLogic {
           this.setState({ screen: 'horiz', idx: i, adShow: null }, () => this.watched());
         },
         horizDur: v.dur || '',
-        hasHoriz: !!v.clipH === !!v.clipV,
+        hasHoriz: !!v.clipH === !!v.clipV && (!v.sameLen || this.curDev() === 'desktop'),
+        horizLabel: v.sameLen ? 'Voir en horizontal' : 'Voir la version longue',
         label:
           (v.rub && v.rub !== 'VIDÉO' ? v.rub + ' · ' : '') +
-          (v.clipH && !v.clipV
-            ? 'VIDÉO · ' + (v.dur || '')
-            : 'COURT · ' +
-              (() => {
-                const p = String(v.dur || '3:00')
-                  .split(':')
-                  .map(Number);
-                const sec = p.length === 2 ? p[0] * 60 + p[1] : 180;
-                return '0:' + String(20 + (sec % 40)).padStart(2, '0');
-              })()),
+          (v.clipH && !v.clipV ? 'VIDÉO · ' + (v.dur || '') : 'COURT · ' + (v.sdur || v.dur || '')),
       };
     });
     const HC = LIST[s.idx] || LIST[0];
@@ -8358,8 +8490,9 @@ export default class VideoPrototype extends DCLogic {
         const im = VideoPrototype.fixSrc(HC.himg || HC.thumb || HC.img) || HC.himg || HC.thumb || HC.img;
         return () => this.openArticle({ title: HC.title, img: im, dur: HC.dur, shots: [im, im, im], fx: 'lt-fx-none' });
       })(),
-      hasShort: !!(HC && (HC.clipV || !HC.clipH)),
-      shortDur: (HC && HC.sdur) || fmtT(20 + (hzSecs % 40)).replace(/^0(?=\d:)/, ''),
+      hasShort: !!(HC && (HC.clipV || !HC.clipH) && (!HC.sameLen || this.curDev() === 'desktop')),
+      shortLabel: HC && HC.sameLen ? 'Voir en vertical' : 'Voir la version courte',
+      shortDur: (HC && (HC.sdur || HC.dur)) || fmtT(20 + (hzSecs % 40)).replace(/^0(?=\d:)/, ''),
     };
     const segs = VIDEOS.map((v, i) => ({
       cls: i === s.idx ? 'lt-prog' : '',
@@ -8820,7 +8953,7 @@ export default class VideoPrototype extends DCLogic {
           top: (() => {
             const CI = CATS[0].items;
             const di = CI.findIndex((x) => x.key === 'diet');
-            const dv = CI[di] || {};
+            const dv = CI[di] || (CATS[0].allItems || []).find((x) => x.key === 'diet') || {};
             const R = (title) => () =>
               this.openArticle({ title, img: '', gif: '', dur: '0:20', shots: ['', '', ''], fx: 'lt-fx-none' });
             return [
@@ -8847,14 +8980,19 @@ export default class VideoPrototype extends DCLogic {
                   { from: 6, to: 9, text: 'Déjà dans l’Antiquité, on prescrivait des régimes.' },
                   { from: 9, to: 999, text: 'Retour sur deux mille ans de diètes.' },
                 ],
-                img: 'media/9bc7727cf744200f7dd64635cc6d0bab.jpg',
+                img: 'media/2d91147b4a35e2a3dbfe79694594ef32.jpg',
                 clip: dv.clipH || dv.clipV || '',
                 dur: '4:50',
                 read: (e) => {
                   if (e && e.target && e.target.closest && e.target.closest('button')) return;
+                  if (di < 0) {
+                    this.setState({ leadItem: dv });
+                    this.openReader(-1, false);
+                    return;
+                  }
                   this.setState({ cat: 'latest' });
                   this.state.cat = 'latest';
-                  this.openReader(Math.max(0, di), false, 'page');
+                  this.openReader(di, false, 'page');
                 },
               },
               {
@@ -9364,8 +9502,20 @@ export default class VideoPrototype extends DCLogic {
       appTabs: !isDesk && s.chan !== 'web',
       webSmall: !isDesk && s.chan === 'web',
       recLayout: isTab ? 'tablet' : 'carousel',
-      recOpen: (it) =>
-        this.openArticle({ title: it.title, img: it.img, gif: '', shots: [it.img, it.img, it.img], fx: 'lt-fx-none' }),
+      recOpen: (it) => {
+        if (it && it.type === 'webinar' && it.key) {
+          const { CATS } = this.d();
+          const c = CATS.find((x) => x.items.some((v) => v.key === it.key));
+          if (c) {
+            const k = c.items.findIndex((v) => v.key === it.key);
+            this.setState({ cat: c.id });
+            this.state.cat = c.id;
+            this.openReader(k, false, 'page', true);
+            return;
+          }
+        }
+        this.openArticle({ title: it.title, img: it.img, gif: '', shots: [it.img, it.img, it.img], fx: 'lt-fx-none' });
+      },
       devLinks: [
         ['phone', 'iPhone · app', 'Main.dc.html'],
         ['tablet', 'iPad · app', 'Tablet.dc.html'],
@@ -9385,7 +9535,7 @@ export default class VideoPrototype extends DCLogic {
       isHoriz,
       isHorizLand: isHoriz && hzLand,
       isHorizPort: isHoriz && !hzLand,
-      toggleOrient: () => this.setState({ landscape: !s.landscape }),
+      toggleOrient: () => this.setState({ landscape: !s.landscape }, () => this.syncOrientFormat()),
       topPad: isDesk ? 0 : isTab ? 24 : land ? 12 : 54,
       orientOff: isDesk,
       orientOpacity: 1,
@@ -9651,15 +9801,31 @@ export default class VideoPrototype extends DCLogic {
       })(),
       partenaires: [
         {
+          type: 'webinar',
+          key: 'webprev1',
+          title: 'Pour une prévoyance apaisée',
+          meta: 'Replay',
+          img: 'media/31af3239714c511dcf79fc03a917433b.jpg',
+          video: 'media/f3e61e3bb26dea3fee2d5afa78c7b040.mp4',
+          duration: '53 min',
+        },
+        {
+          type: 'webinar',
+          key: 'webprev2',
+          title: 'Prévoyance professionnelle: vous avez aussi un rôle à jouer',
+          meta: 'Replay',
+          img: 'media/83f7b876faf3d35df2e2b1b094eae1ff.jpg',
+          video: 'media/46848278766da8b4245322b070cebb1d.mp4',
+          duration: '50 min',
+        },
+        {
           title:
             'Bateaux solaires, vignobles et château de Chillon: une escapade au rythme tranquille à travers quatre régions lacustres',
-          img: IMG.vines,
+          img: VideoPrototype.dsBase() + 'assets/images/eco-3.jpg',
         },
-        { title: 'En route pour l’un des hauts plateaux les plus impressionnants de Suisse', img: IMG.glacier },
-        { title: 'Programme TGV Lyria Business pour les déplacements professionnels à Paris', img: IMG.train },
         {
           title: 'L’IA bouleverse les marchés: comment construire un portefeuille réellement diversifié?',
-          img: IMG.finance,
+          img: VideoPrototype.dsBase() + 'assets/images/sugg-ia-moins-chers.jpg',
         },
       ],
       ...(() => {
@@ -10126,11 +10292,22 @@ export default class VideoPrototype extends DCLogic {
         th.style.width = Math.min(100, (tr.clientWidth / tr.scrollWidth) * 100) + '%';
         th.style.left = (tr.scrollLeft / tr.scrollWidth) * 100 + '%';
       },
+      topScroll: (e) => {
+        const tr = e.currentTarget;
+        const r = tr.getBoundingClientRect();
+        const c = tr.querySelectorAll('[data-topcard]')[1];
+        if (!c) return;
+        const b = c.getBoundingClientRect();
+        if (!b.width) return;
+        const v = Math.max(0, Math.min(b.right, r.right) - Math.max(b.left, r.left)) / b.width;
+        const on = v >= 0.85;
+        if (on !== !!this.state.topVidVis) this.setState({ topVidVis: on });
+      },
       topApp: (() => {
         const A = (f) => VideoPrototype.dsBase() + 'assets/images/' + f;
         const CI = CATS[0].items;
         const di = CI.findIndex((x) => x.key === 'diet');
-        const dv = CI[di] || {};
+        const dv = CI[di] || (CATS[0].allItems || []).find((x) => x.key === 'diet') || {};
         const R = (title) => () =>
           this.openArticle({ title, img: '', gif: '', dur: '0:20', shots: ['', '', ''], fx: 'lt-fx-none' });
         return [
@@ -10155,14 +10332,20 @@ export default class VideoPrototype extends DCLogic {
               { from: 6, to: 9, text: 'Déjà dans l’Antiquité, on prescrivait des régimes.' },
               { from: 9, to: 999, text: 'Retour sur deux mille ans de diètes.' },
             ],
-            img: 'media/9bc7727cf744200f7dd64635cc6d0bab.jpg',
+            img: 'media/2d91147b4a35e2a3dbfe79694594ef32.jpg',
+            auto: s.topVidVis === undefined ? isTab : !!s.topVidVis,
             clip: dv.clipH || dv.clipV || '',
             dur: '4:50',
             read: (e) => {
               if (e && e.target && e.target.closest && e.target.closest('button')) return;
+              if (di < 0) {
+                this.setState({ leadItem: dv });
+                this.openReader(-1, false);
+                return;
+              }
               this.setState({ cat: 'latest' });
               this.state.cat = 'latest';
-              this.openReader(Math.max(0, di), false, 'page');
+              this.openReader(di, false, 'page');
             },
           },
           {
@@ -10476,8 +10659,18 @@ export default class VideoPrototype extends DCLogic {
       homeDown: (e) => {
         const el = this.homeScRef.current;
         if (!el || e.pointerType !== 'mouse' || e.button !== 0) return;
-        this.hdrag = { y: e.clientY, top: el.scrollTop, moved: false, el, v: 0, t: performance.now(), py: e.clientY };
+        this.hdrag = {
+          tapStop: !!(el._gl && performance.now() - el._gl < 150),
+          y: e.clientY,
+          top: el.scrollTop,
+          moved: false,
+          el,
+          v: 0,
+          t: performance.now(),
+          py: e.clientY,
+        };
         if (el._raf) cancelAnimationFrame(el._raf);
+        el._gl = 0;
         if (e.preventDefault) e.preventDefault();
         const sel = window.getSelection && window.getSelection();
         if (sel && sel.removeAllRanges) sel.removeAllRanges();
@@ -10485,10 +10678,15 @@ export default class VideoPrototype extends DCLogic {
       homeMove: (e) => {
         const d = this.hdrag;
         if (!d) return;
+        if (e.buttons === 0) {
+          this.hdrag = null;
+          d.el.style.cursor = '';
+          return;
+        }
         const r = d.el.getBoundingClientRect();
         const k = r.height / (d.el.offsetHeight || r.height) || 1;
         const dy = (e.clientY - d.y) / k;
-        if (!d.moved && Math.abs(dy) > 6) {
+        if (!d.moved && Math.abs(dy) > 8) {
           d.moved = true;
           d.el.style.cursor = 'grabbing';
         }
@@ -10505,7 +10703,19 @@ export default class VideoPrototype extends DCLogic {
       homeUp: () => {
         const d = this.hdrag;
         this.hdrag = null;
-        if (!d || !d.moved) return;
+        if (!d) return;
+        if (!d.moved) {
+          if (d.tapStop) {
+            const sw0 = (ev) => {
+              ev.stopPropagation();
+              ev.preventDefault();
+              d.el.removeEventListener('click', sw0, true);
+            };
+            d.el.addEventListener('click', sw0, true);
+            setTimeout(() => d.el.removeEventListener('click', sw0, true), 300);
+          }
+          return;
+        }
         d.el.style.cursor = '';
         const swallow = (ev) => {
           ev.stopPropagation();
@@ -10522,7 +10732,10 @@ export default class VideoPrototype extends DCLogic {
             last = now;
             d.el.scrollTop -= v * dt;
             v *= Math.pow(0.996, dt);
-            if (Math.abs(v) > 0.02) d.el._raf = requestAnimationFrame(stepF);
+            if (Math.abs(v) > 0.02) {
+              d.el._gl = performance.now();
+              d.el._raf = requestAnimationFrame(stepF);
+            } else d.el._gl = 0;
           };
           d.el._raf = requestAnimationFrame(stepF);
         }
@@ -10550,6 +10763,10 @@ export default class VideoPrototype extends DCLogic {
       dropMove: (e) => {
         const d = this.drag;
         if (!d) return;
+        if (e.buttons === 0) {
+          this.drag = null;
+          return;
+        }
         e.stopPropagation();
         const r = d.el.getBoundingClientRect();
         const k = r.height / (d.el.offsetHeight || r.height) || 1;
@@ -10601,6 +10818,7 @@ export default class VideoPrototype extends DCLogic {
       navOpen: !!s.navOpen,
       navPe: s.navOpen ? 'auto' : 'none',
       navLayout: isDesk ? 'side' : isTab ? 'center' : 'bottom',
+      navWeb: s.chan === 'web' || isDesk,
       navRub: this.navRubrics(),
       navSc: this.navShortcuts(),
       openNavCustom: () => this.setState({ navOpen: true }),
@@ -10683,9 +10901,10 @@ export default class VideoPrototype extends DCLogic {
           },
           long: () => this.openLong(it.long, s.screen === 'horiz' ? 'horiz' : 'reader'),
         };
+        const sl = VideoPrototype.isSameLen(it) || VideoPrototype.isSameLen(this.curVid());
         return [
-          ['short', 'Court'],
-          ['normal', 'Normal'],
+          ['short', sl ? 'Vertical' : 'Version courte'],
+          ['normal', sl ? 'Horizontal' : 'Version longue'],
           ['long', 'Grand format'],
         ].map(([k, l]) => {
           const on = curF === k;
@@ -10993,8 +11212,8 @@ export default class VideoPrototype extends DCLogic {
       longSub: L.subs.length ? L.subs[s.tick % L.subs.length] : '',
       longElapsed: fmtT(el),
       longPct: ((el / L.secs) * 100).toFixed(1) + '%',
-      rotate: () => this.setState({ landscape: true }),
-      unrotate: () => this.setState({ landscape: false }),
+      rotate: () => this.setState({ landscape: true }, () => this.syncOrientFormat()),
+      unrotate: () => this.setState({ landscape: false }, () => this.syncOrientFormat()),
       backFromLong: () => {
         if (s.longFrom === 'article') this.setState({ screen: 'article', artIn: false });
         else if (s.longFrom === 'reader') this.setState({ screen: 'reader', rBack: true });
