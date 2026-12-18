@@ -158,10 +158,11 @@ export default class VideoPrototype extends DCLogic {
       }
     } catch (e) {}
   }
+  // Boucles vidéo (teasers d’article, sans son) : seulement un bouton pause / lecture, ni son ni progression.
   static vChrome(m) {
     m.insertAdjacentHTML(
       'beforeend',
-      '<span class="lt-vprog" aria-hidden="true"><span></span></span><button type="button" class="lt-vbtn" aria-label="Activer le son"><svg class="lt-ic-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l5-4v14l-5-4H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg><svg class="lt-ic-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l5-4v14l-5-4H4z"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"></path></svg></button>',
+      '<button type="button" class="lt-vbtn" aria-label="Mettre la vidéo en pause"><svg class="lt-ic-off" width="14" height="14" viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0h3v10H0zM5 0h3v10H5z"></path></svg><svg class="lt-ic-on" width="14" height="14" viewBox="0 0 8 10" fill="currentColor" aria-hidden="true"><path d="M0 0l8 5-8 5z"></path></svg></button>',
     );
   }
   static dsBase() {
@@ -497,43 +498,43 @@ export default class VideoPrototype extends DCLogic {
         h: 'media/a036f9c6d0e9c64906f35c11dcf8055d.mp4',
         v: 'media/a278f7daef63172ae008ef29fc96d055.mp4',
         hi: 'media/9bc7727cf744200f7dd64635cc6d0bab.jpg',
-        vi: 'media/88f860731d05cefed180d5339673f43c.jpg',
+        vi: 'media/ea1e6945185a2194173f9a6cd03657dd.jpg',
       },
       ladyo: {
         h: 'media/390515d3797cc77dea3c8ce599017b74.mp4',
         v: 'media/e96eda73dca7004fec62a8ba387bb2ed.mp4',
         hi: 'media/3c6763180f1c3c8c7848df0b4f410d84.jpg',
-        vi: 'media/f40dfad972c9ed2b73edac947f9fa1d8.jpg',
+        vi: 'media/911d38b446e73072e886c34c3a8c3040.jpg',
       },
       india: {
         h: 'media/6e46402215c364c1b2bc630ebb2fce1e.mp4',
         v: 'media/66dd0e4d2d8f95a2115bf6f47cd41a20.mp4',
         hi: 'media/f51df3fbef5ea616cdffab689d39593b.jpg',
-        vi: 'media/366a22cad304f897a0ef3016561b51bf.jpg',
+        vi: 'media/01c31fb037f465990fc43a4818bbc833.jpg',
       },
       chiesa: {
         h: 'media/9502c34230b846a653a74f38935e2604.mp4',
         v: 'media/a5dc2226846bd24ea5dcc4a0a8c888fe.mp4',
         hi: 'media/b6d82b085cba4a44610a9e7271400f3c.jpg',
-        vi: 'media/cf3f7815b7145ed2da71915858ef999c.jpg',
+        vi: 'media/6f515a194cc8e28495fb0bbd97297d96.jpg',
       },
       cfcand: {
         h: 'media/216708f85bd6b696c7113165cd51f6f7.mp4',
         v: 'media/ebbf4b12f123c47e0e0ea5843e352fd7.mp4',
         hi: 'media/aa63ffe3575e1ddf50c8d36f526d7f1d.jpg',
-        vi: 'media/5283078834c46afc06e5cb0f8cc690b5.jpg',
+        vi: 'media/d1598a979bc8cf2b27fbdeff49ccdab1.jpg',
       },
       spacedc: {
         h: 'media/f22d22460d2dd9c861f57c97490441fe.mp4',
         v: 'media/e73d282e68e1f224ed06f51de32e1ac4.mp4',
         hi: 'media/4f9ca7c3a15c40fdf61bc562d532ec97.jpg',
-        vi: 'media/d3d02930e6424e301996b87f90acdf36.jpg',
+        vi: 'media/f483f832f1fd5858f3b7f3dfb5a0f05a.jpg',
       },
       gta: {
         h: 'media/6b802f057d87a4e5bf7137d331919d41.mp4',
         v: 'media/7c9a4b6cb56304d0e3862ac778a32f9c.mp4',
         hi: 'media/668cd32c0808aa4196071d8c734408d1.jpg',
-        vi: 'media/5155142ecbb4ddfa621bbdd948ef8ce8.jpg',
+        vi: 'media/d53b006784715a3aedbb8d34f93312e7.jpg',
       },
     };
     const CATDATA = [
@@ -1330,7 +1331,8 @@ export default class VideoPrototype extends DCLogic {
       if (ca) ca.items = [pk('diet'), pk('india')].map((x) => Object.assign(x, { rub: 'ACTUALITÉ' }));
       const cd = CATS.find((c) => c.name === 'Décryptages');
       const ret = {
-        img: 'media/1a6afd13d6242ca310d2c4cdf96a4ce8.jpg',
+        typo: true,
+        img: 'media/66047a17fb89d189520942818d9f20ac.jpg',
         thumb: 'media/0aeb404b7d13bf3e4c375c6b084ed7fc.jpg',
         himg: 'media/0aeb404b7d13bf3e4c375c6b084ed7fc.jpg',
         drawn: false,
@@ -1355,13 +1357,15 @@ export default class VideoPrototype extends DCLogic {
         key: 'retraite',
       };
       if (cd) cd.items = [pk('ladyo'), ret].map((x) => Object.assign(x, { rub: 'DÉCRYPTAGES' }));
+      if (CATS[0] && !CATS[0].items.some((x) => x.key === 'retraite'))
+        CATS[0].items.splice(8, 0, Object.assign({}, ret));
     }
     {
       const cl = CATS.find((c) => c.name === 'Little Sister');
       if (cl)
         cl.items = [
           {
-            img: 'media/40248f1297428e70cdc6e9c3d7dd6527.jpg',
+            img: 'media/2beaff977904d19ee2e6fbc2d688a81c.jpg',
             typo: true,
             thumb: 'media/d83496fe0e560d57f7ccf3d649ec3111.jpg',
             himg: 'media/d83496fe0e560d57f7ccf3d649ec3111.jpg',
@@ -1390,7 +1394,7 @@ export default class VideoPrototype extends DCLogic {
             rub: 'LITTLE SISTER',
           },
           {
-            img: 'media/510fc50454ad12cfc617ca3ae0a047d9.jpg',
+            img: 'media/c905810869e450d310c7f8ec3fa49623.jpg',
             typo: true,
             thumb: 'media/28cf2125fe82dac8115a8be931eff894.jpg',
             himg: 'media/28cf2125fe82dac8115a8be931eff894.jpg',
@@ -1423,8 +1427,8 @@ export default class VideoPrototype extends DCLogic {
         const cl2 = CATS.find((c) => c.name === 'Little Sister');
         const XV = [
           {
-            img: 'media/ecbff02bf57e5804e78cbe17fc301f3a.jpg',
-            vimg: 'media/ecbff02bf57e5804e78cbe17fc301f3a.jpg',
+            img: 'media/856eefd6fbb46d3b8878bc6510f133d2.jpg',
+            vimg: 'media/856eefd6fbb46d3b8878bc6510f133d2.jpg',
             thumb: 'media/c289e290a8636676912b6ca25476b781.jpg',
             himg: 'media/c289e290a8636676912b6ca25476b781.jpg',
             drawn: false,
@@ -1447,8 +1451,8 @@ export default class VideoPrototype extends DCLogic {
             typo: true,
           },
           {
-            img: 'media/b6add0bc8ba21471d3deee0903aec22d.jpg',
-            vimg: 'media/b6add0bc8ba21471d3deee0903aec22d.jpg',
+            img: 'media/1e7aa923ea815717b65cdcf879372d8d.jpg',
+            vimg: 'media/1e7aa923ea815717b65cdcf879372d8d.jpg',
             thumb: 'media/c12e2df382da868dcee04df377b0dccb.jpg',
             himg: 'media/c12e2df382da868dcee04df377b0dccb.jpg',
             drawn: false,
@@ -1735,29 +1739,36 @@ export default class VideoPrototype extends DCLogic {
     if (!s.tApplied) return 'A';
     return ((s.tCfg || {}).cadI | 0) === 0 ? 'AB' : 'B';
   }
+  // Ordre des articles par moment ; dans chaque rubrique, les articles à boucle vidéo viennent en premier (même ordre sur mobile, tablette et web).
   static LT_POOLS = {
+    // Boucles vidéo remontées : sous l’article de tête, deux articles à boucle (CPI ⇄ Afghanes, descendu dans Société et Monde ;
+    // Quai 9 ⇄ Nyon, descendu dans Suisse). Choix de la rédaction : la série d’été genevoise (Meyrin, Jardin Robinson : boucles) ;
+    // Rente ou capital descend dans Suisse (la Shoah reste dans Chroniques). Au retour (AB) et en phase B, même logique.
     A: {
-      fort: [0, 26, 10, 5, 22],
-      suisse: [19, 21, 30, 46, 25],
-      monde: [8, 7, 29, 15, 44],
+      fort: [0, 29, 21, 5, 22],
+      suisse: [19, 10, 16, 30, 25],
+      monde: [8, 44, 26, 7, 15],
       dossier: [4, 33, 24],
       economie: [16, 31, 13, 47, 40],
+      choix: [46, 48, 47, 49],
       extra: [39],
     },
     AB: {
-      fort: [11, 0, 26, 10, 5],
-      suisse: [19, 20, 30, 46, 25],
-      monde: [8, 7, 29, 28, 44],
+      fort: [11, 0, 29, 21, 5],
+      suisse: [19, 20, 10, 16, 30],
+      monde: [8, 28, 44, 26, 7],
       dossier: [43, 33, 24],
       economie: [16, 31, 13, 47, 40],
+      choix: [46, 48, 47, 49],
       extra: [39],
     },
     B: {
-      fort: [11, 6, 12, 32, 9],
-      suisse: [20, 23, 18, 48, 41],
-      monde: [28, 43, 37, 14, 42],
+      fort: [11, 28, 23, 32, 9],
+      suisse: [20, 12, 36, 18, 41],
+      monde: [37, 6, 43, 14, 27],
       dossier: [17, 49, 45],
       economie: [27, 36, 35, 34, 38],
+      choix: [48, 42, 34, 38],
       extra: [],
     },
   };
@@ -1829,7 +1840,7 @@ export default class VideoPrototype extends DCLogic {
   }
   ltPool(ph) {
     const P = VideoPrototype.LT_POOLS[ph] || VideoPrototype.LT_POOLS.A;
-    return [].concat(P.fort, P.suisse, P.monde, P.dossier, P.economie, P.extra);
+    return [].concat(P.fort, P.suisse, P.monde, P.dossier, P.economie, P.choix || [], P.extra);
   }
   ltArt(i) {
     return this.lt5().a[i];
@@ -1915,6 +1926,7 @@ export default class VideoPrototype extends DCLogic {
       suisse: P.suisse.map(row),
       economie: P.economie.map(row),
       dossier: P.dossier.map(row),
+      choix: (P.choix || []).map(row),
       sciences: rot(P.economie, 2).map(row),
       culture: P.extra.concat(P.economie).slice(0, 5).map(row),
       sport: rot(P.monde, 1).map(row),
@@ -1923,16 +1935,16 @@ export default class VideoPrototype extends DCLogic {
     const VPICK = {
       fort: [[0, '0:20', 1]],
       monde: [
-        [2, '0:20'],
-        [4, '0:20'],
         [0, '0:20', 1],
+        [1, '0:20'],
+        [2, '0:20'],
       ],
       suisse: [
-        [3, '0:20'],
-        [1, '0:20'],
         [0, '0:20', 1],
+        [1, '0:20'],
+        [2, '0:20'],
       ],
-      economie: [
+      /* les articles à boucle vidéo d’abord */ economie: [
         [2, '0:20', 1],
         [4, '0:20'],
         [1, '0:20'],
@@ -1958,6 +1970,15 @@ export default class VideoPrototype extends DCLogic {
       ],
       dossier: [[2, '0:20']],
     };
+    /* sans boucle, un article n’est pas une vidéo : seuls les articles à boucle de Monde/Suisse gardent leur extrait ; le Choix de la rédaction montre les boucles de ses articles */
+    ['monde', 'suisse'].forEach((k) => {
+      VPICK[k] = VPICK[k].filter((p) => p[2] || VideoPrototype.LT_CLIP[P[k][p[0]]]);
+    });
+    /* Temps fort : sous l’article de tête, les articles qui ont une boucle la montrent (CPI, Quai 9, désir des femmes, policiers lausannois…) */
+    VPICK.fort = [[0, '0:20', 1]].concat(
+      P.fort.map((n, i) => [i, '0:20']).filter((p) => p[0] > 0 && VideoPrototype.LT_CLIP[P.fort[p[0]]]),
+    );
+    VPICK.choix = (P.choix || []).map((n, i) => [i, '0:20']).filter((p) => VideoPrototype.LT_CLIP[P.choix[p[0]]]);
     const VB = {};
     Object.keys(SEC).forEach((k) => {
       const items = SEC[k].map(([title, img, readTime, lead, live, n]) =>
@@ -2037,7 +2058,8 @@ export default class VideoPrototype extends DCLogic {
         type: 'video',
         key: k,
         title: v.title,
-        img: v.img || v.himg || v.thumb,
+        img: VideoPrototype.LT_VPIC[k] || v.img || v.himg,
+        toneFrom: v.img,
         video: clip,
         duration: v.dur,
         rubric: 'Vidéo · ' + (v.tag2 || v.tag1 || 'Le Temps'),
@@ -2054,18 +2076,89 @@ export default class VideoPrototype extends DCLogic {
       const x = o[(h + q * 5) % o.length];
       if (loin.indexOf(x) < 0) loin.push(x);
     }
-    const P = VideoPrototype.LT_POOLS[ph] || VideoPrototype.LT_POOLS.A;
-    const top = [P.suisse[0], P.fort[2], P.monde[0], P.fort[1], P.economie[0], P.suisse[2], P.dossier[0]]
-      .filter(notCur)
-      .slice(0, 5);
     const ins = (arr, v) => {
       const o = arr.slice();
       if (v) o.splice(Math.min(2, o.length), 0, v);
       return o;
     };
-    const v1 = vcard(VK[h % VK.length]),
-      v2 = vcard(VK[(h + 3) % VK.length]);
-    return { loin: ins(loin.slice(0, 5).map(card), v1), lus: ins(top.slice(0, 4).map(card), v2) };
+    const VL = VK.filter((k) => k !== VideoPrototype.LT_LUS_VID);
+    const v1 = vcard(VL[h % VL.length]);
+    return { loin: ins(loin.slice(0, 5).map(card), v1), lus: this.ltMostRead() };
+  }
+  // « Les plus lus » : une seule liste, la même sur la home et en bas des articles (4 articles + une carte vidéo en 3e position).
+  static LT_LUS_VID = 'pogo';
+  // Vignettes 16:9 des « Voir aussi » sans vignette titrée : titre sur sa couleur, image fondue à droite (comme les autres vidéos).
+  static LT_VLAND = {
+    muse: 'media/f1768fe9737a7da196d7e105dbe51766.jpg',
+    pogo: 'media/0e9a0da0fc973a6c5b5b80c399ce599f.jpg',
+    retraite: 'media/d7be3dc6acd167a945d119e71a006260.jpg',
+  };
+  // Image des cartes vidéo de la recirculation : la même photo que la vignette de la vidéo, recadrée en 3:2.
+  static LT_VPIC = {
+    india: 'media/4ce0371689d359cb50fc7490f2e98b9f.jpg',
+    gta: 'media/ffd5562d96be332cca8452c3ab278b70.jpg',
+    nuc26: 'media/86520eb3968d98b92f17c891f2d2358f.jpg',
+    spacedc: 'media/dfe5ffe4830888c98838b6ed9c4246a7.jpg',
+    pogo: 'media/fa7bc12d4e533fe19446e48c2c811219.jpg',
+    retraite: 'media/d4b10916a4735f5687d732320a011463.jpg',
+    muse: 'media/79876ff5bf6ea9cd8146a59f733d8ec8.jpg',
+    ue21: 'media/bc2acf2cf43ea89a1298b3b74ee8552f.jpg',
+  };
+  ltRecOpen(it) {
+    if (it && (it.type === 'webinar' || it.type === 'video') && it.key) {
+      const { CATS } = this.d();
+      const c = CATS.find((x) => x.items.some((v) => v.key === it.key));
+      if (c) {
+        const k = c.items.findIndex((v) => v.key === it.key);
+        this.setState({ cat: c.id });
+        this.state.cat = c.id;
+        this.openReader(k, false, 'page', true);
+        return;
+      }
+    }
+    this.openArticle({ title: it.title, img: it.img, gif: '', shots: [it.img, it.img, it.img], fx: 'lt-fx-none' });
+  }
+  // Articles qui ne sont pas sur la home (sans doublon) : Suggéré pour vous (5), Divers (3), puis Les plus lus (4, boucles d’abord).
+  ltOther(ph) {
+    ph = ph || this.ltPhase();
+    const here = this.ltPool(ph);
+    return this.ltPool(ph === 'B' ? 'A' : 'B').filter((i, x, a) => here.indexOf(i) < 0 && a.indexOf(i) === x);
+  }
+  ltMostRead() {
+    const L = this.lt5().a;
+    const ph = this.ltPhase();
+    const P = VideoPrototype.LT_POOLS[ph] || VideoPrototype.LT_POOLS.A;
+    const card = (i) => {
+      const a = L[i];
+      const clip = VideoPrototype.LT_CLIP[i];
+      return Object.assign(
+        { n: i, title: a.title, img: (clip && VideoPrototype.LT_POSTER[i]) || a.img, rubric: a.rub, meta: a.readTime },
+        clip ? { video: clip, loop: true } : {},
+      );
+    };
+    const k = VideoPrototype.LT_LUS_VID;
+    const v = this.ltVid(k);
+    const vc = v
+      ? {
+          type: 'video',
+          key: k,
+          title: v.title,
+          img: VideoPrototype.LT_VPIC[k] || v.img || v.himg,
+          toneFrom: v.img,
+          video: v.clipH || v.clipV || '',
+          duration: v.dur,
+          rubric: 'Vidéo · ' + (v.tag2 || v.tag1 || 'Le Temps'),
+          meta: 'Vidéo · ' + v.dur,
+        }
+      : null;
+    const rest = this.ltOther(ph).slice(8);
+    const arts = rest
+      .filter((i) => VideoPrototype.LT_CLIP[i])
+      .concat(rest.filter((i) => !VideoPrototype.LT_CLIP[i]))
+      .slice(0, 4)
+      .map(card);
+    /* aucun doublon avec la home, Suggéré pour vous ou Divers */ if (vc) arts.splice(2, 0, vc);
+    return arts;
   }
   lt5() {
     return (
@@ -2500,8 +2593,7 @@ export default class VideoPrototype extends DCLogic {
             id: 7,
             title:
               '«D’abord il s’agit de devenir riche, ensuite de dominer les femmes»: le masculinisme, ce danger multiforme',
-            chapo:
-              'Coachs en séduction, influenceurs, célibataires involontaires, le masculinisme se décline en différents visages, mais son discours reste le même: les hommes doivent dominer les femmes. Une idéologie qui grouille en ligne et capte dans ses filets un public de plus en plus jeune. Analyse avec deux spécialistes québécois d’un mouvement pas si récent',
+            chapo: '',
             authors: [{ name: 'Marion Police', initials: 'MP' }],
             location: '',
             published: 'Publié le 21 juin 2026 à 09:55.',
@@ -6626,7 +6718,14 @@ export default class VideoPrototype extends DCLogic {
       };
       this.dsMove = (e) => {
         if (!d) return;
-        if (e.pointerType === 'mouse' && e.buttons === 0) {
+        if (document.querySelector('[data-sortdrag]')) {
+          d = null;
+          return;
+        }
+        /* une rubrique tenue dans « Personnaliser » : seule elle bouge */ if (
+          e.pointerType === 'mouse' &&
+          e.buttons === 0
+        ) {
           this.dsUp();
           return;
         }
@@ -6750,8 +6849,8 @@ export default class VideoPrototype extends DCLogic {
           g.dist = 0;
           g.scrolled = false;
           g.t = e.target;
-          g.momentum = now - lastSc < 140 && holds(lastEl, e.target);
-        };
+          g.momentum = !!(lastEl && lastEl._gl && now - lastEl._gl < 140) && holds(lastEl, e.target);
+        }; // seul un élan du prototype (glisser à la souris) est arrêté par un appui ; un défilement natif (molette, trackpad) n’avale plus le clic
         this.tgMove = (e) => {
           if (g.on) g.dist = Math.max(g.dist, Math.hypot(e.clientX - g.x, e.clientY - g.y));
         };
@@ -6847,7 +6946,7 @@ export default class VideoPrototype extends DCLogic {
       if (!feed || !t || !feed.contains(t) || this.state.screen !== 'home') return;
       {
         const ti = feed.querySelector(
-          '[data-topapp] img[src="media/2d91147b4a35e2a3dbfe79694594ef32.jpg"], img[src="media/9bc7727cf744200f7dd64635cc6d0bab.jpg"]',
+          '[data-topapp] img[src="media/eb194886fc52407e27588fe94ba44dfe.jpg"], img[src="media/9bc7727cf744200f7dd64635cc6d0bab.jpg"]',
         );
         let c = ti;
         while (c && c.parentElement && !(c.parentElement.style && c.parentElement.style.overflowX === 'auto'))
@@ -7020,33 +7119,25 @@ export default class VideoPrototype extends DCLogic {
     document.addEventListener('click', this.onCardClick);
     // Vidéos des teasers (muettes en autoplay) : un clic sur l’image active le son et montre la progression, sans quitter la page.
     this.onVidClick = (e) => {
-      let v = e.target && e.target.closest ? e.target.closest('.lt-vid') : null;
-      if (!v && typeof e.clientX === 'number') {
-        const top = document.elementFromPoint(e.clientX, e.clientY);
-        const all = Array.prototype.slice.call(document.querySelectorAll('.lt-vid')).reverse();
-        v =
-          all.find((el) => {
-            const r = el.getBoundingClientRect();
-            if (!r.width || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-              return false;
-            return !top || el.contains(top) || (el.parentElement && el.parentElement.contains(top));
-          }) || null;
-      }
-      if (!v) return;
+      const btn = e.target && e.target.closest ? e.target.closest('.lt-vid .lt-vbtn') : null;
+      if (!btn) return; // un clic ailleurs sur la boucle ouvre l’article, comme sur une image
+      const v = btn.closest('.lt-vid');
       e.preventDefault();
       e.stopPropagation();
       if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      const on = !v.classList.contains('lt-snd');
-      document.querySelectorAll('.lt-vid.lt-snd').forEach((o) => {
-        if (o !== v) {
-          o.classList.remove('lt-snd');
-          const b = o.querySelector('.lt-vbtn');
-          if (b) b.setAttribute('aria-label', 'Activer le son');
+      const paused = !v.classList.contains('lt-snd');
+      v.classList.toggle('lt-snd', paused);
+      v.classList.toggle('lt-frozen', paused);
+      btn.setAttribute('aria-label', paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
+      let vids = v.querySelectorAll('video');
+      if (!vids.length && v.parentElement) vids = v.parentElement.querySelectorAll('video');
+      vids.forEach((x) => {
+        if (paused) x.pause();
+        else {
+          const p = x.play();
+          if (p && p.catch) p.catch(() => {});
         }
       });
-      v.classList.toggle('lt-snd', on);
-      const b = v.querySelector('.lt-vbtn');
-      if (b) b.setAttribute('aria-label', on ? 'Couper le son' : 'Activer le son');
     };
     window.addEventListener('click', this.onVidClick, true);
     this.onPlayTap = (e) => {
@@ -7223,7 +7314,7 @@ export default class VideoPrototype extends DCLogic {
         const h = b.closest('[data-gif]');
         const v = h && this.d().VB.__all[h.getAttribute('data-gif')];
         if (!v || !v.dur) return;
-        const sm = /122px/.test(b.getAttribute('style') || '');
+        const sm = /(122|132)px/.test(b.getAttribute('style') || '');
         if (!sm)
           b.insertAdjacentHTML(
             'beforeend',
@@ -7249,7 +7340,7 @@ export default class VideoPrototype extends DCLogic {
           b.classList.contains('lt-vid') ||
           !b.querySelector(':scope > .lt-mont') ||
           b.querySelector(':scope > .lt-mont.lt-fx-still') ||
-          /122px/.test(b.getAttribute('style') || '')
+          /(122|132)px/.test(b.getAttribute('style') || '')
         )
           return;
         b.classList.add('lt-vid');
@@ -7652,7 +7743,25 @@ export default class VideoPrototype extends DCLogic {
     const vh = Math.max(0, Math.min(r.bottom, sr.bottom) - Math.max(r.top, sr.top));
     return (vw * vh) / (r.width * r.height) > 0.25;
   }
+  // Quand une vidéo s’ouvre depuis un article, on garde la position de lecture pour y revenir au retour.
+  artScrollBox() {
+    return document.querySelector('[data-artroot] > div');
+  }
+  restoreArtScroll() {
+    const y = this._artY;
+    if (!y) return;
+    [60, 250, 600].forEach((t) =>
+      setTimeout(() => {
+        const b = this.artScrollBox();
+        if (b && this.state.screen === 'article') b.scrollTop = y;
+      }, t),
+    );
+  }
   openReader(idx, fromTab, list, keepOrient) {
+    if (this.state.screen === 'article') {
+      const b = this.artScrollBox();
+      this._artY = b ? b.scrollTop : 0;
+    } else if (this.state.screen !== 'reader') this._artY = 0;
     const fromCat = list === 'page';
     setTimeout(() => {
       this.watched();
@@ -7784,6 +7893,14 @@ export default class VideoPrototype extends DCLogic {
       const r = this.realArt(data.title);
       if (r) data = Object.assign({}, data, r, { rub: data.rub || r.rub });
     }
+    /* un article qui a une boucle la garde en haut de l’article, d’où qu’on l’ouvre (Suggéré pour vous, Les plus lus, Pour aller plus loin…) */
+    if (data && data.title && !data.gif) {
+      const L = this.lt5().a;
+      const k = VideoPrototype.realKey(data.title);
+      const n = Object.keys(L).find((i) => VideoPrototype.realKey(L[i].title) === k);
+      const clip = n != null && VideoPrototype.LT_CLIP[n];
+      if (clip) data = Object.assign({}, data, { gif: clip });
+    }
     const sc = this.state.screen;
     const vid = ['reader', 'horiz', 'long', 'revue'].indexOf(sc) >= 0;
     this.setState(
@@ -7826,15 +7943,21 @@ export default class VideoPrototype extends DCLogic {
     }, 280);
   }
   closeReader() {
-    if (this.state.screen === 'horiz' && this.state.readerFrom === 'article')
-      return this.go({ screen: 'article', artIn: false, closing: false, hzIn: false });
+    if (this.state.screen === 'horiz' && this.state.readerFrom === 'article') {
+      this.go({ screen: 'article', artIn: false, closing: false, hzIn: false });
+      this.restoreArtScroll();
+      return;
+    }
     if (this.state.screen !== 'reader' || this.state.closing)
       return this.go({ screen: this.state.readerFrom === 'mosaic' ? 'mosaic' : 'home', active: 'une', closing: false });
     this.setState({ closing: true });
     clearTimeout(this.closeT);
     const back =
       this.state.readerFrom === 'article' ? 'article' : this.state.readerFrom === 'mosaic' ? 'mosaic' : 'home';
-    this.closeT = setTimeout(() => this.go({ screen: back, active: 'une', closing: false }), 300);
+    this.closeT = setTimeout(() => {
+      this.go({ screen: back, active: 'une', closing: false });
+      if (back === 'article') this.restoreArtScroll();
+    }, 300);
   }
 
   // Articles réels du Temps (archive), affichés à l’ouverture d’un article depuis la Une.
@@ -8011,7 +8134,21 @@ export default class VideoPrototype extends DCLogic {
         },
         ap ? this.retPatch() : {},
       ),
+      () => this.homeToTop(),
     );
+  }
+  /* au retour (app ou site), la page d’accueil repart du haut */
+  homeToTop() {
+    const go = () => {
+      const r = document.querySelector('[data-ltroot]') || document.body;
+      r.querySelectorAll('*').forEach((el) => {
+        if (el.scrollTop > 0 && !el.closest('[data-artroot]')) el.scrollTop = 0;
+      });
+      if (window.scrollY) window.scrollTo(0, 0);
+    };
+    go();
+    requestAnimationFrame(go);
+    setTimeout(go, 120);
   }
   sendNotif() {
     this.goPhoneHome();
@@ -12823,43 +12960,126 @@ export default class VideoPrototype extends DCLogic {
       sceneCls: isDesk ? 'lt-wide lt-desk' : isTab ? 'lt-wide lt-tab' : 'lt-phonedev',
       editorsItems: (() => {
         const ea = this.elecArticle();
-        const E = this.d().VB.economie.items;
+        const E = this.d().VB.choix.items;
         return [{ title: ea.title, time: 'Il y a 14 h.', image: ea.img }].concat(
-          [0, 1, 3].map((j) => ({ title: E[j].title, time: this.ltArt(E[j].n).rub, image: E[j].img })),
+          E.slice(0, 3).map((it) => {
+            const clip = VideoPrototype.LT_CLIP[it.n];
+            return Object.assign(
+              {
+                title: it.title,
+                time: this.ltArt(it.n).rub,
+                image: (clip && VideoPrototype.LT_POSTER[it.n]) || it.img,
+              },
+              clip ? { loop: clip } : {},
+            );
+          }),
         );
       })(),
       // Un clic sur une carte d’une section du design system ouvre l’article dont elle porte le titre (seulement s’il existe un vrai article derrière).
       titleTap: (e) => {
         const T = this.titleIndex();
-        let el = e.target;
-        for (let k = 0; el && k < 10; k++, el = el.parentElement) {
-          const t = VideoPrototype.realKey(el.innerText || '');
-          if (!t) continue;
-          const hit = T.find((x) => t.indexOf(x.k) >= 0);
-          if (hit) {
+        const root = (e.target && e.target.closest && e.target.closest('[data-tt]')) || e.currentTarget;
+        if (!root || !root.querySelectorAll) return;
+        const x = e.clientX,
+          y = e.clientY;
+        const keyOf = (el) => VideoPrototype.realKey(el.innerText || el.textContent || '');
+        // le carrousel capture le pointeur : la cible du clic est la piste entière, donc on cherche la carte sous le point cliqué
+        const leaves = [...root.querySelectorAll('h1,h2,h3,h4,p,span,a,div')].filter(
+          (el) =>
+            el.childElementCount === 0 ||
+            [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 12),
+        );
+        const titleOf = (el) => {
+          const k = keyOf(el);
+          return k.length > 12 ? T.find((t) => t.k === k || (k.length > 30 && t.k.indexOf(k) === 0)) : null;
+        };
+        const count = (el) => leaves.filter((l) => el.contains(l) && titleOf(l)).length;
+        for (const l of leaves) {
+          const hit = titleOf(l);
+          if (!hit) continue;
+          let c = l;
+          while (c.parentElement && c.parentElement !== root && count(c.parentElement) === 1) c = c.parentElement;
+          const r = c.getBoundingClientRect();
+          if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
             e.preventDefault();
             this.openArticle(hit.open());
             return;
           }
         }
       },
+      // « Articles les plus lus » de la home app/tablette : la même liste qu’en bas des articles, carte vidéo comprise
+      mostReadItems: this.ltMostRead().map((it) =>
+        it.type === 'video'
+          ? {
+              type: 'video',
+              title: it.title,
+              image: it.toneFrom || it.img,
+              video: it.video,
+              duration: it.duration,
+              rubric: (it.rubric || '').replace(/^Vidéo · /, ''),
+              onClick: () => this.ltRecOpen(it),
+            }
+          : Object.assign(
+              { title: it.title, image: it.img, readTime: String(parseInt(this.lt5().a[it.n].readTime, 10) || 4) },
+              it.loop ? { loop: it.video } : {},
+            ),
+      ),
       suggItems: (() => {
         const L = this.lt5().a;
         const ph = this.ltPhase();
         const here = this.ltPool(ph);
         const P = VideoPrototype.LT_POOLS[ph] || VideoPrototype.LT_POOLS.A;
-        const shown = [].concat(P.fort, P.suisse.slice(0, 2), P.monde.slice(0, 2));
-        const pick = here
+        const shown = here;
+        /* rien de ce qui est déjà sur la home */ const pick = here
           .filter((i) => shown.indexOf(i) < 0)
           .concat(this.ltPool(ph === 'B' ? 'A' : 'B').filter((i) => here.indexOf(i) < 0));
-        return pick
-          .slice(0, 8)
-          .map((i) => ({
-            title: L[i].title,
-            time: L[i].rub,
-            image: L[i].img,
-            readTime: String(parseInt(L[i].readTime, 10) || 4),
-          }));
+        return this.ltOther(ph)
+          .slice(0, 5)
+          .map((i) =>
+            Object.assign(
+              {
+                title: L[i].title,
+                time: L[i].rub,
+                image: (VideoPrototype.LT_CLIP[i] && VideoPrototype.LT_POSTER[i]) || L[i].img,
+                readTime: String(parseInt(L[i].readTime, 10) || 4),
+              },
+              VideoPrototype.LT_CLIP[i] ? { loop: VideoPrototype.LT_CLIP[i] } : {},
+            ),
+          );
+      })(),
+      diversItems: (() => {
+        const L = this.lt5().a;
+        const ph = this.ltPhase();
+        const here = this.ltPool(ph);
+        const P = VideoPrototype.LT_POOLS[ph] || VideoPrototype.LT_POOLS.A;
+        const shown = here;
+        /* rien de ce qui est déjà sur la home */ const pick = here
+          .filter((i) => shown.indexOf(i) < 0)
+          .concat(this.ltPool(ph === 'B' ? 'A' : 'B').filter((i) => here.indexOf(i) < 0));
+        return this.ltOther(ph)
+          .slice(5, 8)
+          .map((i) =>
+            Object.assign(
+              {
+                title: L[i].title,
+                time: L[i].rub,
+                image: (VideoPrototype.LT_CLIP[i] && VideoPrototype.LT_POSTER[i]) || L[i].img,
+                readTime: String(parseInt(L[i].readTime, 10) || 4),
+              },
+              VideoPrototype.LT_CLIP[i] ? { loop: VideoPrototype.LT_CLIP[i] } : {},
+            ),
+          );
+      })(),
+      editoItems: (() => {
+        const a = this.lt5().a[35];
+        const au = (a.authors || [])[0] || { name: 'Le Temps', initials: 'LT' };
+        return [
+          {
+            title: a.title,
+            author: { name: au.name, initials: au.initials },
+            readTime: String(parseInt(a.readTime, 10) || 3),
+          },
+        ];
       })(),
       chronItems: (() => {
         const L = this.lt5().a;
@@ -12879,7 +13099,7 @@ export default class VideoPrototype extends DCLogic {
             lead: 'Le protectionnisme américain oblige Bruxelles à choisir entre ses principes et ses usines.',
           },
         ].concat(
-          [31, 35].map((i) => {
+          [31].map((i) => {
             const a = L[i];
             const au = (a.authors || [])[0] || { name: 'Le Temps', initials: 'LT' };
             return {
@@ -13166,7 +13386,7 @@ export default class VideoPrototype extends DCLogic {
           ];
         };
         if (isTab) {
-          const o = { t_fort: L([1, 2, 3, 4].map((i) => T('fort', i, { vid: false }))) };
+          const o = { t_fort: L([1, 2, 3, 4].map((i) => T('fort', i))) };
           ['dossier', 'monde', 'suisse', 'economie', 'sciences', 'culture', 'sport'].forEach((k) => {
             o['t_' + k] = TS(k);
           });
@@ -13273,9 +13493,12 @@ export default class VideoPrototype extends DCLogic {
         const AR = (k, i, loc) => {
           const it = VB[k] && VB[k].items[i];
           if (!it) return null;
+          const clip = VideoPrototype.LT_CLIP[it.n] || '';
           return {
+            clip,
+            hasClip: !!clip,
             title: it.title,
-            img: it.img,
+            img: (clip && VideoPrototype.LT_POSTER[it.n]) || it.img,
             chapo: it.lead || CH,
             meta: (it.readTime || '4') + ' min. de lecture',
             loc: loc || '',
@@ -13314,8 +13537,16 @@ export default class VideoPrototype extends DCLogic {
           AR('regions', 2, 'Vaud'),
           AR('suisse', 3, 'Valais'),
         ]);
-        DHX.f2 = { name: 'Société et Monde', lead: L([AR('monde', 3, 'Bruxelles')]), side: L([AR('monde', 2)]) };
-        DHX.f3 = { name: 'Suisse', lead: L([AR('suisse', 0, 'Berne')]), side: L([AR('suisse', 1), AR('suisse', 2)]) };
+        DHX.f2 = {
+          name: 'Société et Monde',
+          lead: L([AR('monde', 0)]),
+          side: L([AR('monde', 1), AR('monde', 2), AR('monde', 3), AR('monde', 4)]),
+        };
+        DHX.f3 = {
+          name: 'Suisse',
+          lead: L([AR('suisse', 0)]),
+          side: L([AR('suisse', 1), AR('suisse', 2), AR('suisse', 3), AR('suisse', 4)]),
+        };
         DHX.f4 = {
           name: 'Économie',
           lead: L([AR('economie', 0, 'Zurich')]).map((x) =>
@@ -13323,23 +13554,52 @@ export default class VideoPrototype extends DCLogic {
           ),
           side: L([AR('economie', 2), AR('economie', 3), AR('economie', 4)]),
         };
-        DHX.mostRead = [
-          ['suisse', 1],
-          ['fort', 1],
-          ['monde', 0],
-          ['economie', 0],
-          ['fort', 3],
-          ['dossier', 1],
-        ].map(([k, j], n) => {
-          const it = VB[k].items[j];
-          return {
-            n: String(n + 1),
-            title: it.title,
-            img: it.img,
-            meta: it.readTime + ' min. de lecture',
-            read: RD(it.title, it.img),
-          };
-        });
+        DHX.mostRead = this.ltMostRead().map((it, n) =>
+          it.type === 'video'
+            ? {
+                n: String(n + 1),
+                isVid: true,
+                notVid: false,
+                title: it.title,
+                img: it.toneFrom || it.img,
+                clip: it.video,
+                dur: it.duration,
+                rub: (it.rubric || '').replace(/^Vidéo · /, ''),
+                meta: it.meta,
+                read: () => this.ltRecOpen(it),
+              }
+            : {
+                n: String(n + 1),
+                isVid: false,
+                notVid: true,
+                title: it.title,
+                img: it.img,
+                meta: it.meta,
+                hasClip: !!it.loop,
+                clip: it.loop ? it.video : '',
+                read: RD(it.title, this.lt5().a[it.n].img, it.loop ? it.video : ''),
+              },
+        );
+        {
+          /* Suggéré pour vous (5) et Divers (le surplus), comme sur l’app : rien de ce qui est déjà sur la home */ const L5 =
+            this.lt5().a;
+          const pick = this.ltOther();
+          const SG = (a, b) =>
+            pick.slice(a, b).map((i) => {
+              const clip = VideoPrototype.LT_CLIP[i] || '';
+              return {
+                title: L5[i].title,
+                img: (clip && VideoPrototype.LT_POSTER[i]) || L5[i].img,
+                rub: L5[i].rub,
+                meta: (parseInt(L5[i].readTime, 10) || 4) + ' min. de lecture',
+                hasClip: !!clip,
+                clip,
+                read: RD(L5[i].title, L5[i].img, clip),
+              };
+            });
+          DHX.sugg = SG(0, 5);
+          DHX.divers = SG(5, 8);
+        }
         DHX.chapSz = 34;
         DHX.chap = ['publié aujourd’hui', 'publié hier', 'publié lundi'].map((meta) => ({
           title: 'Le départ de Guy Parmelin',
@@ -13440,27 +13700,21 @@ export default class VideoPrototype extends DCLogic {
             T('suisse', 4, { text: true }),
           ]),
           lead: L([T('fort', 0, { ar: '16 / 9', fs: 'var(--text-3xl-font-size)', chapoOn: true })]),
-          related: L([
-            T('fort', 2, { text: true, fs: 'var(--text-md-font-size)' }),
-            T('economie', 4, { text: true, fs: 'var(--text-md-font-size)' }),
-          ]),
-          grid: L([
-            T('suisse', 3, { fs: 'var(--text-md-font-size)' }),
-            T('monde', 0, { fs: 'var(--text-md-font-size)' }),
-            T('monde', 4, { fs: 'var(--text-md-font-size)' }),
-            T('economie', 2, { fs: 'var(--text-md-font-size)' }),
-          ]),
+          related: [],
+          grid: L(
+            [1, 2, 3, 4].map((i) => T('fort', i, { fs: 'var(--text-md-font-size)' })),
+          ) /* le reste du « Temps fort », dans le même ordre que sur mobile */,
           choix: L([
             (() => {
               const ea = this.elecArticle();
               return {
-                key: 'elec',
-                isVid: true,
-                isImg: false,
+                key: '',
+                isVid: false,
+                isImg: true /* pas une boucle : image fixe */,
                 s1: ea.teaser[0],
                 s2: ea.teaser[1],
                 s3: ea.teaser[2],
-                fx: 'lt-fx-none',
+                fx: 'lt-fx-still',
                 img: ea.img,
                 ar: '3 / 2',
                 title: ea.title,
@@ -13475,10 +13729,7 @@ export default class VideoPrototype extends DCLogic {
                 },
               };
             })(),
-            T('economie', 0, { fs: 'var(--text-md-font-size)' }),
-            T('monde', 1, { fs: 'var(--text-md-font-size)' }),
-            T('economie', 1, { fs: 'var(--text-md-font-size)' }),
-            T('economie', 3, { fs: 'var(--text-md-font-size)' }),
+            ...[0, 1, 2, 3].map((i) => T('choix', i, { fs: 'var(--text-md-font-size)' })),
           ]).map((x) => Object.assign(x, { spons: 'Avec le soutien d’un partenaire' })),
           secs: [
             sec('Guerre en Ukraine', 'dossier', 2, [1, 0], true, { afterPlusLus: true }),
@@ -13720,8 +13971,9 @@ export default class VideoPrototype extends DCLogic {
       rotateHint: isTab
         ? 'Tournez la tablette pour regarder en plein écran.'
         : 'Tournez le téléphone pour regarder en plein écran.',
-      navArrows: rdWide,
-      goPrev: () => this.step(-1),
+      navArrows: isDesk,
+      /* tablette (portrait ou paysage) : comme le mobile en plus grand, sans bouton « En continu » ni flèches */ goPrev:
+        () => this.step(-1),
       goNext: () => this.step(1),
       arrowsR: 'calc(50% - ' + (colW / 2 + 76) + 'px)',
       tlBtnR: 'calc(50% + ' + (colW / 2 + 24) + 'px)',
@@ -13745,20 +13997,7 @@ export default class VideoPrototype extends DCLogic {
         const r = this.ltRecirc(s.artData ? s.artData.title : '');
         return { ltLoin: r.loin, ltLus: r.lus };
       })(),
-      recOpen: (it) => {
-        if (it && (it.type === 'webinar' || it.type === 'video') && it.key) {
-          const { CATS } = this.d();
-          const c = CATS.find((x) => x.items.some((v) => v.key === it.key));
-          if (c) {
-            const k = c.items.findIndex((v) => v.key === it.key);
-            this.setState({ cat: c.id });
-            this.state.cat = c.id;
-            this.openReader(k, false, 'page', true);
-            return;
-          }
-        }
-        this.openArticle({ title: it.title, img: it.img, gif: '', shots: [it.img, it.img, it.img], fx: 'lt-fx-none' });
-      },
+      recOpen: (it) => this.ltRecOpen(it),
       devLinks: [
         ['phone', 'iPhone · app', 'Main.dc.html'],
         ['tablet', 'iPad · app', 'Tablet.dc.html'],
@@ -13966,7 +14205,8 @@ export default class VideoPrototype extends DCLogic {
                         (CATS[0].items[ci] || this.ltVid(b.vk) || {}).tag2 ||
                         (CATS[0].items[ci] || this.ltVid(b.vk) || {}).rub ||
                         'Vidéo',
-                      vstill: (CATS[0].items[ci] || this.ltVid(b.vk) || {}).himg || y.poster,
+                      vstill:
+                        VideoPrototype.LT_VLAND[b.vk] || (CATS[0].items[ci] || this.ltVid(b.vk) || {}).himg || y.poster,
                       vclip: y.clip,
                       vsubs: (CATS[0].items[ci] || this.ltVid(b.vk) || {}).subs || '',
                       get avs() {
@@ -14124,7 +14364,15 @@ export default class VideoPrototype extends DCLogic {
           : s.artData
             ? s.artData.shots || [s.artData.img, s.artData.img, s.artData.img]
             : [A2('kiev-abri.jpg'), A2('moscou.jpg'), A2('estonie.jpg')];
-        return { artS1: sh[0], artS2: sh[1], artS3: sh[2], artFx: 'lt-fx-none' };
+        return {
+          artS1: sh[0],
+          artS2: sh[1],
+          artS3: sh[2],
+          artFx:
+            s.artData && !s.artData.gif
+              ? 'lt-fx-still'
+              : 'lt-fx-none' /* sans boucle, l’image de l’article reste fixe */,
+        };
       })(),
       ...(() => {
         const all = this.d().VB.__all;
@@ -14174,7 +14422,27 @@ export default class VideoPrototype extends DCLogic {
           });
           const big = VB[k].leads.length || k === 'regions' ? VB[k].leads : VB[k].videos.slice(0, 1);
           const small = VB[k].videos.filter((v) => big.indexOf(v) < 0);
-          o[k] = { rest: VB[k].rest, list: small.map(m), leads: big.map(m) };
+          // mobile : une rubrique = un grand article puis 4 petits (titre à gauche, image à droite) ; les articles sans boucle prennent le même petit format
+          const restSmall =
+            k === 'monde' || k === 'suisse' || k === 'fort'
+              ? VB[k].rest
+                  .slice(0, Math.max(0, 4 - small.length))
+                  .map((it, i) =>
+                    m({
+                      gif: '',
+                      s1: it.img,
+                      s2: it.img,
+                      s3: it.img,
+                      fx: 'lt-fx-still',
+                      key: 'vb_' + k + '_r' + i,
+                      title: it.title,
+                      dur: '',
+                      img: it.img,
+                      rt: it.readTime || '4',
+                    }),
+                  )
+              : [];
+          o[k] = { rest: VB[k].rest, list: small.map(m).concat(restSmall), leads: big.map(m) };
         });
         return o;
       })(),
@@ -14601,10 +14869,17 @@ export default class VideoPrototype extends DCLogic {
             {
               auto: s.topVidVis === undefined ? isTab : !!s.topVidVis,
               stack: isTab,
-              tpanel: !isTab && !!this.ltNewTop(),
+              tone: this.ltNewTop() ? 'var(--color-blue-800)' : 'var(--color-red-700)',
+              tpanel: false,
             },
-            isTab || this.ltNewTop() ? {} : { img: 'media/2d91147b4a35e2a3dbfe79694594ef32.jpg' },
-          ),
+            isTab
+              ? {}
+              : {
+                  img: this.ltNewTop()
+                    ? 'media/f08222da55e821a48e40e35c10eab64d.jpg'
+                    : 'media/eb194886fc52407e27588fe94ba44dfe.jpg',
+                },
+          ), // mobile : vignette paysage (titre sur sa couleur, fondue dans l’image)
           TOP5(1),
           TOP5(2),
         ];
@@ -15244,7 +15519,11 @@ export default class VideoPrototype extends DCLogic {
               vTitle: (v.title || '').replace(/^Webinaire\s*:\s*/i, ''),
               vMeta: v.badge === 'WEBINAIRE' ? 'Replay' : v.tag2 || '',
               vClip: v.clipH || v.clipV || '',
-              meta: v.event ? '' : [v.tag2 || v.rub, v.ago].filter(Boolean).join(' · '),
+              meta: v.event
+                ? ''
+                : v.typo
+                  ? v.ago || ''
+                  : [v.tag2 || v.rub, v.ago].filter(Boolean).join(' · ') /* la vignette porte déjà la thématique */,
               kb: '',
               grad: v.typo ? '0' : '1',
               aria: 'Regarder : ' + v.title,
@@ -15312,7 +15591,7 @@ export default class VideoPrototype extends DCLogic {
         dur: v.dur || '',
         hasClip: !!(v.clipV || v.clipH),
         clip: v.clipV || v.clipH || '',
-        meta: [v.tag2 || v.rub, v.ago].filter(Boolean).join(' · '),
+        meta: v.typo ? v.ago || '' : [v.tag2 || v.rub, v.ago].filter(Boolean).join(' · '),
         kb: i === 0 && !v.typo ? 'lt-kb' : '',
         aria: 'Regarder : ' + v.title,
         open: () => {

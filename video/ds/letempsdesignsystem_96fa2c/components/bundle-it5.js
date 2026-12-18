@@ -2245,6 +2245,7 @@ const IcoBtn = ({
   label,
   active,
   onClick,
+  light,
   children
 }) => /*#__PURE__*/React.createElement("button", {
   "aria-label": label,
@@ -2260,7 +2261,7 @@ const IcoBtn = ({
     background: 'transparent',
     borderRadius: 100,
     cursor: 'pointer',
-    color: 'var(--content-base-enable)',
+    color: light ? 'var(--content-static-light)' : 'var(--content-base-enable)',
     transition: 'color .12s'
   }
 }, children);
@@ -2284,6 +2285,7 @@ function CardActions(_p = {}) {
     },
     onPointerDown: e => e.stopPropagation()
   }, show.save && /*#__PURE__*/React.createElement(IcoBtn, {
+    light: !!_p.light,
     label: "Enregistrer",
     active: saved,
     onClick: () => setSaved(v => !v)
@@ -2291,6 +2293,7 @@ function CardActions(_p = {}) {
     name: saved ? 'Saved' : 'Save',
     size: 20
   })), show.playlist && /*#__PURE__*/React.createElement(IcoBtn, {
+    light: !!_p.light,
     label: "Ajouter \xE0 la playlist",
     active: listed,
     onClick: () => setListed(v => !v)
@@ -2298,6 +2301,7 @@ function CardActions(_p = {}) {
     name: listed ? 'RemovePlaylist' : 'AddPlaylist',
     size: 20
   })), show.audio && /*#__PURE__*/React.createElement(IcoBtn, {
+    light: !!_p.light,
     label: "\xC9couter",
     active: playing,
     onClick: () => setPlaying(v => !v)
@@ -6094,6 +6098,17 @@ const LiveDot = () => /*#__PURE__*/React.createElement("svg", {
   fill: "#950B24"
 }));
 const READ_TIMES = [5, 8, 4, 12, 6, 3, 9, 7, 5, 10];
+function VideoSlot({ c, rank }) {
+  return /* @__PURE__ */ React.createElement("div", { style: { position: "relative", width: "100%", minHeight: 320, borderRadius: 2, overflow: "hidden", boxShadow: "var(--shadow-base)", background: "var(--background-static-dark-raised)" } }, /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", inset: 0 } }, /* @__PURE__ */ React.createElement(__ds_scope.VideoCard, { mode: "app", format: "short", fill: true, playWhenVisible: true, title: c.title, rubric: c.rubric, duration: c.duration, still: c.image, video: c.video, subtitles: c.subtitles, onClick: c.onClick })), rank != null && /* @__PURE__ */ React.createElement("div", { "aria-hidden": "true", style: { position: "absolute", left: 0, right: 0, top: 0, aspectRatio: "16/9", pointerEvents: "none", zIndex: 4 } }, /* @__PURE__ */ React.createElement("span", { style: { position: "absolute", left: 16, bottom: -37.5, fontFamily: "var(--font-heading)", fontWeight: "var(--font-weight-medium)", fontSize: 180, lineHeight: "180px", whiteSpace: "nowrap", color: "var(--content-static-light)", WebkitMaskImage: "linear-gradient(to bottom,#000 35%,transparent 79%)", maskImage: "linear-gradient(to bottom,#000 35%,transparent 79%)" } }, rank)));
+}
+
+/** An article teaser whose picture is a video loop (`loop`: the clip, `image`: its poster): the loop takes the picture's place,
+ * plays by itself everywhere, muted, and only has a pause button — no duration, no sound (guidelines « Cartes vidéo »). */
+function CardLoop({ c }) {
+  const [on, setOn] = React.useState(true); const ref = React.useRef(null);
+  React.useEffect(() => { const v = ref.current; if (!v) return; if (on) { const p = v.play && v.play(); if (p && p.catch) p.catch(() => {}); } else if (v.pause) v.pause(); }, [on]);
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("video", { ref: ref, src: c.loop, poster: c.image, muted: true, loop: true, playsInline: true, autoPlay: true, style: { display: 'block', width: '100%', aspectRatio: '16/9', objectFit: 'cover', background: 'var(--background-static-dark-raised)' } }), /*#__PURE__*/React.createElement("button", { type: "button", "aria-label": on ? 'Mettre la vidéo en pause' : 'Lire la vidéo', onPointerDown: (e) => e.stopPropagation(), onClick: (e) => { e.stopPropagation(); setOn(!on); }, style: { position: 'absolute', left: 'var(--spacing-2)', bottom: 'var(--spacing-2)', width: 28, height: 28, padding: 0, border: 0, borderRadius: 'var(--radius-full)', background: 'var(--background-scrim)', color: 'var(--content-static-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' } }, /*#__PURE__*/React.createElement(__ds_scope.Glyph, { name: on ? 'Pause' : 'Play', size: 16 })));
+}
 function Card({
   c,
   live,
@@ -6121,7 +6136,7 @@ function Card({
       position: 'relative',
       overflow: 'hidden'
     }
-  }, /*#__PURE__*/React.createElement("img", {
+  }, c.loop ? /*#__PURE__*/React.createElement(CardLoop, { c: c }) : /*#__PURE__*/React.createElement("img", {
     src: c.image,
     alt: "",
     style: {
@@ -6329,8 +6344,8 @@ function Carousel(_p = {}) {
       const dt = Math.min(now - last, 32);
       last = now;
       sc.scrollLeft -= v * dt;
-      v *= Math.pow(0.9975, dt);
-      if (Math.abs(v) > 0.02 && sc.scrollLeft > 0 && sc.scrollLeft < sc.scrollWidth - sc.clientWidth) sc._raf = requestAnimationFrame(step);
+      v *= Math.pow(0.994, dt);
+      if (Math.abs(v) > 0.06 && sc.scrollLeft > 0 && sc.scrollLeft < sc.scrollWidth - sc.clientWidth) sc._raf = requestAnimationFrame(step);
     };
     sc._raf = requestAnimationFrame(step);
   };
@@ -6347,9 +6362,6 @@ function Carousel(_p = {}) {
       px: e.clientX
     };
     sc.style.cursor = 'grabbing';
-    try {
-      sc.setPointerCapture(e.pointerId);
-    } catch (_) {}
   };
   const dragMove = e => {
     const sc = track.current,
@@ -6357,7 +6369,7 @@ function Carousel(_p = {}) {
     if (!sc || !d) return;
     if (e.buttons === 0) { dragUp(e); return; }
     const dx = e.clientX - d.x;
-    if (Math.abs(dx) > 3) d.moved = true;
+    if (!d.moved && Math.abs(dx) > 3) { d.moved = true; try { sc.setPointerCapture(e.pointerId); } catch (_) {} }
     sc.scrollLeft = d.left - dx;
     const now = performance.now(),
       dt = now - d.t;
@@ -6431,7 +6443,7 @@ function Carousel(_p = {}) {
       position: 'relative',
       display: 'flex'
     }
-  }, preset.kind === 'podcast' ? /*#__PURE__*/React.createElement(__ds_scope.PodcastCard, c) : preset.kind === 'video' ? /*#__PURE__*/React.createElement(__ds_scope.VideoCard, { mode: 'app', ...c }) : /*#__PURE__*/React.createElement(Card, {
+  }, preset.kind === 'podcast' ? /*#__PURE__*/React.createElement(__ds_scope.PodcastCard, c) : preset.kind === 'video' ? /*#__PURE__*/React.createElement(__ds_scope.VideoCard, { mode: 'app', ...c }) : c.type === 'video' ? React.createElement(VideoSlot, { c, rank: preset.ranked ? i + 1 : null }) : /*#__PURE__*/React.createElement(Card, {
     c: c,
     live: !!preset.live && i === 0,
     allActions: !!preset.allActions,
@@ -6486,7 +6498,7 @@ function RecircMedia({ item, pillTop }) {
   const chip = { width: 30, height: 30, padding: 0, border: 0, borderRadius: "var(--radius-full)", background: "color-mix(in srgb, var(--background-static-dark) 72%, transparent)", color: "var(--content-static-light)", display: "flex", alignItems: "center", justifyContent: "center" };
   return /* @__PURE__ */ React.createElement("div", { style: { position: "relative", width: "100%", aspectRatio: "3/2", background: "var(--background-secondary-enable)", overflow: "hidden" } }, /* @__PURE__ */ React.createElement("img", { src: item.img, alt: "", draggable: false, loading: "lazy", style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" } }), item.video && /* @__PURE__ */ React.createElement("video", { ref, src: item.video, poster: item.img, muted: true, loop: true, playsInline: true, autoPlay: true, preload: "metadata", "aria-hidden": "true", onPlay: () => setPaused(false), onPause: () => setPaused(true), style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" } }), item.video && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 10, ...pillTop ? { top: 10 } : { bottom: 10 }, display: "flex", gap: 6 } }, /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": paused ? "Lire la vid\xE9o" : "Mettre la vid\xE9o en pause", onClick: toggle, onPointerDown: (e) => e.stopPropagation(), style: { ...chip, cursor: "pointer" } }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: paused ? "Play" : "Pause", size: 14 })), item.type === "video" && /* @__PURE__ */ React.createElement("span", { role: "img", "aria-label": "Son coup\xE9", style: chip }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: "Mute", size: 14 }))));
 }
-function VideoFace({ item, hover }) {
+function VideoFace({ item, hover, mobile }) {
   const ref = React.useRef(null);
   const box = React.useRef(null);
   const [vis, setVis] = React.useState(false);
@@ -6499,7 +6511,16 @@ function VideoFace({ item, hover }) {
     io.observe(el);
     return () => io.disconnect();
   }, [hover]);
-  const playing = !!item.video && (hover ? hov : vis && !held);
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => {
+    if (hover || !vis) {
+      setReady(false);
+      return;
+    }
+    const t = setTimeout(() => setReady(true), 1e3);
+    return () => clearTimeout(t);
+  }, [vis, hover]);
+  const playing = !!item.video && (hover ? hov : vis && ready && !held);
   React.useEffect(() => {
     const v = ref.current;
     if (!v) return;
@@ -6511,6 +6532,31 @@ function VideoFace({ item, hover }) {
   }, [playing]);
   const chip = { width: 30, height: 30, padding: 0, border: 0, borderRadius: "var(--radius-full)", background: "color-mix(in srgb, var(--background-static-dark) 72%, transparent)", color: "var(--content-static-light)", display: "flex", alignItems: "center", justifyContent: "center" };
   const show = playing || !hover && held;
+  const [tone, setTone] = React.useState(item.tone || "var(--background-static-dark-raised)");
+  React.useEffect(() => {
+    if (item.tone || !item.toneFrom || typeof document === "undefined") return;
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 8;
+        c.height = 8;
+        const x = c.getContext("2d");
+        x.drawImage(im, 0, im.naturalHeight * 0.9, im.naturalWidth, im.naturalHeight * 0.1, 0, 0, 8, 8);
+        const d = x.getImageData(0, 0, 8, 8).data;
+        let r = 0, g = 0, b = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          r += d[i];
+          g += d[i + 1];
+          b += d[i + 2];
+        }
+        const n = d.length / 4;
+        setTone(`rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})`);
+      } catch (_) {
+      }
+    };
+    im.src = item.toneFrom;
+  }, [item.toneFrom, item.tone]);
   return /* @__PURE__ */ React.createElement(
     "div",
     {
@@ -6521,8 +6567,8 @@ function VideoFace({ item, hover }) {
       onMouseLeave: hover ? () => setHov(false) : void 0,
       style: { position: "absolute", inset: 0, background: "var(--background-static-dark-raised)", overflow: "hidden" }
     },
-    /* @__PURE__ */ React.createElement("img", { src: item.img, alt: "", draggable: false, loading: "lazy", style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" } }),
-    item.video && /* @__PURE__ */ React.createElement("video", { ref, src: item.video, muted: true, loop: true, playsInline: true, preload: "metadata", "aria-hidden": "true", style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", background: "var(--background-static-dark)", pointerEvents: "none", opacity: playing ? 1 : 0, transition: "opacity .3s" } }),
+    /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", inset: 0, display: "flex", flexDirection: "column", background: tone } }, /* @__PURE__ */ React.createElement("div", { style: { position: "relative", width: "100%", aspectRatio: "3/2", overflow: "hidden", flex: "none" } }, /* @__PURE__ */ React.createElement("img", { src: item.img, alt: "", draggable: false, loading: "lazy", style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 0%", display: "block" } }), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", left: 0, right: 0, bottom: 0, height: "45%", background: `linear-gradient(to top, ${tone}, color-mix(in srgb, ${tone} 0%, transparent))` } })), /* @__PURE__ */ React.createElement("div", { style: { padding: mobile ? "12px 13px 14px" : "14px 16px 18px", display: "flex", flexDirection: "column", gap: 8, flex: 1 } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: SANS, fontSize: 10, lineHeight: "12px", fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--color-premium-300)" } }, item.rubric || "Vid\xE9o"), /* @__PURE__ */ React.createElement("h3", { style: { margin: 0, fontFamily: SERIF, fontWeight: 600, fontSize: mobile ? 17 : 18, lineHeight: 1.24, color: "var(--content-static-light)", textWrap: "pretty", display: "-webkit-box", WebkitLineClamp: 4, WebkitBoxOrient: "vertical", overflow: "hidden" } }, item.title), /* @__PURE__ */ React.createElement("span", { style: { marginTop: "auto", fontFamily: SANS, fontSize: 11, lineHeight: "14px", color: "color-mix(in srgb, var(--content-static-light) 66%, transparent)" } }, item.meta || "Vid\xE9o"))),
+    item.video && /* @__PURE__ */ React.createElement("video", { ref, src: item.video, muted: true, loop: true, playsInline: true, preload: "metadata", "aria-hidden": "true", style: { position: "absolute", inset: 0, zIndex: 1, width: "100%", height: "100%", objectFit: "cover", background: "var(--background-static-dark)", pointerEvents: "none", opacity: playing ? 1 : 0, transition: "opacity .3s" } }),
     item.video && show && /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", zIndex: 2, left: 10, top: 10, display: "flex", gap: 6 } }, !hover && /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": held ? "Lire la vid\xE9o" : "Mettre la vid\xE9o en pause", onClick: (e) => {
       e.stopPropagation();
       e.preventDefault();
@@ -6545,8 +6591,8 @@ function RecircCard({ item, variant, mobile, active, onSelect }) {
     /* @__PURE__ */ React.createElement("div", { style: { padding: mobile ? "12px 14px 14px" : "14px 16px 20px", display: "flex", flexDirection: "column", gap: 6, fontFamily: dark ? SERIF : SANS, fontSize: mobile ? 16 : 18, lineHeight: 1.24, fontWeight: 600, color: dark ? "var(--content-static-light)" : "var(--content-base-enable)" } }, !dark && /* @__PURE__ */ React.createElement("span", { style: { display: "flex", alignItems: "center", gap: 4, fontFamily: SANS, fontSize: 11, lineHeight: "14px", fontWeight: 600, letterSpacing: ".04em", textTransform: "uppercase", color: "var(--content-secondary-enable)" } }, /* @__PURE__ */ React.createElement(InfoMark, null), item.label || "Contenu partenaire"), /* @__PURE__ */ React.createElement("span", { style: { display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden", maxHeight: `${lines * 1.24}em` } }, item.title))
   );
 }
-const EDITO_W = 206, EDITO_GAP = 14;
-function EditoCard({ item, rank, mobile, onSelect }) {
+const EDITO_W = 264, EDITO_W_TAB = 300, EDITO_GAP = 14;
+function EditoCard({ item, rank, mobile, onSelect, w = EDITO_W }) {
   const lines = mobile ? 4 : 4;
   if (item.type === "video") return /* @__PURE__ */ React.createElement(
     "div",
@@ -6555,20 +6601,20 @@ function EditoCard({ item, rank, mobile, onSelect }) {
       onClick: onSelect ? () => onSelect(item) : void 0,
       role: "link",
       "aria-label": "Regarder la vid\xE9o : " + item.title,
-      style: { flex: mobile ? `0 0 ${EDITO_W}px` : void 0, alignSelf: "flex-start", minWidth: 0, position: "relative", aspectRatio: "9 / 16", borderRadius: 2, overflow: "hidden", cursor: "pointer" }
+      style: { flex: mobile ? `0 0 ${w}px` : void 0, minWidth: 0, minHeight: 300, position: "relative", borderRadius: 2, overflow: "hidden", cursor: "pointer" }
     },
-    /* @__PURE__ */ React.createElement(VideoFace, { item, hover: !mobile }),
-    rank != null && /* @__PURE__ */ React.createElement("div", { "aria-hidden": "true", style: { position: "absolute", zIndex: 1, left: 0, right: 0, top: 0, aspectRatio: "3 / 2", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("span", { style: { position: "absolute", left: 12, bottom: -6, fontFamily: SERIF, fontSize: 72, lineHeight: 1, fontWeight: 700, color: "var(--content-static-light)", opacity: 0.92, textShadow: "0 2px 12px rgba(0,0,0,.45)" } }, rank))
+    /* @__PURE__ */ React.createElement(VideoFace, { item, hover: !mobile, mobile }),
+    rank != null && /* @__PURE__ */ React.createElement("div", { "aria-hidden": "true", style: { position: "absolute", zIndex: 3, left: 0, right: 0, top: 0, aspectRatio: "3 / 2", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("span", { style: { position: "absolute", left: 12, bottom: -6, fontFamily: SERIF, fontSize: 72, lineHeight: 1, fontWeight: 700, color: "var(--content-static-light)", opacity: 0.92, textShadow: "0 2px 12px rgba(0,0,0,.45)" } }, rank))
   );
   return /* @__PURE__ */ React.createElement(
     "div",
     {
       "data-rcard": "",
       onClick: onSelect ? () => onSelect(item) : void 0,
-      style: { flex: mobile ? `0 0 ${EDITO_W}px` : void 0, minWidth: 0, background: "color-mix(in srgb, var(--content-static-light) 8%, transparent)", borderRadius: 2, overflow: "hidden", cursor: "pointer", display: "flex", flexDirection: "column" }
+      style: { flex: mobile ? `0 0 ${w}px` : void 0, minWidth: 0, background: "color-mix(in srgb, var(--content-static-light) 8%, transparent)", borderRadius: 2, overflow: "hidden", cursor: "pointer", display: "flex", flexDirection: "column" }
     },
     /* @__PURE__ */ React.createElement("div", { style: { position: "relative" } }, /* @__PURE__ */ React.createElement(RecircMedia, { item, pillTop: rank != null }), rank != null && /* @__PURE__ */ React.createElement("div", { "aria-hidden": "true", style: { position: "absolute", left: 0, right: 0, bottom: 0, height: "64%", background: "linear-gradient(0deg, color-mix(in srgb, var(--background-static-dark) 82%, transparent), transparent)", pointerEvents: "none" } }), rank != null && /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", style: { position: "absolute", left: 12, bottom: -6, fontFamily: SERIF, fontSize: 72, lineHeight: 1, fontWeight: 700, color: "var(--content-static-light)", opacity: 0.92, pointerEvents: "none" } }, rank)),
-    /* @__PURE__ */ React.createElement("div", { style: { padding: mobile ? "12px 13px 14px" : "14px 16px 18px", display: "flex", flexDirection: "column", gap: 8, flex: 1 } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: SANS, fontSize: 10, lineHeight: "12px", fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--color-premium-300)" } }, item.rubric || "Le Temps"), /* @__PURE__ */ React.createElement("h3", { style: { margin: 0, fontFamily: SERIF, fontWeight: 600, fontSize: mobile ? 15.5 : 18, lineHeight: 1.24, color: "var(--content-static-light)", textWrap: "pretty", display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" } }, item.title), /* @__PURE__ */ React.createElement("span", { style: { marginTop: "auto", fontFamily: SANS, fontSize: 11, lineHeight: "14px", color: "color-mix(in srgb, var(--content-static-light) 66%, transparent)" } }, item.meta || (item.video ? "Vid\xE9o" : "3 min. de lecture")))
+    /* @__PURE__ */ React.createElement("div", { style: { padding: mobile ? "12px 13px 14px" : "14px 16px 18px", display: "flex", flexDirection: "column", gap: 8, flex: 1 } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: SANS, fontSize: 10, lineHeight: "12px", fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--color-premium-300)" } }, item.rubric || "Le Temps"), /* @__PURE__ */ React.createElement("h3", { style: { margin: 0, fontFamily: SERIF, fontWeight: 600, fontSize: mobile ? 17 : 18, lineHeight: 1.24, color: "var(--content-static-light)", textWrap: "pretty", display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" } }, item.title), /* @__PURE__ */ React.createElement("span", { style: { marginTop: "auto", fontFamily: SANS, fontSize: 11, lineHeight: "14px", color: "color-mix(in srgb, var(--content-static-light) 66%, transparent)" } }, item.meta || (item.video ? "Vid\xE9o" : "3 min. de lecture")))
   );
 }
 function EditoButton({ dir, off, onClick }) {
@@ -6748,7 +6794,7 @@ function CarouselRecirculation({ title, items = [], variant = "dark", layout = "
         onPointerCancel: up,
         style: { display: "flex", gap: EDITO_GAP, overflowX: "auto", padding: "8px 6px 18px", margin: "-8px -6px 0", cursor: "grab", touchAction: "pan-x pan-y", overscrollBehaviorX: "contain", WebkitOverflowScrolling: "touch", userSelect: "none", scrollbarWidth: "none" }
       },
-      items.map((it, i) => /* @__PURE__ */ React.createElement(EditoCard, { key: i, item: it, rank: numbered ? i + 1 : null, mobile: true, onSelect }))
+      items.map((it, i) => /* @__PURE__ */ React.createElement(EditoCard, { key: i, item: it, rank: numbered ? i + 1 : null, mobile: true, w: tablet ? EDITO_W_TAB : EDITO_W, onSelect }))
     ), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 12 } }, /* @__PURE__ */ React.createElement("div", { style: { flex: 1, height: 3, borderRadius: 2, background: "color-mix(in srgb, var(--content-static-light) 22%, transparent)", overflow: "hidden" } }, /* @__PURE__ */ React.createElement("div", { style: { height: "100%", width: `${prog.w}%`, marginLeft: `${prog.ml}%`, background: "var(--content-primary-enable)", borderRadius: 2, transition: "width 200ms ease" } })), /* @__PURE__ */ React.createElement(EditoButton, { dir: -1, off: edge.s, onClick: () => go(-1) }), /* @__PURE__ */ React.createElement(EditoButton, { dir: 1, off: edge.e, onClick: () => go(1) })));
   }
   if (!mobile) {
@@ -7417,7 +7463,7 @@ function DPrem() {
   return /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", style: { display: "inline-flex", verticalAlign: -3, marginRight: "var(--spacing-1)", color: "var(--background-premium-enable)" } }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: "BadgePremium", size: 18 }));
 }
 function DMeta({ item, all, light }) {
-  return /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--spacing-2)" } }, /* @__PURE__ */ React.createElement("span", { style: { ...D_META, color: light ? "inherit" : D_META.color, opacity: light ? 0.85 : 1 } }, (item.readTime || "4") + " min. de lecture"), /* @__PURE__ */ React.createElement(__ds_scope.CardActions, { show: { save: true, playlist: !!all, audio: !!all } }));
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--spacing-2)" } }, /* @__PURE__ */ React.createElement("span", { style: { ...D_META, color: light ? "inherit" : D_META.color, opacity: light ? 0.85 : 1 } }, (item.readTime || "4") + " min. de lecture"), /* @__PURE__ */ React.createElement(__ds_scope.CardActions, { light: !!light, show: { save: true, playlist: !!all, audio: !!all } }));
 }
 function DLoc({ item }) {
   return item.place ? /* @__PURE__ */ React.createElement("span", { style: { display: "flex", alignItems: "center", gap: "var(--spacing-1)", fontFamily: D_SANS, fontSize: "var(--text-sm-font-size)", color: "var(--content-secondary-enable)" } }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: "Pin", size: 14 }), item.place) : null;
@@ -7486,7 +7532,7 @@ function DCarousel({ children, thumb }) {
   const btn = (d) => /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": d < 0 ? "Pr\xE9c\xE9dent" : "Suivant", onClick: () => go(d), style: { width: 36, height: 36, border: 0, borderRadius: "var(--radius-full)", background: "var(--background-primary-enable)", color: "var(--content-static-light)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" } }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: d < 0 ? "ChevronLeft" : "ChevronRight", size: 18 }));
   return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { ref, onScroll: upd, style: { display: "flex", gap: 14, overflowX: "auto", scrollSnapType: "x mandatory", scrollbarWidth: "none", padding: "4px 4px 12px", margin: "-4px -4px 0" } }, children), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: "var(--spacing-5)", marginTop: "var(--spacing-3)" } }, /* @__PURE__ */ React.createElement("div", { style: { position: "relative", flex: 1, height: 2, background: "var(--border-secondary-enable)" } }, /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", top: -1, height: 4, left: pos.l + "%", width: pos.w + "%", background: "var(--background-primary-enable)", transition: "left .2s, width .2s" } })), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 10 } }, btn(-1), btn(1))));
 }
-function DeskSection({ variant, label, kicker, items, flux, style, mob }) {
+function DeskSection({ variant, label, kicker, items, flux, style, mob, rule }) {
   const preset = PRESETS[variant] || PRESETS.thematique;
   const thematique = ["thematique", "monde", "suisse", "economie", "sciences", "culture", "sport"].includes(variant);
   const list = items || preset.items || [];
@@ -7513,11 +7559,11 @@ function DeskSection({ variant, label, kicker, items, flux, style, mob }) {
     return /* @__PURE__ */ React.createElement("section", { style: S }, /* @__PURE__ */ React.createElement(DHead, { label: L, link: false }), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: "var(--spacing-6)" } }, its.map((it, i) => /* @__PURE__ */ React.createElement("article", { key: i, style: { display: "flex", flexDirection: "column", gap: "var(--spacing-2)" } }, dImg(it.img, "3/2"), /* @__PURE__ */ React.createElement("span", { style: { fontFamily: D_SANS, fontSize: "var(--text-xs-font-size)", color: "var(--content-secondary-enable)" } }, it.region || regs[i]), /* @__PURE__ */ React.createElement("h3", { style: dH("heading-4", { flex: 1 }) }, /* @__PURE__ */ React.createElement(DPrem, null), it.title), /* @__PURE__ */ React.createElement(DMeta, { item: it })))));
   }
   if (variant === "opinions") {
-    return /* @__PURE__ */ React.createElement("section", { style: S }, mob ? /* @__PURE__ */ React.createElement(MHead, { label: label != null ? label : "Opinions" }) : /* @__PURE__ */ React.createElement(DHead, { label: label != null ? label : "Opinions" }), /* @__PURE__ */ React.createElement("div", null, list.map((it, i) => /* @__PURE__ */ React.createElement("article", { key: i, style: { display: "flex", flexDirection: "column", gap: 10, paddingBottom: 18, marginBottom: 18, borderBottom: "1px solid var(--border-secondary-enable)" } }, /* @__PURE__ */ React.createElement("h3", { style: dH("heading-4") }, /* @__PURE__ */ React.createElement(DPrem, null), it.title), it.author && /* @__PURE__ */ React.createElement(__ds_scope.Authors, { authors: [it.author], roles: it.role }), /* @__PURE__ */ React.createElement(DMeta, { item: it })))));
+    return /* @__PURE__ */ React.createElement("section", { style: S }, mob ? /* @__PURE__ */ React.createElement(MHead, { label: label != null ? label : "Opinions", rule }) : /* @__PURE__ */ React.createElement(DHead, { label: label != null ? label : "Opinions" }), /* @__PURE__ */ React.createElement("div", null, list.map((it, i) => /* @__PURE__ */ React.createElement("article", { key: i, style: { display: "flex", flexDirection: "column", gap: 10, paddingBottom: 18, marginBottom: 18, borderBottom: "1px solid var(--border-secondary-enable)" } }, /* @__PURE__ */ React.createElement("h3", { style: dH("heading-4") }, /* @__PURE__ */ React.createElement(DPrem, null), it.title), it.author && /* @__PURE__ */ React.createElement(__ds_scope.Authors, { authors: [it.author], roles: it.role }), /* @__PURE__ */ React.createElement(DMeta, { item: it })))));
   }
   if (variant === "editorial") {
     const it = items && items[0] || { title: "Bilat\xE9rales III: le temps des h\xE9sitations est r\xE9volu", author: { name: "La r\xE9daction", initials: "LT" }, readTime: "3" };
-    return /* @__PURE__ */ React.createElement("section", { style: S }, mob ? /* @__PURE__ */ React.createElement(MHead, { label: label != null ? label : "\xC9ditorial", close: false, link: false }) : /* @__PURE__ */ React.createElement(DHead, { label: label != null ? label : "\xC9ditorial" }), /* @__PURE__ */ React.createElement("article", { style: { padding: "28px 20px 18px", background: "var(--background-primary-enable)", color: "var(--content-static-light)", display: "flex", flexDirection: "column", gap: "var(--spacing-4)" } }, /* @__PURE__ */ React.createElement("h3", { style: { margin: 0, fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "var(--text-heading-2-font-size)", lineHeight: 1.2, textAlign: "center", textWrap: "balance" } }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", style: { opacity: 0.55 } }, "\u201C"), it.title), /* @__PURE__ */ React.createElement("span", { style: { fontFamily: D_SANS, fontSize: "var(--text-sm-font-size)" } }, it.author ? it.author.name : ""), /* @__PURE__ */ React.createElement(DMeta, { item: it, light: true })));
+    return /* @__PURE__ */ React.createElement("section", { style: S }, mob ? /* @__PURE__ */ React.createElement(MHead, { label: label != null ? label : "\xC9ditorial", rule, close: false, link: false }) : /* @__PURE__ */ React.createElement(DHead, { label: label != null ? label : "\xC9ditorial" }), /* @__PURE__ */ React.createElement("article", { style: { padding: "28px 20px 18px", background: "var(--background-primary-enable)", color: "var(--content-static-light)", display: "flex", flexDirection: "column", gap: "var(--spacing-4)" } }, /* @__PURE__ */ React.createElement("h3", { style: { margin: 0, fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "var(--text-heading-2-font-size)", lineHeight: 1.2, textAlign: "center", textWrap: "balance" } }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", style: { opacity: 0.55 } }, "\u201C"), it.title), /* @__PURE__ */ React.createElement("span", { style: { fontFamily: D_SANS, fontSize: "var(--text-sm-font-size)" } }, it.author ? it.author.name : ""), /* @__PURE__ */ React.createElement(DMeta, { item: it, light: true })));
   }
   if (variant === "chappatte") {
     const its = list.length > 1 ? list : [0, 1, 2].map(() => list[0]);
@@ -7542,8 +7588,8 @@ function DeskSection({ variant, label, kicker, items, flux, style, mob }) {
   }
   return null;
 }
-function MHead({ label, kicker, link, close }) {
-  return /* @__PURE__ */ React.createElement(__ds_scope.Title, { label, kicker, linkLabel: "Voir plus", showLink: link !== false, rule: true, closable: close !== false && link !== false });
+function MHead({ label, kicker, link, close, rule }) {
+  return /* @__PURE__ */ React.createElement(__ds_scope.Title, { label, kicker, linkLabel: "Voir plus", showLink: link !== false, rule: rule !== false, closable: close !== false && link !== false });
 }
 function MSlider({ children }) {
   return /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: "var(--spacing-3)", overflowX: "auto", scrollSnapType: "x mandatory", scrollbarWidth: "none", margin: "0 calc(-1 * var(--spacing-4))", padding: "4px var(--spacing-4) 12px", scrollPaddingLeft: "var(--spacing-4)" } }, children);
@@ -7626,7 +7672,7 @@ function Section(_p = {}) {
     variant: rail.carousel,
     title: ""
   }));
-  if (!stacked) { const desk = DeskSection({ variant, label, kicker, items, flux: _p.flux, style }); if (desk) return desk; } else if (_p.web) { const mw = MobSection({ variant, label, kicker, items, flux: _p.flux, style }) || (['opinions', 'editorial', 'dashboard'].includes(variant) ? DeskSection({ variant, label, kicker, items, flux: _p.flux, style, mob: true }) : null); if (mw) return mw; }
+  if (!stacked) { const desk = DeskSection({ variant, label, kicker, items, flux: _p.flux, style, rule: _p.rule }); if (desk) return desk; } else if (_p.web) { const mw = MobSection({ variant, label, kicker, items, flux: _p.flux, style }) || (['opinions', 'editorial', 'dashboard'].includes(variant) ? DeskSection({ variant, label, kicker, items, flux: _p.flux, style, mob: true, rule: _p.rule }) : null); if (mw) return mw; }
   const preset = PRESETS[variant] || PRESETS.thematique;
   const list = items || preset.items;
   const [first, ...rest] = list.slice(0, 5);
@@ -7648,7 +7694,8 @@ function Section(_p = {}) {
     label: label ?? preset.label,
     kicker: kicker ?? preset.kicker,
     linkLabel: preset.linkLabel,
-    showLink: !regions
+    showLink: !regions,
+    rule: _p.rule !== false
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
@@ -9832,7 +9879,7 @@ function Subtitle({ subtitles, t, bottom }) {
   if (!text) return null;
   return /* @__PURE__ */ React.createElement("div", { "aria-live": "off", style: { position: "absolute", zIndex: 3, left: 12, right: 12, bottom, display: "flex", justifyContent: "center", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("span", { style: { maxWidth: "100%", padding: "4px 8px", borderRadius: "var(--radius-sm)", background: "color-mix(in srgb, var(--background-static-dark-raised) 70%, transparent)", color: "var(--content-static-light)", fontFamily: SANS, fontSize: "var(--text-sm-font-size)", lineHeight: "var(--text-sm-line-height)", fontWeight: 500, textAlign: "center", textWrap: "balance" } }, text));
 }
-function AppCard({ title, duration, still, video, rubric, subtitles, type = "video", tag, format, autoPlay = true, playDelay = AUTOPLAY_DELAY, fill = false, titlePanel = type === "live", split = false, stack = false, hoverPlay = false, playWhenVisible = false, onClick, style }) {
+function AppCard({ title, duration, still, video, rubric, subtitles, type = "video", tag, format, autoPlay = true, playDelay = AUTOPLAY_DELAY, fill = false, titlePanel = type === "live", split = false, stack = false, tone = "var(--background-static-dark-raised)", hoverPlay = false, playWhenVisible = false, onClick, style }) {
   const [sound, setSound] = React.useState(false);
   const [hov, setHov] = React.useState(false);
   const box = React.useRef(null);
@@ -9866,11 +9913,11 @@ function AppCard({ title, duration, still, video, rubric, subtitles, type = "vid
       onBlur: hoverPlay ? () => setHov(false) : void 0,
       style: { width: "100%", height: fill ? "100%" : void 0, cursor: "pointer", ...st ? { position: "relative", display: "flex", flexDirection: "column", borderRadius: "var(--radius-sm)", overflow: "hidden", background: "var(--background-static-dark-raised)" } : {}, ...style }
     },
-    /* @__PURE__ */ React.createElement("div", { style: { position: st ? "static" : "relative", width: "100%", aspectRatio: st ? void 0 : fill ? void 0 : (format ? format === "normal" : type !== "video") ? "16/9" : "4/5", height: st ? void 0 : fill ? "100%" : void 0, flex: st ? "1 1 0" : void 0, minHeight: st ? 72 : void 0, overflow: "hidden", borderRadius: st ? 0 : "var(--radius-sm)", background: "var(--background-static-dark-raised)" } }, st ? /* @__PURE__ */ React.createElement("div", { style: { position: "relative", width: "100%", height: "100%", overflow: "hidden" } }, /* @__PURE__ */ React.createElement("img", { src: still, alt: "", draggable: false, style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" } })) : /* @__PURE__ */ React.createElement("img", { src: still, alt: "", draggable: false, style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" } }), video && !sp && /* @__PURE__ */ React.createElement("video", { ref, src: video, poster: st ? void 0 : still, muted: true, loop: true, playsInline: true, preload: "auto", onTimeUpdate: onTime, style: { position: "absolute", inset: 0, zIndex: st ? 2 : void 0, width: "100%", height: "100%", objectFit: "cover", background: st ? "var(--background-static-dark)" : void 0, pointerEvents: "none", opacity: playing ? 1 : 0, transition: "opacity .3s" } }), " ", type === "webinar" && /* @__PURE__ */ React.createElement("div", { style: fade }, /* @__PURE__ */ React.createElement(WebinarFace, { title, meta: rubric, duration, still, wide: wideF })), video && sp && /* @__PURE__ */ React.createElement("video", { ref, src: video, poster: still, muted: true, loop: true, playsInline: true, preload: "auto", onTimeUpdate: onTime, style: { position: "absolute", top: 0, right: 0, width: wideF ? "44%" : "100%", height: wideF ? "100%" : "46%", objectFit: "cover", pointerEvents: "none", opacity: playing ? 1 : 0, transition: "opacity .3s" } }), video && sp && /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", style: { position: "absolute", top: 0, right: 0, width: wideF ? "44%" : "100%", height: wideF ? "100%" : "46%", display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", opacity: playing ? 0 : 1, transition: "opacity .3s" } }, /* @__PURE__ */ React.createElement("span", { style: PILL }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: "Play", size: 16 }), duration)), " ", type !== "webinar" && /* @__PURE__ */ React.createElement("div", { style: { ...fade, position: "absolute", zIndex: 3, left: 10, top: 10, display: "flex", gap: 6 } }, type === "live" && !tag ? /* @__PURE__ */ React.createElement(TypeTag, { type: "live" }) : /* @__PURE__ */ React.createElement("span", { style: PILL }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: "Play", size: 16 }), duration), type === "live" && tag && /* @__PURE__ */ React.createElement(TypeTag, { type: "live", label: tag })), video && /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": sound ? "Couper le son" : "Activer le son", onClick: (e) => {
+    /* @__PURE__ */ React.createElement("div", { style: st ? { position: "absolute", inset: 0, overflow: "hidden", background: "var(--background-static-dark-raised)" } : { position: "relative", width: "100%", aspectRatio: fill ? void 0 : (format ? format === "normal" : type !== "video") ? "16/9" : "4/5", height: fill ? "100%" : void 0, overflow: "hidden", borderRadius: "var(--radius-sm)", background: "var(--background-static-dark-raised)" } }, st ? /* @__PURE__ */ React.createElement("img", { src: still, alt: "", draggable: false, style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 25%" } }) : /* @__PURE__ */ React.createElement("img", { src: still, alt: "", draggable: false, style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: type === "video" ? "50% 100%" : "50% 50%" } }), " ", video && !sp && /* @__PURE__ */ React.createElement("video", { ref, src: video, poster: st ? void 0 : still, muted: true, loop: true, playsInline: true, preload: "auto", onTimeUpdate: onTime, style: { position: "absolute", inset: 0, zIndex: st ? 2 : void 0, width: "100%", height: "100%", objectFit: "cover", background: st ? "var(--background-static-dark)" : void 0, pointerEvents: "none", opacity: playing ? 1 : 0, transition: "opacity .3s" } }), " ", type === "webinar" && /* @__PURE__ */ React.createElement("div", { style: fade }, /* @__PURE__ */ React.createElement(WebinarFace, { title, meta: rubric, duration, still, wide: wideF })), video && sp && /* @__PURE__ */ React.createElement("video", { ref, src: video, poster: still, muted: true, loop: true, playsInline: true, preload: "auto", onTimeUpdate: onTime, style: { position: "absolute", top: 0, right: 0, width: wideF ? "44%" : "100%", height: wideF ? "100%" : "46%", objectFit: "cover", pointerEvents: "none", opacity: playing ? 1 : 0, transition: "opacity .3s" } }), video && sp && /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", style: { position: "absolute", top: 0, right: 0, width: wideF ? "44%" : "100%", height: wideF ? "100%" : "46%", display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", opacity: playing ? 0 : 1, transition: "opacity .3s" } }, /* @__PURE__ */ React.createElement("span", { style: PILL }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: "Play", size: 16 }), duration)), " ", type !== "webinar" && /* @__PURE__ */ React.createElement("div", { style: { ...fade, position: "absolute", zIndex: 3, left: 10, top: 10, display: "flex", gap: 6 } }, type === "live" && !tag ? /* @__PURE__ */ React.createElement(TypeTag, { type: "live" }) : /* @__PURE__ */ React.createElement("span", { style: PILL }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: "Play", size: 16 }), duration), type === "live" && tag && /* @__PURE__ */ React.createElement(TypeTag, { type: "live", label: tag })), video && /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": sound ? "Couper le son" : "Activer le son", onClick: (e) => {
       e.stopPropagation();
       setSound(!sound);
     }, style: { position: "absolute", zIndex: 3, right: 6, top: 6, width: 44, height: 44, padding: 0, border: 0, background: "transparent", color: "var(--content-static-light)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" } }, /* @__PURE__ */ React.createElement("span", { style: { width: 32, height: 32, borderRadius: "var(--radius-full)", background: "var(--background-scrim)", display: "flex", alignItems: "center", justifyContent: "center" } }, /* @__PURE__ */ React.createElement(__ds_scope.Glyph, { name: sound ? "Volume" : "Mute", size: 18 }))), type !== "webinar" && titlePanel && !st && /* @__PURE__ */ React.createElement("div", { style: { ...PANEL, ...fade, position: "absolute", left: 0, right: 0, bottom: 0, padding: "12px 14px 16px", display: "flex", flexDirection: "column", gap: "var(--spacing-2)", color: "var(--content-static-light)", pointerEvents: "none" } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: SANS, fontSize: "var(--text-xs-font-size)", lineHeight: "var(--text-xs-line-height)", fontWeight: 600, letterSpacing: ".04em", textTransform: "uppercase" } }, type === "live" ? "Live" : type === "webinar" ? "Webinaire" : "Vid\xE9o", rubric ? " \xB7 " + rubric : ""), /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "var(--font-serif)", fontSize: "var(--text-lg-font-size)", lineHeight: "var(--text-lg-line-height)", fontWeight: 500, textWrap: "pretty" } }, title)), playing && !sp && /* @__PURE__ */ React.createElement(Subtitle, { subtitles, t, bottom: 14 }), video && !sp && /* @__PURE__ */ React.createElement("div", { "aria-hidden": "true", style: { position: "absolute", zIndex: 3, left: 0, right: 0, bottom: 0, height: 3, background: "color-mix(in srgb, var(--content-static-light) 30%, transparent)" } }, /* @__PURE__ */ React.createElement("div", { style: { height: "100%", width: (p * 100).toFixed(1) + "%", background: "var(--content-static-light)", transition: "width .4s linear" } }))),
-    st && /* @__PURE__ */ React.createElement("div", { style: { flex: "none", padding: "var(--spacing-3) var(--spacing-4) var(--spacing-4)", display: "flex", flexDirection: "column", gap: "var(--spacing-1)", color: "var(--content-static-light)" } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: SANS, fontSize: "var(--text-xs-font-size)", lineHeight: "var(--text-xs-line-height)", fontWeight: 600, letterSpacing: ".04em", textTransform: "uppercase", color: "var(--color-premium-300)" } }, type === "live" ? "Live" : "Vid\xE9o", rubric ? " \xB7 " + rubric : ""), /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "var(--font-serif)", fontSize: "var(--text-md-font-size)", lineHeight: 1.25, fontWeight: 500, textWrap: "pretty" } }, title))
+    st && /* @__PURE__ */ React.createElement("div", { style: { flex: "none", marginTop: "auto", position: "relative", zIndex: 1, background: `linear-gradient(to top, ${tone} 0%, ${tone} 55%, color-mix(in srgb, ${tone} 0%, transparent) 100%)`, padding: "56px var(--spacing-4) var(--spacing-4)", display: "flex", flexDirection: "column", gap: "var(--spacing-1)", color: "var(--content-static-light)" } }, /* @__PURE__ */ React.createElement("span", { style: { fontFamily: SANS, fontSize: "var(--text-xs-font-size)", lineHeight: "var(--text-xs-line-height)", fontWeight: 600, letterSpacing: ".04em", textTransform: "uppercase", color: "var(--color-premium-300)" } }, type === "live" ? "Live" : "Vid\xE9o", rubric ? " \xB7 " + rubric : ""), /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "var(--font-serif)", fontSize: "var(--text-md-font-size)", lineHeight: 1.25, fontWeight: 500, textWrap: "pretty" } }, title))
   );
 }
 function DesktopTile({ title, duration, still, video, meta, badge, subtitles, type = "video", tag, format, autoPlay = false, onClick, style }) {
@@ -10077,12 +10124,26 @@ function SortableCheckList({ items, onChange, max, handles = true, style }) {
   const set = (next) => onChange && onChange(next);
   const move = (from, to) => { if (to < 0 || to >= items.length || from === to) return; const n = items.slice(); const [x] = n.splice(from, 1); n.splice(to, 0, x); set(n); };
   const toggle = (id, v) => set(items.map(i => i.id === id ? { ...i, checked: v } : i));
+  // the list's scroll box: while a row is held, only the row moves; held near the top or bottom edge, the box scrolls slowly
+  const scrollBox = (n) => { for (; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n); if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && n.scrollHeight > n.clientHeight + 2) return n; } return null; };
+  const raf = useRef(0);
+  const follow = () => {
+    const r = g.current; if (!r || !r.started) return;
+    const sc = r.sc;
+    if (sc && r.lastY != null) { const b = sc.getBoundingClientRect(); const edge = 64; let v = 0;
+      if (r.lastY > b.bottom - edge) v = Math.min(1, (r.lastY - (b.bottom - edge)) / edge); else if (r.lastY < b.top + edge) v = -Math.min(1, ((b.top + edge) - r.lastY) / edge);
+      if (v) { const before = sc.scrollTop; sc.scrollTop += v * 12; if (sc.scrollTop !== before) setDrag(d => d && ({ ...d, dy: r.lastY - r.y + (sc.scrollTop - r.sTop), to: Math.max(0, Math.min(items.length - 1, d.from + Math.round((r.lastY - r.y + (sc.scrollTop - r.sTop)) / d.h))) })); } }
+    raf.current = requestAnimationFrame(follow);
+  };
   const begin = (e, idx, row) => {
-    g.current = { x: e.clientX, y: e.clientY, idx, row, pid: e.pointerId, started: false };
+    const sc = scrollBox(row);
+    g.current = { x: e.clientX, y: e.clientY, idx, row, pid: e.pointerId, started: false, sc, sTop: sc ? sc.scrollTop : 0, lastY: null };
     const start = () => {
-      const r = g.current; if (!r) return; r.started = true;
+      const r = g.current; if (!r) return; r.started = true; r.sTop = r.sc ? r.sc.scrollTop : 0;
       try { r.row.setPointerCapture(r.pid); } catch (_) {}
+      if (listRef.current) listRef.current.setAttribute('data-sortdrag', ''); // tells page-level drag-to-scroll helpers to stand still
       setDrag({ id: items[idx].id, from: idx, to: idx, dy: 0, h: r.row.offsetHeight });
+      cancelAnimationFrame(raf.current); raf.current = requestAnimationFrame(follow);
     };
     if (e.target.closest('[data-handle]')) start(); else timer.current = setTimeout(start, 380);
   };
@@ -10094,16 +10155,22 @@ function SortableCheckList({ items, onChange, max, handles = true, style }) {
   const onMove = (e) => {
     const r = g.current; if (!r) return;
     if (!r.started) { if (Math.hypot(e.clientX - r.x, e.clientY - r.y) > 8) { clearTimeout(timer.current); g.current = null; } return; }
-    e.preventDefault();
-    setDrag(d => { if (!d) return d; const dy = e.clientY - r.y; const to = Math.max(0, Math.min(items.length - 1, d.from + Math.round(dy / d.h))); return { ...d, dy, to }; });
+    e.preventDefault(); e.stopPropagation(); r.lastY = e.clientY;
+    setDrag(d => { if (!d) return d; const dy = e.clientY - r.y + (r.sc ? r.sc.scrollTop - r.sTop : 0); const to = Math.max(0, Math.min(items.length - 1, d.from + Math.round(dy / d.h))); return { ...d, dy, to }; });
   };
   const onUp = () => {
-    clearTimeout(timer.current);
+    clearTimeout(timer.current); cancelAnimationFrame(raf.current);
+    if (listRef.current) listRef.current.removeAttribute('data-sortdrag');
     const r = g.current; g.current = null;
     if (r && r.started) { justDragged.current = true; setTimeout(() => { justDragged.current = false; }, 0); }
     if (r && r.started && drag) { const { from, to } = drag; setDrag(null); move(from, to); }
   };
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => () => { clearTimeout(timer.current); cancelAnimationFrame(raf.current); }, []);
+  useEffect(() => { // touch: once a row is held, the finger moves the row, not the page
+    const el = listRef.current; if (!el) return;
+    const tm = (e) => { if (g.current && g.current.started) e.preventDefault(); };
+    el.addEventListener('touchmove', tm, { passive: false }); return () => el.removeEventListener('touchmove', tm);
+  }, []);
   return h('div', { ref: listRef, role: 'list', style: { position: 'relative', userSelect: drag ? 'none' : undefined, ...style } },
     items.map((it, i) => {
       const dis = it.disabled || (full && !it.checked);

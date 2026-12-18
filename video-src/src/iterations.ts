@@ -209,6 +209,18 @@ export const ITERATIONS: Iteration[] = [
         ],
       },
       {
+        screen: 'Boucles vidéo et recirculation',
+        items: [
+          'Boucles vidéo des teasers : un seul bouton pause / lecture (ni son ni barre de progression) ; un clic ailleurs sur la boucle ouvre l’article.',
+          'Dans chaque rubrique, les articles à boucle vidéo viennent en premier ; deux articles à boucle remontent sous l’article de tête (même ordre sur mobile, tablette et web).',
+          'Mobile : une rubrique = un grand article puis 4 petits (titre à gauche, image à droite).',
+          '« Les plus lus » : une seule liste, la même sur la home et en bas des articles (4 articles et une carte vidéo en 3e position).',
+          'Bas d’article sans doublon avec la home : « Suggéré pour vous » (5), « Divers » (3), puis « Les plus lus » (4).',
+          'Vignettes 16:9 des « Voir aussi » sans vignette titrée : titre sur sa couleur, image fondue à droite.',
+          'Une vidéo ouverte depuis un article ramène, au retour, à la position de lecture dans l’article.',
+        ],
+      },
+      {
         screen: 'Tablette',
         items: ['Cartes en portrait : la carte vidéo a la place pour son image en haut et son titre en dessous.'],
       },
