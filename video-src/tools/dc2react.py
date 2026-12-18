@@ -167,6 +167,9 @@ open(os.path.join(OUT, NAME + '.view.jsx'), 'w').write(view)
 open(os.path.join(OUT, NAME + '.css'), 'w').write('/* Generated from the design canvas (Main.dc.html): page-level styles. */\n' + fixblob(cssText).strip() + '\n')
 js = [y for y in re.findall(r'<script[^>]*>(.*?)</script>', s, re.S) if 'class Component' in y][0]
 js = fixblob(js)
+# Code that tells the canvas's own media apart by their /_blob/ prefix must also accept media/ paths,
+# or they get the design system's image folder put in front of them.
+js = js.replace(r'/^\/_blob\//.test(', r'/^(?:\/_blob\/|media\/)/.test(')
 # The device: the ?screen= route gives it (props.device); recent canvases can also switch it
 # inside the board (Component.DEV = d), which is kept per instance until the route changes.
 js = re.sub(r'\bComponent\.DEV\s*=(?!=)\s*([^;]+);', r'this.setDev(\1);', js)

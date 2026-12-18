@@ -1,0 +1,14 @@
+/* Generated from the design canvas (ArticleAugmente.dc.html): page-level styles. */
+body{margin:0}
+*{box-sizing:border-box}
+::-webkit-scrollbar{display:none}
+a{color:var(--content-primary-enable)}a:hover{color:var(--content-primary-hover)}
+@keyframes ltUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lt-up{animation:ltUp .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ltSpin{to{transform:rotate(360deg)}}
+.lt-spin{animation:ltSpin .9s linear infinite}
+@keyframes ltKb{0%{transform:scale(1.05) translate(0,0)}100%{transform:scale(1.2) translate(-4%,-2%)}}
+.lt-kb{animation:ltKb 3.2s ease-out both}
+@keyframes ltEq{0%,100%{height:3px}50%{height:14px}}
+.lt-eq{display:inline-block;width:3px;background:currentColor;border-radius:1px;animation:ltEq .9s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.lt-up,.lt-spin,.lt-kb{animation:none}}

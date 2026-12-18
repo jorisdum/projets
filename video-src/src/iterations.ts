@@ -24,6 +24,7 @@ export interface Iteration {
 const it2Video: Loader = () => import('./iterations/it2/VideoPrototype/VideoPrototype.jsx');
 const it3Video: Loader = () => import('./iterations/it3/VideoPrototype/VideoPrototype.jsx');
 const it4Video: Loader = () => import('./iterations/it4/VideoPrototype/VideoPrototype.jsx');
+const it5Video: Loader = () => import('./iterations/it5/VideoPrototype/VideoPrototype.jsx');
 
 export const ITERATIONS: Iteration[] = [
   {
@@ -170,6 +171,46 @@ export const ITERATIONS: Iteration[] = [
           'Section « En vidéos » de la home = composant Carousel du DS (mobile : 1 vidéo en lecture ; tablette : 3 ; desktop : lecture au survol).',
           'Composants du Design System mis à jour ou créés : VideoCard (court, 16:9, live, webinaire), Carousel « En vidéos », CarouselRecirculation, SearchInput sur fond sombre, SegmentedControl, AccountMenu, Mini app (app tablette).',
         ],
+      },
+    ],
+  },
+  {
+    n: 5,
+    date: '18 décembre 2026',
+    ds: 'bundle-it5.js',
+    load: {
+      iphone: it5Video,
+      ipad: it5Video,
+      desktop: it5Video,
+      'article-augmente': () => import('./iterations/it5/ArticleAugmente/ArticleAugmente.jsx'),
+      'place-video': () => import('./iterations/it5/PlaceVideo/PlaceVideo.jsx'),
+      'desk-short': () => import('./iterations/it5/DeskShort/DeskShort.jsx'),
+    },
+    changes: [
+      {
+        screen: 'Une et contenus',
+        items: [
+          'La home reprend les articles du prototype « Le Temps IA » : vrais titres, images, rubriques, auteurs et dates.',
+          'La home évolue au retour : au premier passage (A), quelques heures plus tard 3 à 4 articles changent, dont la Une (AB), et dès le lendemain tout change (B).',
+          'Carte vidéo du haut de la home : au retour avec au moins une nouvelle vidéo, elle est remplacée par une nouvelle vidéo.',
+          'Sections d’actualité datée retirées ; seule reste la revue du matin (l’actualité de la veille), avec les sujets du briefing du prototype Le Temps IA. Au retour, elle reprend les articles forts de la session précédente.',
+          '« Monde » devient « Société et Monde » ; « Suggéré pour vous » passe au carrousel du Design System ; la rubrique Podcasts ne peut plus être masquée.',
+          'Une carte vidéo par section : une vidéo du prototype, qui s’ouvre dans le lecteur.',
+          'Les emplacements publicitaires affichent des visuels de démonstration.',
+        ],
+      },
+      {
+        screen: 'Articles',
+        items: [
+          'Un clic sur un titre (y compris dans les sections du Design System) ouvre le vrai article quand il en existe un : texte complet avec intertitres, images et légendes, citations.',
+          'Bas d’article : « Pour aller plus loin » puise dans l’autre moitié des articles (elle change au retour), « Les plus lus » dans la home du moment.',
+          'Sur desktop, « Nos lecteurs ont lu ensuite », « Vidéos » et « Articles les plus lus » sont retirés (redondants avec les deux sections du bas).',
+          '« Voir aussi » d’une vidéo sans fiche dédiée : résumé, durée, image et extrait tirés de la vidéo elle-même.',
+        ],
+      },
+      {
+        screen: 'Tablette',
+        items: ['Cartes en portrait : la carte vidéo a la place pour son image en haut et son titre en dessous.'],
       },
     ],
   },
